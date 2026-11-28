@@ -1,0 +1,52 @@
+/**
+ * Router.
+ * - Publik  : /, /:slug anggota
+ * - Admin   : /admin/* (meta.requiresAuth) -> redirect ke login jika belum login
+ */
+import { createRouter, createWebHistory } from 'vue-router';
+import { useAuth } from '@/composables/useAuth';
+
+// TODO: samakan slug dengan data di database
+const memberRoutes = [1, 2, 3, 4, 5].map((n) => ({
+  path: `/anggota-${n}`,
+  name: `anggota-${n}`,
+  component: () => import(`@/views/members/Anggota${n}View.vue`),
+}));
+
+const routes = [
+  { path: '/', name: 'home', component: () => import('@/views/HomeView.vue') },
+  ...memberRoutes,
+  {
+    path: '/admin/login',
+    name: 'admin-login',
+    component: () => import('@/views/admin/LoginView.vue'),
+    meta: { layout: 'admin' },
+  },
+  {
+    path: '/admin',
+    meta: { layout: 'admin', requiresAuth: true },
+    children: [
+      { path: '', redirect: { name: 'admin-projects' } },
+      { path: 'projects', name: 'admin-projects', component: () => import('@/views/admin/ProjectListView.vue') },
+      { path: 'projects/new', name: 'admin-project-create', component: () => import('@/views/admin/ProjectFormView.vue') },
+      { path: 'projects/:id/edit', name: 'admin-project-edit', component: () => import('@/views/admin/ProjectFormView.vue'), props: true },
+      { path: 'members', name: 'admin-members', component: () => import('@/views/admin/MemberListView.vue') },
+    ],
+  },
+  { path: '/:pathMatch(.*)*', name: 'not-found', component: () => import('@/views/NotFoundView.vue') },
+];
+
+const router = createRouter({
+  history: createWebHistory(),
+  routes,
+});
+
+router.beforeEach((to) => {
+  const { isLoggedIn } = useAuth();
+  if (to.meta.requiresAuth && !isLoggedIn.value) {
+    return { name: 'admin-login', query: { redirect: to.fullPath } };
+  }
+  return true;
+});
+
+export default router;

@@ -1,0 +1,11 @@
+/* Style global (reset, font, variabel warna). Style per anggota taruh di file view masing-masing (scoped). */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+}
