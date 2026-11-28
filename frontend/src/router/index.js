@@ -14,7 +14,8 @@ const memberRoutes = [1, 2, 3, 4, 5].map((n) => ({
 }));
 
 const routes = [
-  { path: '/', name: 'home', component: () => import('@/views/HomeView.vue') },
+  { path: '/', name: 'home', component: () => import('@/views/PortedHomeView.vue') },
+  { path: '/anggota/:slug', name: 'member-detail', component: () => import('@/views/PortedMemberProfileView.vue') },
   ...memberRoutes,
   {
     path: '/admin/login',
