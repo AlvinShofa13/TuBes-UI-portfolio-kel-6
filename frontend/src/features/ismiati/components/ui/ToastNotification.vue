@@ -15,10 +15,10 @@ const { toasts, dismissToast } = useToast();
 const list = computed(() => props.items ?? toasts.value);
 
 const typeStyles = {
-  success: 'bg-[#0f766e] text-white border-[#115e59]',
-  error: 'bg-[#991b1b] text-white border-[#7f1d1d]',
-  warning: 'bg-[#92400e] text-white border-[#78350f]',
-  info: 'bg-[#1e293b] text-[#faf8f5] border-[#334155]',
+  success: 'bg-[#0c1f24]/95 text-emerald-100 border-emerald-400/35',
+  error: 'bg-[#250d18]/95 text-rose-100 border-rose-400/35',
+  warning: 'bg-[#241b0d]/95 text-amber-100 border-amber-400/35',
+  info: 'bg-[#121633]/95 text-indigo-100 border-indigo-400/35',
 };
 
 function handleDismiss(id) {
@@ -39,7 +39,7 @@ function handleDismiss(id) {
     <div
       v-for="item in list"
       :key="item.id"
-      class="pointer-events-auto flex items-start justify-between gap-3 px-4 py-3 rounded-2xl border shadow-lg text-sm"
+      class="pointer-events-auto flex items-start justify-between gap-3 px-4 py-3 rounded-2xl border backdrop-blur-md shadow-2xl text-sm"
       :class="typeStyles[item.type] || typeStyles.info"
     >
       <p class="leading-snug">{{ item.message }}</p>

@@ -19,12 +19,12 @@ const props = defineProps({
 });
 
 const variantClasses = {
-  primary: 'bg-[#f0fdfa] text-[#0f766e] border-[#99f6e4]',
-  accent: 'bg-[#fdf3ef] text-[#c26d53] border-[#f2d4c8]',
-  neutral: 'bg-[#f5f1eb] text-[#475569] border-[#e7e5e4]',
-  success: 'bg-emerald-50 text-emerald-800 border-emerald-200',
-  warning: 'bg-amber-50 text-amber-800 border-amber-200',
-  danger: 'bg-red-50 text-red-700 border-red-200',
+  primary: 'bg-blue-500/15 text-blue-200 border-blue-400/30',
+  accent: 'bg-purple-500/15 text-purple-200 border-purple-400/35',
+  neutral: 'bg-white/[0.06] text-slate-300 border-white/12',
+  success: 'bg-emerald-500/15 text-emerald-200 border-emerald-400/30',
+  warning: 'bg-amber-500/15 text-amber-200 border-amber-400/30',
+  danger: 'bg-rose-500/15 text-rose-200 border-rose-400/30',
 };
 
 const sizeClasses = {
@@ -33,10 +33,10 @@ const sizeClasses = {
 };
 
 const classes = computed(() => [
-  'inline-flex items-center gap-1.5 rounded-full border font-medium leading-none transition-colors',
+  'inline-flex items-center gap-1.5 rounded-full border font-medium leading-none transition-all',
   sizeClasses[props.size],
   props.active
-    ? 'bg-[#c26d53] text-white border-[#c26d53]'
+    ? 'bg-gradient-to-r from-[#2563eb] via-[#6366f1] to-[#9333ea] text-white border-transparent shadow-sm'
     : variantClasses[props.variant],
 ]);
 </script>

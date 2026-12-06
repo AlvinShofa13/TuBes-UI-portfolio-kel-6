@@ -28,14 +28,14 @@ defineProps({
     <div class="max-w-2xl">
       <p
         v-if="eyebrow"
-        class="text-xs font-semibold uppercase tracking-[0.18em] text-[#c26d53] mb-2"
+        class="text-xs font-semibold uppercase tracking-[0.18em] text-[#a78bfa] mb-2"
       >
         {{ eyebrow }}
       </p>
-      <h2 class="ismi-heading text-2xl sm:text-3xl font-semibold text-[#1e293b]">
+      <h2 class="ismi-heading text-2xl sm:text-3xl font-semibold text-slate-50">
         {{ title }}
       </h2>
-      <p v-if="subtitle" class="text-sm sm:text-base text-[#64748b] mt-2">
+      <p v-if="subtitle" class="text-sm sm:text-base text-slate-300/80 mt-2">
         {{ subtitle }}
       </p>
     </div>

@@ -31,13 +31,13 @@ function scrollToSection(id) {
 
 <template>
   <div class="ismiati-theme min-h-screen">
-    <header class="lg:hidden sticky top-0 z-30 bg-[#faf8f5]/95 backdrop-blur border-b border-[#e7e5e4]">
+    <header class="lg:hidden sticky top-0 z-30 bg-[#080a18]/85 backdrop-blur-md border-b border-indigo-300/15">
       <div class="max-w-5xl mx-auto px-4 h-16 flex items-center justify-between gap-3">
         <BaseButton to="/" variant="outline" size="sm">
           <span aria-hidden="true">←</span>
           <span>Beranda</span>
         </BaseButton>
-        <span class="ismi-heading text-base font-semibold text-[#1e293b] truncate">
+        <span class="ismi-heading text-base font-semibold text-slate-50 truncate">
           Ismiati Andini
         </span>
         <BaseButton
@@ -55,17 +55,17 @@ function scrollToSection(id) {
         v-if="mobileMenuOpen"
         id="ismi-mobile-nav"
         aria-label="Navigasi mobile"
-        class="border-t border-[#e7e5e4] bg-white px-4 py-3 flex flex-wrap gap-2"
+        class="border-t border-indigo-300/15 bg-[#0c0f24]/95 px-4 py-3 flex flex-wrap gap-2"
       >
         <button
           v-for="item in navItems"
           :key="item.id"
           type="button"
-          class="px-3.5 py-1.5 rounded-full text-xs font-medium border transition-colors cursor-pointer"
+          class="px-3.5 py-1.5 rounded-full text-xs font-medium border transition-all cursor-pointer"
           :class="
             activeSection === item.id
-              ? 'bg-[#c26d53] text-white border-[#c26d53]'
-              : 'bg-[#faf8f5] text-[#64748b] border-[#e7e5e4] hover:border-[#0f766e] hover:text-[#0f766e]'
+              ? 'bg-gradient-to-r from-[#2563eb] via-[#6366f1] to-[#9333ea] text-white border-transparent'
+              : 'bg-white/[0.04] text-slate-300 border-white/12 hover:border-purple-400/50 hover:text-white'
           "
           @click="scrollToSection(item.id)"
         >
@@ -84,10 +84,16 @@ function scrollToSection(id) {
             </BaseButton>
           </div>
 
-          <div class="ismi-card p-6">
-            <div class="flex items-center lg:flex-col lg:items-start gap-4">
+          <div class="ismi-card p-6 relative overflow-hidden">
+            <div
+              class="pointer-events-none absolute -top-16 -right-16 w-40 h-40 rounded-full blur-3xl opacity-30"
+              style="background: radial-gradient(circle, #8b5cf6 0%, #2563eb 55%, transparent 75%)"
+              aria-hidden="true"
+            />
+
+            <div class="relative flex items-center lg:flex-col lg:items-start gap-4">
               <div
-                class="w-16 h-16 lg:w-20 lg:h-20 rounded-2xl overflow-hidden border border-[#e7e5e4] bg-[#f0fdfa] flex items-center justify-center shrink-0"
+                class="w-16 h-16 lg:w-20 lg:h-20 rounded-2xl overflow-hidden border border-purple-400/30 bg-gradient-to-br from-[#1e2959] via-[#271b59] to-[#0f172a] flex items-center justify-center shrink-0 shadow-[0_8px_24px_rgba(99,102,241,0.25)]"
               >
                 <img
                   v-if="!photoError"
@@ -96,28 +102,28 @@ function scrollToSection(id) {
                   class="w-full h-full object-cover"
                   @error="photoError = true"
                 />
-                <span v-else class="ismi-heading text-xl lg:text-2xl font-semibold text-[#0f766e]">
+                <span v-else class="ismi-heading text-xl lg:text-2xl font-semibold text-indigo-100">
                   IA
                 </span>
               </div>
 
               <div class="min-w-0">
                 <BaseBadge variant="accent" size="sm">Kelompok 6</BaseBadge>
-                <h1 class="ismi-heading text-2xl font-semibold text-[#1e293b] mt-2 leading-tight">
+                <h1 class="ismi-heading ismi-gradient-text text-2xl font-semibold mt-2 leading-tight">
                   Ismiati Andini
                 </h1>
-                <p class="text-xs font-mono text-[#0f766e] mt-1">NIM 1020423000056</p>
+                <p class="text-xs font-mono text-blue-300/90 mt-1">NIM 1020423000056</p>
               </div>
             </div>
 
-            <p class="text-sm text-[#64748b] mt-4 leading-relaxed">
+            <p class="relative text-sm text-slate-300 mt-4 leading-relaxed">
               IT Project Administrator · System Analyst &amp; UI/UX Designer
             </p>
-            <p class="text-xs text-[#64748b] mt-2">
+            <p class="relative text-xs text-slate-400 mt-1.5">
               Kota Depok, Jawa Barat
             </p>
 
-            <nav aria-label="Navigasi portofolio" class="hidden lg:flex flex-col gap-1 mt-6 pt-5 border-t border-[#e7e5e4]">
+            <nav aria-label="Navigasi portofolio" class="relative hidden lg:flex flex-col gap-1 mt-6 pt-5 border-t border-indigo-300/15">
               <a
                 v-for="item in navItems"
                 :key="item.id"
@@ -130,7 +136,7 @@ function scrollToSection(id) {
               </a>
             </nav>
 
-            <div class="mt-6 pt-5 border-t border-[#e7e5e4] flex flex-wrap gap-2">
+            <div class="relative mt-6 pt-5 border-t border-indigo-300/15 flex flex-wrap gap-2">
               <BaseButton size="sm" variant="primary" @click="scrollToSection('proyek')">
                 Lihat Proyek
               </BaseButton>
@@ -149,9 +155,10 @@ function scrollToSection(id) {
                 title="Tentang Ismiati Andini"
                 subtitle="S1 Sistem Informasi — Telkom University Jakarta"
               />
-              <p class="text-sm sm:text-base text-[#64748b] max-w-2xl">
-                Kerangka halaman Warm Editorial Light sudah aktif. Konten profil lengkap,
-                pendidikan, dan keahlian akan diisi pada Step 5.
+              <p class="text-sm sm:text-base text-slate-300/85 max-w-2xl">
+                Tema Elegant Galaxy (biru · hitam · ungu) dengan tata letak editorial 2-kolom
+                sudah aktif. Konten profil lengkap, pendidikan, dan keahlian akan diisi pada tahap
+                berikutnya.
               </p>
             </section>
 
@@ -169,9 +176,9 @@ function scrollToSection(id) {
             </section>
           </main>
 
-          <footer class="pt-6 border-t border-[#e7e5e4] flex flex-col sm:flex-row items-center justify-between gap-3 text-xs sm:text-sm text-[#64748b]">
+          <footer class="pt-6 border-t border-indigo-300/15 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs sm:text-sm text-slate-400">
             <p>Ismiati Andini · NIM 1020423000056 · Portofolio Kelompok 6</p>
-            <RouterLink to="/" class="font-medium text-[#0f766e] hover:text-[#115e59] hover:underline">
+            <RouterLink to="/" class="font-medium text-indigo-300 hover:text-purple-200 hover:underline transition-colors">
               ← Kembali ke Beranda Kelompok
             </RouterLink>
           </footer>
