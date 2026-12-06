@@ -1,0 +1,51 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap');
+
+.ismiati-theme {
+  --ismi-bg: #f7f9fa;
+  --ismi-surface: #ffffff;
+  --ismi-surface-soft: #eef3f5;
+  --ismi-border: #e2e8f0;
+  --ismi-primary: #0f4c5c;
+  --ismi-primary-hover: #0b3a47;
+  --ismi-primary-soft: #e8f3f5;
+  --ismi-accent: #c86d51;
+  --ismi-accent-soft: #fdf1ec;
+  --ismi-text: #0f172a;
+  --ismi-text-muted: #475569;
+  --ismi-text-subtle: #64748b;
+  --ismi-success: #15803d;
+  --ismi-danger: #b91c1c;
+  --ismi-warning: #b45309;
+
+  background-color: var(--ismi-bg);
+  color: var(--ismi-text);
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  line-height: 1.65;
+  scroll-behavior: smooth;
+}
+
+.ismiati-theme .ismi-heading {
+  font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+  letter-spacing: -0.02em;
+}
+
+.ismiati-theme .ismi-surface {
+  background-color: var(--ismi-surface);
+  border: 1px solid var(--ismi-border);
+}
+
+.ismiati-theme .ismi-nav-link {
+  color: var(--ismi-text-muted);
+  transition: color 0.15s ease, background-color 0.15s ease;
+}
+
+.ismiati-theme .ismi-nav-link:hover,
+.ismiati-theme .ismi-nav-link.is-active {
+  color: var(--ismi-primary);
+  background-color: var(--ismi-primary-soft);
+}
+
+.ismiati-theme :focus-visible {
+  outline: 2px solid var(--ismi-primary);
+  outline-offset: 2px;
+}
