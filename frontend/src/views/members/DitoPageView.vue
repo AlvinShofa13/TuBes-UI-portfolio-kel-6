@@ -3,6 +3,7 @@ import DitoNavbar from '@/features/dito/components/DitoNavbar.vue';
 import HeroAboutSection from '@/features/dito/components/sections/HeroAboutSection.vue';
 import ExperienceSection from '@/features/dito/components/sections/ExperienceSection.vue';
 import SkillsContactSection from '@/features/dito/components/sections/SkillsContactSection.vue';
+import ProjectShowcaseSection from '@/features/dito/components/sections/ProjectShowcaseSection.vue';
 import { profileData } from '@/features/dito/data/profileData';
 </script>
 
@@ -24,10 +25,7 @@ import { profileData } from '@/features/dito/data/profileData';
         :soft-skills="profileData.softSkills"
         :contacts="profileData.contacts"
       >
-        <section id="proyek" class="scroll-mt-24 border border-dashed border-slate-300 rounded-2xl p-6 sm:p-8 bg-white/60">
-          <h2 class="text-lg font-semibold text-slate-800">Showcase Proyek</h2>
-          <p class="mt-1 text-sm text-slate-500">Bagian katalog proyek terintegrasi REST API.</p>
-        </section>
+        <ProjectShowcaseSection id="proyek" />
       </SkillsContactSection>
     </main>
 
