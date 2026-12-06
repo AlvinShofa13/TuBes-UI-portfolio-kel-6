@@ -19,24 +19,24 @@ const props = defineProps({
 });
 
 const variantClasses = {
-  primary: 'bg-[#e8f3f5] text-[#0f4c5c] border-[#c4dfe5]',
-  accent: 'bg-[#fdf1ec] text-[#9a4a38] border-[#f4d4c6]',
-  neutral: 'bg-slate-100 text-slate-700 border-slate-200',
+  primary: 'bg-[#f0fdfa] text-[#0f766e] border-[#99f6e4]',
+  accent: 'bg-[#fdf3ef] text-[#c26d53] border-[#f2d4c8]',
+  neutral: 'bg-[#f5f1eb] text-[#475569] border-[#e7e5e4]',
   success: 'bg-emerald-50 text-emerald-800 border-emerald-200',
   warning: 'bg-amber-50 text-amber-800 border-amber-200',
   danger: 'bg-red-50 text-red-700 border-red-200',
 };
 
 const sizeClasses = {
-  sm: 'text-xs px-2.5 py-1',
-  md: 'text-xs sm:text-sm px-3 py-1.5',
+  sm: 'text-xs px-3 py-1',
+  md: 'text-xs sm:text-sm px-3.5 py-1.5',
 };
 
 const classes = computed(() => [
   'inline-flex items-center gap-1.5 rounded-full border font-medium leading-none transition-colors',
   sizeClasses[props.size],
   props.active
-    ? 'bg-[#0f4c5c] text-white border-[#0f4c5c]'
+    ? 'bg-[#c26d53] text-white border-[#c26d53]'
     : variantClasses[props.variant],
 ]);
 </script>

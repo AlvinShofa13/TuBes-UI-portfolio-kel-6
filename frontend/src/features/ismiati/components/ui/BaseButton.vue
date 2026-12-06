@@ -35,17 +35,17 @@ const props = defineProps({
 });
 
 const variantClasses = {
-  primary: 'bg-[#0f4c5c] text-white hover:bg-[#0b3a47] border border-transparent shadow-xs',
-  secondary: 'bg-[#e8f3f5] text-[#0f4c5c] hover:bg-[#d6eaee] border border-transparent',
-  outline: 'bg-white text-slate-700 border border-slate-200 hover:border-[#0f4c5c] hover:text-[#0f4c5c]',
-  ghost: 'bg-transparent text-slate-600 border border-transparent hover:bg-slate-100 hover:text-slate-900',
+  primary: 'bg-[#0f766e] text-white hover:bg-[#115e59] border border-transparent shadow-xs',
+  secondary: 'bg-[#f0fdfa] text-[#0f766e] hover:bg-[#ccfbf1] border border-[#99f6e4]/70',
+  outline: 'bg-white text-[#1e293b] border border-[#e7e5e4] hover:border-[#0f766e] hover:text-[#0f766e]',
+  ghost: 'bg-transparent text-[#64748b] border border-transparent hover:bg-[#f5f1eb] hover:text-[#1e293b]',
   danger: 'bg-[#b91c1c] text-white hover:bg-[#991b1b] border border-transparent',
 };
 
 const sizeClasses = {
-  sm: 'text-xs px-3 py-1.5 rounded-lg gap-1.5',
-  md: 'text-sm px-4 py-2 rounded-lg gap-2',
-  lg: 'text-sm px-5 py-2.5 rounded-xl gap-2',
+  sm: 'text-xs px-3.5 py-1.5 rounded-full gap-1.5',
+  md: 'text-sm px-5 py-2 rounded-full gap-2',
+  lg: 'text-sm px-6 py-2.5 rounded-full gap-2',
 };
 
 const isDisabled = computed(() => props.disabled || props.loading);

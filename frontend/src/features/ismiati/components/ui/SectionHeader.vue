@@ -25,17 +25,17 @@ defineProps({
     class="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between mb-6"
     :class="align === 'center' ? 'sm:flex-col sm:items-center text-center' : ''"
   >
-    <div :class="align === 'center' ? 'max-w-2xl' : 'max-w-2xl'">
+    <div class="max-w-2xl">
       <p
         v-if="eyebrow"
-        class="text-xs font-semibold uppercase tracking-[0.16em] text-[#c86d51] mb-1.5"
+        class="text-xs font-semibold uppercase tracking-[0.18em] text-[#c26d53] mb-2"
       >
         {{ eyebrow }}
       </p>
-      <h2 class="ismi-heading text-2xl sm:text-3xl font-bold text-slate-900">
+      <h2 class="ismi-heading text-2xl sm:text-3xl font-semibold text-[#1e293b]">
         {{ title }}
       </h2>
-      <p v-if="subtitle" class="text-sm sm:text-base text-slate-600 mt-1.5">
+      <p v-if="subtitle" class="text-sm sm:text-base text-[#64748b] mt-2">
         {{ subtitle }}
       </p>
     </div>
