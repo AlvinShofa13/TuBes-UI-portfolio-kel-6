@@ -1,9 +1,12 @@
 <script setup>
-import { computed, onMounted } from 'vue';
+import { ref, reactive, computed, onMounted } from 'vue';
 import { useDitoProjects } from '@/features/dito/composables/useDitoProjects';
 import BaseBadge from '@/features/dito/components/ui/BaseBadge.vue';
 import BaseButton from '@/features/dito/components/ui/BaseButton.vue';
+import BaseModal from '@/features/dito/components/ui/BaseModal.vue';
+import BaseToast from '@/features/dito/components/ui/BaseToast.vue';
 import ProjectFilterBar from '@/features/dito/components/projects/ProjectFilterBar.vue';
+import ProjectFormModal from '@/features/dito/components/admin/ProjectFormModal.vue';
 import LoadingSkeleton from '@/features/dito/components/states/LoadingSkeleton.vue';
 import ErrorState from '@/features/dito/components/states/ErrorState.vue';
 import EmptyState from '@/features/dito/components/states/EmptyState.vue';
@@ -18,7 +21,23 @@ const {
   filteredProjects,
   fetchProjects,
   resetFilters,
+  addProject,
+  editProject,
+  removeProject,
 } = useDitoProjects();
+
+const formModalOpen = ref(false);
+const editingProject = ref(null);
+const saving = ref(false);
+
+const deleteTarget = ref(null);
+const deleting = ref(false);
+
+const toast = reactive({
+  show: false,
+  type: 'success',
+  message: '',
+});
 
 onMounted(() => {
   fetchProjects();
@@ -45,6 +64,60 @@ const stats = computed(() => {
     { label: 'Technical Writing', value: countCat('Technical Writing'), accent: 'text-teal-700' },
   ];
 });
+
+function showToast(message, type = 'success') {
+  toast.type = type;
+  toast.message = message;
+  toast.show = true;
+}
+
+function openCreateModal() {
+  editingProject.value = null;
+  formModalOpen.value = true;
+}
+
+function openEditModal(project) {
+  editingProject.value = { ...project };
+  formModalOpen.value = true;
+}
+
+async function handleSaveProject(payload) {
+  saving.value = true;
+  try {
+    if (editingProject.value?.id) {
+      await editProject(editingProject.value.id, payload);
+      showToast('Perubahan proyek berhasil disimpan.');
+    } else {
+      await addProject(payload);
+      showToast('Proyek baru berhasil ditambahkan.');
+    }
+    formModalOpen.value = false;
+    editingProject.value = null;
+  } catch (err) {
+    showToast(err?.message || 'Gagal menyimpan data proyek.', 'error');
+  } finally {
+    saving.value = false;
+  }
+}
+
+function askDeleteProject(project) {
+  deleteTarget.value = project;
+}
+
+async function confirmDeleteProject() {
+  if (!deleteTarget.value) return;
+  deleting.value = true;
+  try {
+    const removedTitle = deleteTarget.value.title;
+    await removeProject(deleteTarget.value.id);
+    deleteTarget.value = null;
+    showToast(`Proyek "${removedTitle}" berhasil dihapus.`);
+  } catch (err) {
+    showToast(err?.message || 'Gagal menghapus proyek.', 'error');
+  } finally {
+    deleting.value = false;
+  }
+}
 </script>
 
 <template>
@@ -62,7 +135,7 @@ const stats = computed(() => {
           <span class="hidden sm:inline-block h-4 w-px bg-slate-200" />
           <div class="hidden sm:flex items-center gap-2 truncate">
             <span class="text-sm font-semibold text-slate-900">Admin Proyek Nandito</span>
-            <BaseBadge variant="primary" size="sm">REST API</BaseBadge>
+            <BaseBadge variant="primary" size="sm">CRUD API</BaseBadge>
           </div>
         </div>
 
@@ -74,6 +147,9 @@ const stats = computed(() => {
             @click="fetchProjects"
           >
             Muat Ulang
+          </BaseButton>
+          <BaseButton variant="primary" size="sm" @click="openCreateModal">
+            + Tambah Proyek
           </BaseButton>
         </div>
       </div>
@@ -89,7 +165,7 @@ const stats = computed(() => {
             Dashboard Proyek
           </h1>
           <p class="mt-1 text-sm text-slate-500">
-            Kelola daftar proyek yang ditampilkan pada halaman portofolio publik Nandito.
+            Tambah, perbarui, atau hapus proyek yang ditampilkan pada halaman portofolio publik Nandito.
           </p>
         </div>
       </div>
@@ -131,12 +207,11 @@ const stats = computed(() => {
         :title="projects.length === 0 ? 'Belum ada proyek' : 'Tidak ada hasil yang cocok'"
         :description="
           projects.length === 0
-            ? 'Data proyek pada server saat ini masih kosong.'
+            ? 'Mulai tambahkan proyek pertama Anda untuk ditampilkan pada halaman portofolio.'
             : 'Coba ubah kata kunci pencarian atau pilih kategori lainnya.'
         "
-        :show-action="projects.length > 0"
-        action-label="Reset Pencarian & Filter"
-        @reset="resetFilters"
+        :action-label="projects.length === 0 ? '+ Tambah Proyek Pertama' : 'Reset Pencarian & Filter'"
+        @reset="projects.length === 0 ? openCreateModal() : resetFilters()"
       />
 
       <div v-else class="bg-white border border-slate-200 rounded-2xl shadow-xs overflow-hidden">
@@ -148,7 +223,7 @@ const stats = computed(() => {
                 <th class="py-3.5 px-4">Kategori</th>
                 <th class="py-3.5 px-4">Periode &amp; Peran</th>
                 <th class="py-3.5 px-4">Teknologi</th>
-                <th class="py-3.5 px-6 text-right">Navigasi</th>
+                <th class="py-3.5 px-6 text-right">Aksi</th>
               </tr>
             </thead>
             <tbody class="divide-y divide-slate-100 text-sm">
@@ -158,7 +233,12 @@ const stats = computed(() => {
                 class="hover:bg-slate-50/70 transition-colors"
               >
                 <td class="py-4 px-6 max-w-xs">
-                  <p class="font-semibold text-slate-900 line-clamp-1">{{ project.title }}</p>
+                  <router-link
+                    :to="`/anggota/nandito/projects/${project.id}`"
+                    class="font-semibold text-slate-900 hover:text-blue-600 line-clamp-1"
+                  >
+                    {{ project.title }}
+                  </router-link>
                   <p class="mt-0.5 text-xs text-slate-500 line-clamp-1">{{ project.summary }}</p>
                 </td>
                 <td class="py-4 px-4 whitespace-nowrap">
@@ -171,7 +251,7 @@ const stats = computed(() => {
                   <p class="text-[11px] font-mono text-slate-400 mt-0.5">{{ project.period || '-' }}</p>
                 </td>
                 <td class="py-4 px-4">
-                  <div class="flex flex-wrap gap-1 max-w-[210px]">
+                  <div class="flex flex-wrap gap-1 max-w-[200px]">
                     <span
                       v-for="tech in (project.techStack || []).slice(0, 3)"
                       :key="tech"
@@ -188,12 +268,28 @@ const stats = computed(() => {
                   </div>
                 </td>
                 <td class="py-4 px-6 text-right whitespace-nowrap">
-                  <router-link
-                    :to="`/anggota/nandito/projects/${project.id}`"
-                    class="text-xs font-semibold text-blue-600 hover:text-blue-700"
-                  >
-                    Lihat Detail &rarr;
-                  </router-link>
+                  <div class="inline-flex items-center justify-end gap-1.5">
+                    <router-link
+                      :to="`/anggota/nandito/projects/${project.id}`"
+                      class="px-2.5 py-1.5 rounded-lg text-xs font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition-colors"
+                    >
+                      Detail
+                    </router-link>
+                    <button
+                      type="button"
+                      class="px-2.5 py-1.5 rounded-lg text-xs font-semibold text-blue-600 hover:bg-blue-50 transition-colors cursor-pointer"
+                      @click="openEditModal(project)"
+                    >
+                      Edit
+                    </button>
+                    <button
+                      type="button"
+                      class="px-2.5 py-1.5 rounded-lg text-xs font-semibold text-red-600 hover:bg-red-50 transition-colors cursor-pointer"
+                      @click="askDeleteProject(project)"
+                    >
+                      Hapus
+                    </button>
+                  </div>
                 </td>
               </tr>
             </tbody>
@@ -204,7 +300,7 @@ const stats = computed(() => {
           <li
             v-for="project in filteredProjects"
             :key="project.id"
-            class="p-4 space-y-2.5"
+            class="p-4 space-y-3"
           >
             <div class="flex items-center justify-between gap-2">
               <BaseBadge :variant="badgeVariant(project.category)" size="sm">
@@ -212,20 +308,85 @@ const stats = computed(() => {
               </BaseBadge>
               <span class="text-[11px] font-mono text-slate-400">{{ project.period }}</span>
             </div>
-            <p class="font-semibold text-slate-900 text-sm">{{ project.title }}</p>
-            <p class="text-xs text-slate-500 line-clamp-2">{{ project.summary }}</p>
-            <div class="pt-1 flex items-center justify-between">
-              <span class="text-xs text-slate-500">{{ project.role }}</span>
+            <div>
+              <p class="font-semibold text-slate-900 text-sm">{{ project.title }}</p>
+              <p class="mt-0.5 text-xs text-slate-500 line-clamp-2">{{ project.summary }}</p>
+            </div>
+            <div class="pt-2 border-t border-slate-100 flex items-center justify-between gap-2">
               <router-link
                 :to="`/anggota/nandito/projects/${project.id}`"
-                class="text-xs font-semibold text-blue-600"
+                class="text-xs font-medium text-slate-600 hover:text-blue-600"
               >
-                Detail &rarr;
+                Lihat Detail &rarr;
               </router-link>
+              <div class="flex items-center gap-2">
+                <button
+                  type="button"
+                  class="px-2.5 py-1 rounded-lg text-xs font-semibold text-blue-600 bg-blue-50 cursor-pointer"
+                  @click="openEditModal(project)"
+                >
+                  Edit
+                </button>
+                <button
+                  type="button"
+                  class="px-2.5 py-1 rounded-lg text-xs font-semibold text-red-600 bg-red-50 cursor-pointer"
+                  @click="askDeleteProject(project)"
+                >
+                  Hapus
+                </button>
+              </div>
             </div>
           </li>
         </ul>
       </div>
     </main>
+
+    <ProjectFormModal
+      :open="formModalOpen"
+      :initial-data="editingProject"
+      :saving="saving"
+      @close="formModalOpen = false"
+      @submit="handleSaveProject"
+    />
+
+    <BaseModal
+      :open="Boolean(deleteTarget)"
+      title="Hapus Proyek?"
+      description="Tindakan ini akan menghapus proyek dari daftar showcase publik."
+      max-width="sm"
+      :close-on-backdrop="!deleting"
+      @close="!deleting && (deleteTarget = null)"
+    >
+      <p class="text-sm text-slate-600 leading-relaxed">
+        Apakah Anda yakin ingin menghapus proyek
+        <strong class="text-slate-900 font-semibold">"{{ deleteTarget?.title }}"</strong>?
+      </p>
+
+      <template #footer>
+        <BaseButton
+          variant="secondary"
+          size="sm"
+          :disabled="deleting"
+          @click="deleteTarget = null"
+        >
+          Batal
+        </BaseButton>
+        <BaseButton
+          variant="danger"
+          size="sm"
+          :loading="deleting"
+          @click="confirmDeleteProject"
+        >
+          {{ deleting ? 'Menghapus...' : 'Ya, Hapus' }}
+        </BaseButton>
+      </template>
+    </BaseModal>
+
+    <BaseToast
+      :show="toast.show"
+      :type="toast.type"
+      :message="toast.message"
+      @close="toast.show = false"
+    />
   </div>
 </template>
