@@ -7,6 +7,7 @@ import EmptyState from '../components/states/EmptyState.vue';
 import ProjectFilterBar from '../components/projects/ProjectFilterBar.vue';
 import SkillsContactSection from '../components/sections/SkillsContactSection.vue';
 import ProjectFormModal from '../components/admin/ProjectFormModal.vue';
+import AdminInboxPanel from '../components/admin/AdminInboxPanel.vue';
 
 describe('Komponen UI & Interaksi Portofolio Nandito', () => {
   it('BaseButton merender slot dan menahan klik saat loading aktif', async () => {
@@ -146,5 +147,39 @@ describe('Komponen UI & Interaksi Portofolio Nandito', () => {
     expect(payload.title).toBe('Sistem Dokumentasi Internal');
     expect(payload.techStack).toEqual(['Markdown', 'UML', 'UAT Docs']);
     expect(payload.features).toEqual(['Spesifikasi modul', 'Panduan UAT']);
+  });
+
+  it('AdminInboxPanel menampilkan pesan masuk, memfilter status, dan memancarkan aksi tandai dibaca', async () => {
+    const sampleMessages = [
+      {
+        id: 1,
+        name: 'Rina Putri',
+        email: 'rina@telkom.ac.id',
+        subject: 'Tawaran Kolaborasi Web',
+        message: 'Halo Nandito, tertarik berdiskusi mengenai portal katalog.',
+        read: false,
+        createdAt: '2026-12-06T12:00:00.000Z',
+      },
+    ];
+
+    const wrapper = mount(AdminInboxPanel, {
+      props: {
+        messages: sampleMessages,
+        loading: false,
+        error: '',
+      },
+      global: {
+        stubs: { Teleport: true },
+      },
+    });
+
+    expect(wrapper.text()).toContain('Tawaran Kolaborasi Web');
+    expect(wrapper.text()).toContain('Baru');
+
+    const markBtn = wrapper
+      .findAll('button')
+      .find((btn) => btn.text() === 'Tandai Dibaca');
+    await markBtn.trigger('click');
+    expect(wrapper.emitted('mark-read')[0]).toEqual([sampleMessages[0]]);
   });
 });

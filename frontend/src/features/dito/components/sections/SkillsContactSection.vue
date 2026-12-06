@@ -1,5 +1,6 @@
 <script setup>
 import { reactive, ref, computed } from 'vue';
+import { sendDitoMessage } from '@/features/dito/api/ditoProjectsApi';
 import BaseBadge from '@/features/dito/components/ui/BaseBadge.vue';
 import BaseButton from '@/features/dito/components/ui/BaseButton.vue';
 import BaseToast from '@/features/dito/components/ui/BaseToast.vue';
@@ -94,15 +95,26 @@ async function handleSubmit() {
   }
 
   submitting.value = true;
-  await new Promise((resolve) => setTimeout(resolve, 500));
-  submitting.value = false;
+  try {
+    const senderName = form.name.trim();
+    await sendDitoMessage({
+      name: senderName,
+      email: form.email.trim(),
+      subject: form.subject.trim(),
+      message: form.message.trim(),
+    });
+    resetForm();
 
-  const senderName = form.name.trim();
-  resetForm();
-
-  toast.type = 'success';
-  toast.message = `Terima kasih, ${senderName}! Pesan Anda telah diterima.`;
-  toast.show = true;
+    toast.type = 'success';
+    toast.message = `Terima kasih, ${senderName}! Pesan Anda telah masuk ke kotak pesan Nandito.`;
+    toast.show = true;
+  } catch (err) {
+    toast.type = 'error';
+    toast.message = err?.message || 'Gagal mengirim pesan. Silakan coba beberapa saat lagi.';
+    toast.show = true;
+  } finally {
+    submitting.value = false;
+  }
 }
 
 function inputClasses(field) {

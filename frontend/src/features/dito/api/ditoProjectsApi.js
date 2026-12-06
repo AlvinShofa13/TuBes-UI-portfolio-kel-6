@@ -47,3 +47,22 @@ export function updateDitoProject(id, data) {
 export function deleteDitoProject(id) {
   return fetchJson(`/dito/projects/${encodeURIComponent(id)}`, { method: 'DELETE' });
 }
+
+export function getDitoMessages() {
+  return fetchJson('/dito/messages');
+}
+
+export function sendDitoMessage(data) {
+  return fetchJson('/dito/messages', { method: 'POST', body: data });
+}
+
+export function markDitoMessageRead(id, read = true) {
+  return fetchJson(`/dito/messages/${encodeURIComponent(id)}/read`, {
+    method: 'PATCH',
+    body: { read },
+  });
+}
+
+export function deleteDitoMessage(id) {
+  return fetchJson(`/dito/messages/${encodeURIComponent(id)}`, { method: 'DELETE' });
+}
