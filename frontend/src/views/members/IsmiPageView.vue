@@ -1,13 +1,17 @@
 <script setup>
 import { ref } from 'vue';
 import '@/features/ismiati/styles/ismiati.css';
+import BaseButton from '@/features/ismiati/components/ui/BaseButton.vue';
+import BaseBadge from '@/features/ismiati/components/ui/BaseBadge.vue';
+import SectionHeader from '@/features/ismiati/components/ui/SectionHeader.vue';
+import ToastNotification from '@/features/ismiati/components/ui/ToastNotification.vue';
 
 const navItems = [
-  { id: 'profil', label: 'Profil' },
-  { id: 'pengalaman', label: 'Pengalaman' },
-  { id: 'keahlian', label: 'Keahlian' },
-  { id: 'proyek', label: 'Proyek' },
-  { id: 'kontak', label: 'Kontak' },
+  { id: 'profil', label: 'Profil', eyebrow: 'Tentang Saya' },
+  { id: 'pengalaman', label: 'Pengalaman', eyebrow: 'Riwayat Profesional' },
+  { id: 'keahlian', label: 'Keahlian', eyebrow: 'Kompetensi' },
+  { id: 'proyek', label: 'Proyek', eyebrow: 'Portofolio Karya' },
+  { id: 'kontak', label: 'Kontak', eyebrow: 'Terhubung' },
 ];
 
 const activeSection = ref('profil');
@@ -28,13 +32,10 @@ function scrollToSection(id) {
     <header class="sticky top-0 z-30 bg-white/90 backdrop-blur border-b border-slate-200">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
         <div class="flex items-center gap-3 min-w-0">
-          <RouterLink
-            to="/"
-            class="inline-flex items-center gap-1.5 text-sm font-medium px-3 py-1.5 rounded-lg border border-slate-200 text-slate-700 hover:border-[#0f4c5c] hover:text-[#0f4c5c] transition-colors shrink-0"
-          >
+          <BaseButton to="/" variant="outline" size="sm" class="shrink-0">
             <span aria-hidden="true">←</span>
             <span>Beranda</span>
-          </RouterLink>
+          </BaseButton>
           <div class="hidden sm:flex items-center gap-2 min-w-0">
             <span class="h-4 w-px bg-slate-200" aria-hidden="true" />
             <span class="ismi-heading text-sm font-bold text-slate-900 truncate">
@@ -56,15 +57,16 @@ function scrollToSection(id) {
           </a>
         </nav>
 
-        <button
-          type="button"
-          class="md:hidden inline-flex items-center justify-center px-3 py-1.5 rounded-lg border border-slate-200 text-sm font-medium text-slate-700"
+        <BaseButton
+          variant="outline"
+          size="sm"
+          class="md:hidden"
           :aria-expanded="mobileMenuOpen"
           aria-controls="ismi-mobile-nav"
           @click="mobileMenuOpen = !mobileMenuOpen"
         >
           {{ mobileMenuOpen ? 'Tutup' : 'Menu' }}
-        </button>
+        </BaseButton>
       </div>
 
       <nav
@@ -88,13 +90,13 @@ function scrollToSection(id) {
 
     <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-10 space-y-12">
       <section id="profil" class="scroll-mt-24 ismi-surface rounded-2xl p-6 sm:p-8">
-        <p class="text-xs font-semibold uppercase tracking-widest text-[#c86d51]">
-          Portofolio Individu · Kelompok 6
-        </p>
-        <h1 class="ismi-heading text-3xl sm:text-4xl font-bold text-slate-900 mt-2">
+        <div class="flex flex-wrap items-center gap-2 mb-3">
+          <BaseBadge variant="accent">Portofolio Individu · Kelompok 6</BaseBadge>
+          <BaseBadge variant="primary">NIM 1020423000056</BaseBadge>
+        </div>
+        <h1 class="ismi-heading text-3xl sm:text-4xl font-bold text-slate-900">
           Ismiati Andini
         </h1>
-        <p class="text-sm font-mono text-[#0f4c5c] mt-1">NIM 1020423000056</p>
         <p class="text-slate-600 mt-3 max-w-2xl">
           IT Project Administrator | System Analyst &amp; UI/UX Designer — S1 Sistem Informasi,
           Telkom University Jakarta.
@@ -107,10 +109,11 @@ function scrollToSection(id) {
         :key="section.id"
         class="scroll-mt-24 ismi-surface rounded-2xl p-6 sm:p-8"
       >
-        <h2 class="ismi-heading text-xl font-bold text-slate-900">{{ section.label }}</h2>
-        <p class="text-sm text-slate-500 mt-1">
-          Bagian {{ section.label.toLowerCase() }} akan diisi pada tahap berikutnya.
-        </p>
+        <SectionHeader
+          :eyebrow="section.eyebrow"
+          :title="section.label"
+          :subtitle="`Bagian ${section.label.toLowerCase()} akan diisi pada tahap berikutnya.`"
+        />
       </section>
     </main>
 
@@ -122,5 +125,7 @@ function scrollToSection(id) {
         </RouterLink>
       </div>
     </footer>
+
+    <ToastNotification />
   </div>
 </template>
