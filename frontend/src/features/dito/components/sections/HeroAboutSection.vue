@@ -63,6 +63,16 @@ function scrollTo(selector) {
             <span>GitHub</span>
             <span aria-hidden="true">&nearr;</span>
           </a>
+          <a
+            v-if="profile.contacts?.linkedinUrl"
+            :href="profile.contacts.linkedinUrl"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-1.5 px-3.5 py-2 text-sm font-medium text-slate-600 hover:text-blue-700 hover:bg-blue-50 rounded-lg transition-colors"
+          >
+            <span>LinkedIn</span>
+            <span aria-hidden="true">&nearr;</span>
+          </a>
         </div>
       </div>
 

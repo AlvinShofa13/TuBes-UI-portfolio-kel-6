@@ -16,7 +16,7 @@ export const profileData = {
     phone: '+62 831-1905-1731',
     whatsappUrl: 'https://wa.me/6283119051731',
     githubUrl: 'https://github.com/Nandito2545',
-    linkedinUrl: '', // Isi URL profil LinkedIn di sini
+    linkedinUrl: 'https://www.linkedin.com/in/nandito-maulana-yedikar-362236385/',
   },
   experiences: [
     {
