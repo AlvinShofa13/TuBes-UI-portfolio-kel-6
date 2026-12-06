@@ -1,17 +1,27 @@
 /**
- * Seed data awal.
- * TODO:
- *  - Hash ADMIN_PASSWORD dari .env dengan bcrypt, lalu INSERT ke tabel admins
- *    (pakai INSERT ... ON DUPLICATE KEY UPDATE agar aman dijalankan ulang).
- *  - INSERT 5 anggota ke tabel members (name, slug, role, bio).
- *  - Tutup pool setelah selesai.
+ * Seed akun admin awal dari .env.
  * Jalankan: npm run seed
  */
 require('dotenv').config();
+const bcrypt = require('bcrypt');
 const pool = require('../src/config/db');
 
 async function seed() {
-  // TODO: implementasi seed
+  const username = process.env.ADMIN_USERNAME || 'admin';
+  const password = process.env.ADMIN_PASSWORD;
+
+  if (!password) {
+    throw new Error('ADMIN_PASSWORD belum diisi di file .env');
+  }
+
+  const passwordHash = await bcrypt.hash(password, 10);
+
+  await pool.query(
+    `INSERT INTO admins (username, password_hash)
+     VALUES (?, ?)
+     ON DUPLICATE KEY UPDATE password_hash = VALUES(password_hash)`,
+    [username, passwordHash]
+  );
 }
 
 seed()

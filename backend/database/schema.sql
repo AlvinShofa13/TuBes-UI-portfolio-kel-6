@@ -1,6 +1,6 @@
--- Struktur database portofolio kelompok
-CREATE DATABASE IF NOT EXISTS portfolio_kelompok;
-USE portfolio_kelompok;
+-- Struktur database portofolio kelompok (disederhanakan: hanya admins & projects)
+CREATE DATABASE IF NOT EXISTS portfolio_kelompok6;
+USE portfolio_kelompok6;
 
 CREATE TABLE IF NOT EXISTS admins (
   id            INT AUTO_INCREMENT PRIMARY KEY,
@@ -9,18 +9,10 @@ CREATE TABLE IF NOT EXISTS admins (
   created_at    TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 
-CREATE TABLE IF NOT EXISTS members (
-  id         INT AUTO_INCREMENT PRIMARY KEY,
-  name       VARCHAR(100) NOT NULL,
-  slug       VARCHAR(100) NOT NULL UNIQUE,  -- dipakai di URL, mis. /anggota-1
-  role       VARCHAR(100),
-  avatar_url VARCHAR(255),
-  bio        TEXT,
-  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
-);
-
 CREATE TABLE IF NOT EXISTS projects (
   id            INT AUTO_INCREMENT PRIMARY KEY,
+  owner         ENUM('azriel', 'alif', 'ismi', 'dito', 'alvin') NOT NULL,
+  slug          VARCHAR(150) NOT NULL,
   title         VARCHAR(150) NOT NULL,
   description   TEXT,
   thumbnail_url VARCHAR(255),
@@ -28,14 +20,6 @@ CREATE TABLE IF NOT EXISTS projects (
   demo_url      VARCHAR(255),
   tech_stack    VARCHAR(255),               -- dipisah koma, mis. "Vue,Express"
   created_at    TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-  updated_at    TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
-);
-
--- Relasi many-to-many: 1 project bisa dimiliki beberapa anggota
-CREATE TABLE IF NOT EXISTS project_members (
-  project_id INT NOT NULL,
-  member_id  INT NOT NULL,
-  PRIMARY KEY (project_id, member_id),
-  FOREIGN KEY (project_id) REFERENCES projects(id) ON DELETE CASCADE,
-  FOREIGN KEY (member_id)  REFERENCES members(id)  ON DELETE CASCADE
+  updated_at    TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  UNIQUE KEY uniq_owner_slug (owner, slug)
 );
