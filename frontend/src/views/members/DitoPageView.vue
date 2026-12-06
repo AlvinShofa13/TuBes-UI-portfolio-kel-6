@@ -2,6 +2,7 @@
 import DitoNavbar from '@/features/dito/components/DitoNavbar.vue';
 import HeroAboutSection from '@/features/dito/components/sections/HeroAboutSection.vue';
 import ExperienceSection from '@/features/dito/components/sections/ExperienceSection.vue';
+import SkillsContactSection from '@/features/dito/components/sections/SkillsContactSection.vue';
 import { profileData } from '@/features/dito/data/profileData';
 </script>
 
@@ -18,20 +19,16 @@ import { profileData } from '@/features/dito/data/profileData';
         :certifications="profileData.certifications"
       />
 
-      <section id="keahlian" class="scroll-mt-24 border border-dashed border-slate-300 rounded-2xl p-6 sm:p-8 bg-white/60">
-        <h2 class="text-lg font-semibold text-slate-800">Keahlian</h2>
-        <p class="mt-1 text-sm text-slate-500">Bagian daftar technical skills dan soft skills.</p>
-      </section>
-
-      <section id="proyek" class="scroll-mt-24 border border-dashed border-slate-300 rounded-2xl p-6 sm:p-8 bg-white/60">
-        <h2 class="text-lg font-semibold text-slate-800">Showcase Proyek</h2>
-        <p class="mt-1 text-sm text-slate-500">Bagian katalog proyek terintegrasi REST API.</p>
-      </section>
-
-      <section id="kontak" class="scroll-mt-24 border border-dashed border-slate-300 rounded-2xl p-6 sm:p-8 bg-white/60">
-        <h2 class="text-lg font-semibold text-slate-800">Kontak</h2>
-        <p class="mt-1 text-sm text-slate-500">Bagian informasi kontak dan formulir pesan langsung.</p>
-      </section>
+      <SkillsContactSection
+        :technical-skills="profileData.technicalSkills"
+        :soft-skills="profileData.softSkills"
+        :contacts="profileData.contacts"
+      >
+        <section id="proyek" class="scroll-mt-24 border border-dashed border-slate-300 rounded-2xl p-6 sm:p-8 bg-white/60">
+          <h2 class="text-lg font-semibold text-slate-800">Showcase Proyek</h2>
+          <p class="mt-1 text-sm text-slate-500">Bagian katalog proyek terintegrasi REST API.</p>
+        </section>
+      </SkillsContactSection>
     </main>
 
     <footer class="border-t border-slate-200 bg-white py-6">
