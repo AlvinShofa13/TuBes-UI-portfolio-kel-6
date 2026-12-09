@@ -1,12 +1,16 @@
 /**
- * Project service: CRUD project yang terhubung langsung ke owner (azriel/alif/ismi/dito/alvin).
+ * Project service: CRUD project yang terhubung langsung ke owner (azriel/alif/ismi/dito/alvin)
+ * dengan struktur field selaras dengan dito-projects.json.
  */
 const pool = require('../config/db');
 const ApiError = require('../utils/ApiError');
 const { VALID_OWNERS } = require('../constants/members');
 
-const SELECT_FIELDS =
-  'id, owner, slug, title, description, thumbnail_url, repo_url, demo_url, tech_stack, created_at, updated_at';
+const SELECT_FIELDS = `
+  id, owner, slug, title, category, period, role, summary, background, objective,
+  features, tech_stack, contribution, visual_label, image_url, repo_url, demo_url,
+  created_at, updated_at
+`.trim();
 
 function normalizeOwner(raw) {
   const owner = String(raw || '').trim().toLowerCase();
@@ -31,18 +35,24 @@ function slugify(text) {
   return slug;
 }
 
-function normalizeTechStack(value) {
+function toArray(value) {
   if (Array.isArray(value)) {
-    return value.map((s) => String(s).trim()).filter(Boolean).join(',');
+    return value.map((s) => String(s).trim()).filter(Boolean);
   }
   if (typeof value === 'string') {
-    return value
-      .split(',')
-      .map((s) => s.trim())
-      .filter(Boolean)
-      .join(',');
+    const trimmed = value.trim();
+    if (!trimmed) return [];
+    if (trimmed.startsWith('[')) {
+      try {
+        const parsed = JSON.parse(trimmed);
+        return Array.isArray(parsed) ? parsed.map((s) => String(s).trim()).filter(Boolean) : [];
+      } catch {
+        return [];
+      }
+    }
+    return trimmed.split(',').map((s) => s.trim()).filter(Boolean);
   }
-  return null;
+  return [];
 }
 
 function mapProject(row) {
@@ -51,13 +61,19 @@ function mapProject(row) {
     owner: row.owner,
     slug: row.slug,
     title: row.title,
-    description: row.description,
-    thumbnailUrl: row.thumbnail_url,
-    repoUrl: row.repo_url,
-    demoUrl: row.demo_url,
-    techStack: row.tech_stack
-      ? row.tech_stack.split(',').map((s) => s.trim()).filter(Boolean)
-      : [],
+    category: row.category,
+    period: row.period || '',
+    role: row.role || '',
+    summary: row.summary || '',
+    background: row.background || '',
+    objective: row.objective || '',
+    features: toArray(row.features),
+    techStack: toArray(row.tech_stack),
+    contribution: row.contribution || '',
+    visualLabel: row.visual_label || '',
+    imageUrl: row.image_url || '',
+    repoUrl: row.repo_url || '',
+    demoUrl: row.demo_url || '',
     createdAt: row.created_at,
     updatedAt: row.updated_at,
   };
@@ -105,28 +121,40 @@ exports.findByOwnerAndSlug = async (rawOwner, projectSlug) => {
 exports.create = async (data) => {
   const owner = normalizeOwner(data.owner);
   const title = String(data.title || '').trim();
-  if (!title) {
-    throw new ApiError(400, 'Judul project wajib diisi');
+  const category = String(data.category || '').trim();
+  const summary = String(data.summary || '').trim();
+
+  if (!title || !category || !summary) {
+    throw new ApiError(400, 'Judul, kategori, dan ringkasan project wajib diisi');
   }
 
   const slug = slugify(data.slug || title);
 
   try {
     const [result] = await pool.query(
-      `INSERT INTO projects (owner, slug, title, description, thumbnail_url, repo_url, demo_url, tech_stack)
-       VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
+      `INSERT INTO projects
+       (owner, slug, title, category, period, role, summary, background, objective,
+        features, tech_stack, contribution, visual_label, image_url, repo_url, demo_url)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
       [
         owner,
         slug,
         title,
-        data.description ?? null,
-        data.thumbnailUrl ?? null,
-        data.repoUrl ?? null,
-        data.demoUrl ?? null,
-        normalizeTechStack(data.techStack),
+        category,
+        (data.period || '').trim(),
+        (data.role || '').trim(),
+        summary,
+        (data.background || '').trim(),
+        (data.objective || '').trim(),
+        JSON.stringify(toArray(data.features)),
+        JSON.stringify(toArray(data.techStack)),
+        (data.contribution || '').trim(),
+        (data.visualLabel || '').trim(),
+        (data.imageUrl || '').trim(),
+        (data.repoUrl || '').trim(),
+        (data.demoUrl || '').trim(),
       ]
     );
-
     return exports.findById(result.insertId);
   } catch (err) {
     if (err.code === 'ER_DUP_ENTRY') {
@@ -148,8 +176,11 @@ exports.update = async (id, data) => {
 
   const owner = data.owner !== undefined ? normalizeOwner(data.owner) : existing.owner;
   const title = data.title !== undefined ? String(data.title).trim() : existing.title;
-  if (!title) {
-    throw new ApiError(400, 'Judul project tidak boleh kosong');
+  const category = data.category !== undefined ? String(data.category).trim() : existing.category;
+  const summary = data.summary !== undefined ? String(data.summary).trim() : existing.summary;
+
+  if (!title || !category || !summary) {
+    throw new ApiError(400, 'Judul, kategori, dan ringkasan project tidak boleh kosong');
   }
 
   const slug = data.slug !== undefined
@@ -158,28 +189,41 @@ exports.update = async (id, data) => {
       ? slugify(title)
       : existing.slug;
 
+  const features = data.features !== undefined
+    ? JSON.stringify(toArray(data.features))
+    : existing.features;
+
   const techStack = data.techStack !== undefined
-    ? normalizeTechStack(data.techStack)
+    ? JSON.stringify(toArray(data.techStack))
     : existing.tech_stack;
 
   try {
     await pool.query(
       `UPDATE projects
-       SET owner = ?, slug = ?, title = ?, description = ?, thumbnail_url = ?, repo_url = ?, demo_url = ?, tech_stack = ?
+       SET owner = ?, slug = ?, title = ?, category = ?, period = ?, role = ?, summary = ?,
+           background = ?, objective = ?, features = ?, tech_stack = ?, contribution = ?,
+           visual_label = ?, image_url = ?, repo_url = ?, demo_url = ?
        WHERE id = ?`,
       [
         owner,
         slug,
         title,
-        data.description !== undefined ? data.description : existing.description,
-        data.thumbnailUrl !== undefined ? data.thumbnailUrl : existing.thumbnail_url,
-        data.repoUrl !== undefined ? data.repoUrl : existing.repo_url,
-        data.demoUrl !== undefined ? data.demoUrl : existing.demo_url,
+        category,
+        data.period !== undefined ? String(data.period).trim() : existing.period,
+        data.role !== undefined ? String(data.role).trim() : existing.role,
+        summary,
+        data.background !== undefined ? String(data.background).trim() : existing.background,
+        data.objective !== undefined ? String(data.objective).trim() : existing.objective,
+        features,
         techStack,
+        data.contribution !== undefined ? String(data.contribution).trim() : existing.contribution,
+        data.visualLabel !== undefined ? String(data.visualLabel).trim() : existing.visual_label,
+        data.imageUrl !== undefined ? String(data.imageUrl).trim() : existing.image_url,
+        data.repoUrl !== undefined ? String(data.repoUrl).trim() : existing.repo_url,
+        data.demoUrl !== undefined ? String(data.demoUrl).trim() : existing.demo_url,
         id,
       ]
     );
-
     return exports.findById(id);
   } catch (err) {
     if (err.code === 'ER_DUP_ENTRY') {

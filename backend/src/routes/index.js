@@ -11,5 +11,7 @@ router.use('/projects', require('./project.routes'));
 // Route publik per anggota: /api/:nama/project dan /api/:nama/project/:projectSlug
 router.get('/:nama/project', projectController.getByOwner);
 router.get('/:nama/project/:projectSlug', projectController.getByOwnerAndSlug);
+router.use('/ismiati', require('../modules/ismiati/ismiati.routes'));
+router.use('/dito', require('./dito.routes'));
 
 module.exports = router;

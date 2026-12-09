@@ -15,6 +15,11 @@ const memberRoutes = [1, 2, 3, 4, 5].map((n) => ({
 
 const routes = [
   { path: '/', name: 'home', component: () => import('@/views/PortedHomeView.vue') },
+  { path: '/anggota/ismiati', name: 'member-ismiati', component: () => import('@/views/members/IsmiPageView.vue') },
+  { path: '/anggota/nandito', name: 'dito-portfolio', component: () => import('@/views/members/DitoPageView.vue') },
+  { path: '/anggota/ahmad-alvin', name: 'member-alvin', component: () => import('@/views/members/AlvinPageView.vue') },
+  { path: '/anggota/nandito/admin', name: 'dito-admin', component: () => import('@/features/dito/views/DitoAdminDashboardView.vue') },
+  { path: '/anggota/nandito/projects/:id', name: 'dito-project-detail', component: () => import('@/features/dito/views/DitoProjectDetailView.vue') },
   { path: '/anggota/:slug', name: 'member-detail', component: () => import('@/views/PortedMemberProfileView.vue') },
   ...memberRoutes,
   {
