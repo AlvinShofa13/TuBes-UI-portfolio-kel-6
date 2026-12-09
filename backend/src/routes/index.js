@@ -8,5 +8,6 @@ router.use('/auth', require('./auth.routes'));
 router.use('/members', require('./member.routes'));
 router.use('/projects', require('./project.routes'));
 router.use('/ismiati', require('../modules/ismiati/ismiati.routes'));
+router.use('/dito', require('./dito.routes'));
 
 module.exports = router;
