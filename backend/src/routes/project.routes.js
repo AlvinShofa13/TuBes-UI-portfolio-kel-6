@@ -1,5 +1,5 @@
 /**
- * GET    /api/projects      (publik, ?member=slug opsional)
+ * GET    /api/projects      (publik, ?owner=azriel opsional)
  * GET    /api/projects/:id  (publik)
  * POST   /api/projects      (admin)
  * PUT    /api/projects/:id  (admin)
