@@ -1,5 +1,34 @@
 const router = require('express').Router();
 const data = require('./ismiati.data.json');
+const projectService = require('../../services/project.service');
+
+function mapToIsmiatiProject(p) {
+  const objectives = p.objective
+    ? p.objective.split('\n').map((s) => s.trim()).filter(Boolean)
+    : [];
+
+  return {
+    id: p.id,
+    slug: p.slug,
+    title: p.title,
+    period: p.period || '',
+    category: p.category,
+    summary: p.summary,
+    background: p.background || '',
+    objectives,
+    deliverables: p.features || [],
+    methodsAndTools: p.techStack || [],
+    visualPreview: {
+      label: p.visualLabel || p.title,
+      caption: p.summary,
+      accent: '#0F4C5C',
+    },
+    contribution: p.contribution || '',
+    imageUrl: p.imageUrl || '',
+    repoUrl: p.repoUrl || '',
+    demoUrl: p.demoUrl || '',
+  };
+}
 
 const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
@@ -27,10 +56,11 @@ router.get('/projects', async (req, res, next) => {
   try {
     if (await applyDemoOptions(req, res)) return;
 
+    const allProjects = (await projectService.findAll({ owner: 'ismi' })).map(mapToIsmiatiProject);
     const q = String(req.query.q || '').trim().toLowerCase();
     const category = String(req.query.category || '').trim();
 
-    let items = data.projects;
+    let items = allProjects;
 
     if (category && category !== 'Semua') {
       items = items.filter((p) => p.category.toLowerCase() === category.toLowerCase());
@@ -46,12 +76,12 @@ router.get('/projects', async (req, res, next) => {
       );
     }
 
-    const categories = ['Semua', ...new Set(data.projects.map((p) => p.category))];
+    const categories = ['Semua', ...new Set(allProjects.map((p) => p.category))];
 
     res.json({
       data: {
         items,
-        total: data.projects.length,
+        total: allProjects.length,
         filteredTotal: items.length,
         categories,
       },
@@ -65,14 +95,15 @@ router.get('/projects/:slug', async (req, res, next) => {
   try {
     if (await applyDemoOptions(req, res)) return;
 
-    const idx = data.projects.findIndex((p) => p.slug === req.params.slug);
+    const allProjects = (await projectService.findAll({ owner: 'ismi' })).map(mapToIsmiatiProject);
+    const idx = allProjects.findIndex((p) => p.slug === req.params.slug);
     if (idx === -1) {
       return res.status(404).json({ message: 'Proyek tidak ditemukan' });
     }
 
-    const project = data.projects[idx];
-    const prev = idx > 0 ? data.projects[idx - 1] : null;
-    const nextProject = idx < data.projects.length - 1 ? data.projects[idx + 1] : null;
+    const project = allProjects[idx];
+    const prev = idx > 0 ? allProjects[idx - 1] : null;
+    const nextProject = idx < allProjects.length - 1 ? allProjects[idx + 1] : null;
 
     res.json({
       data: {
