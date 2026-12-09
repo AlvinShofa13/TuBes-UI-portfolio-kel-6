@@ -1,0 +1,90 @@
+[
+  {
+    "id": 1,
+    "title": "Web Profile & Admin System — WAMEN HAM",
+    "category": "Web Development",
+    "period": "Januari 2025 – Juli 2025",
+    "role": "Web Developer",
+    "summary": "Pengembangan website profil interaktif serta panel pengelolaan admin dinamis untuk kebutuhan informasi publik.",
+    "background": "Dibutuhkan platform informasi resmi yang representatif, cepat diakses dari berbagai perangkat, serta mudah dikelola secara mandiri oleh tim pengelola konten tanpa harus mengubah kode secara langsung.",
+    "objective": "Membangun antarmuka publik yang responsif dan terstruktur sekaligus menyediakan dashboard admin fungsional untuk pembaruan profil, berita, serta dokumentasi kegiatan.",
+    "features": [
+      "Halaman profil dan publikasi responsif untuk desktop maupun perangkat mobile",
+      "Dashboard admin terpusat untuk pengelolaan konten dinamis",
+      "Autentikasi pengelola dan validasi input pada setiap form manajemen data",
+      "Navigasi informasi terstruktur untuk memudahkan pencarian konten publik"
+    ],
+    "techStack": ["Laravel", "PHP", "MySQL", "HTML", "CSS", "JavaScript"],
+    "contribution": "Mengembangkan antarmuka frontend yang interaktif dan responsif serta membangun sistem pengelolaan admin di sisi backend hingga terintegrasi penuh dengan database.",
+    "visualLabel": "Pratinjau Antarmuka Portal Publik & Panel Admin WAMEN HAM",
+    "imageUrl": "",
+    "repoUrl": "",
+    "demoUrl": ""
+  },
+  {
+    "id": 2,
+    "title": "Website & Content Management — Galeri Buku Jakarta",
+    "category": "Web Development",
+    "period": "Maret 2023 – Sekarang",
+    "role": "Web Developer (Frontend & Backend)",
+    "summary": "Pengembangan dan pemeliharaan website katalog serta sistem manajemen konten dari sisi antarmuka hingga optimasi performa database.",
+    "background": "Galeri Buku Jakarta memerlukan platform digital yang stabil untuk menampilkan koleksi dan informasi secara rapi sekaligus memudahkan pengelolaan katalog secara berkelanjutan.",
+    "objective": "Menyediakan pengalaman jelajah katalog yang ringan dan responsif bagi pengunjung serta menyederhanakan alur pengelolaan konten harian bagi tim operasional.",
+    "features": [
+      "Antarmuka katalog responsif dengan tata letak bersih dan mudah dipindai",
+      "Sistem manajemen konten terintegrasi database MySQL",
+      "Alur pencarian dan pengelompokan koleksi yang terstruktur",
+      "Optimasi query dan aset halaman untuk menjaga kecepatan muat"
+    ],
+    "techStack": ["PHP", "Laravel", "MySQL", "Responsive UI"],
+    "contribution": "Mengembangkan dan memelihara fitur frontend maupun backend, merancang alur sistem, mengintegrasikan database, mengelola pembaruan konten, serta melakukan optimasi performa berkala.",
+    "visualLabel": "Tampilan Halaman Katalog & Pengelolaan Konten Galeri Buku Jakarta",
+    "imageUrl": "",
+    "repoUrl": "",
+    "demoUrl": ""
+  },
+  {
+    "id": 3,
+    "title": "Offline 3D Android Games — PT. Khailabs",
+    "category": "Game Development",
+    "period": "Juni 2022 – Desember 2022",
+    "role": "Game Developer (Magang)",
+    "summary": "Pengembangan 2 game Android 3D offline beserta perancangan konsep desain visual 3D untuk kebutuhan pitching internal.",
+    "background": "Studio membutuhkan prototipe dan produk game kasual 3D di perangkat Android yang tetap lancar dimainkan tanpa koneksi internet serta memiliki arahan visual yang kuat sejak tahap pra-produksi.",
+    "objective": "Merilis 2 game Android 3D offline yang siap dimainkan dan menyusun materi konsep desain 3D serta key visual yang komunikatif untuk evaluasi tim internal.",
+    "features": [
+      "Dua judul game Android 3D yang berjalan penuh secara offline",
+      "Desain level, aset lingkungan 3D, dan kontrol sentuh ramah layar mobile",
+      "Dokumen konsep permainan dan key visual untuk presentasi pitching proyek",
+      "Penyesuaian performa grafis 3D untuk perangkat Android kelas menengah"
+    ],
+    "techStack": ["3D Game Design", "Android Offline", "Key Visual"],
+    "contribution": "Mengerjakan pengembangan 2 game Android offline serta menyusun dan mempresentasikan konsep desain 3D dan key visual kepada tim internal pada sesi pitching proyek.",
+    "visualLabel": "Konsep Key Visual & Tangkapan Gameplay 3D Android",
+    "imageUrl": "",
+    "repoUrl": "",
+    "demoUrl": ""
+  },
+  {
+    "id": 4,
+    "title": "Software & Technical Documentation — PT. Neuronworks Indonesia",
+    "category": "Technical Writing",
+    "period": "September 2026 – Sekarang",
+    "role": "Technical Writer",
+    "summary": "Penyusunan dokumentasi teknis perangkat lunak, spesifikasi kebutuhan sistem, dan dokumen pengujian lintas tim engineering.",
+    "background": "Pengembangan solusi perangkat lunak dan AI skala korporasi membutuhkan dokumentasi spesifikasi dan alur sistem yang presisi agar komunikasi antara analis, developer, QA, dan klien tetap selaras.",
+    "objective": "Menstandarkan dokumentasi teknis proyek sehingga proses pengembangan, pengujian UAT, hingga serah terima sistem berjalan terukur dan minim salah tafsir.",
+    "features": [
+      "Dokumen spesifikasi kebutuhan sistem dan penjabaran alur fungsional",
+      "Dokumentasi teknis modul aplikasi yang konsisten dan mudah ditelusuri",
+      "Penyusunan skenario dan dokumen pendukung User Acceptance Testing (UAT)",
+      "Sinkronisasi revisi spesifikasi bersama tim produk dan pengembang"
+    ],
+    "techStack": ["System Documentation", "Requirement Analysis", "UAT Docs"],
+    "contribution": "Menyusun dokumentasi teknis perangkat lunak dan spesifikasi kebutuhan sistem serta berkolaborasi langsung lintas tim pengembangan untuk memastikan akurasi dokumentasi.",
+    "visualLabel": "Struktur Spesifikasi Sistem & Dokumentasi Teknis Proyek",
+    "imageUrl": "",
+    "repoUrl": "",
+    "demoUrl": ""
+  }
+]
