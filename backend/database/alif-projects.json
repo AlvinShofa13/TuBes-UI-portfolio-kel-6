@@ -1,0 +1,39 @@
+[
+  {
+    "title": "Capstone Percetakan",
+    "slug": "capstone-percetakan",
+    "category": "Web / AI Capstone",
+    "period": "",
+    "role": "Kontributor Bagian AI",
+    "summary": "Proyek capstone terkait sistem percetakan. Kontribusi utama berfokus pada pengembangan bagian AI; pengembangan sisi web dikerjakan oleh teman satu tim.",
+    "background": "Proyek capstone tim dengan pembagian peran: pengembangan komponen/fitur AI ditangani oleh Alif, sementara implementasi web dilakukan oleh rekan tim.",
+    "objective": "Mengembangkan bagian AI yang dibutuhkan pada solusi capstone percetakan sesuai kebutuhan tim.",
+    "features": [
+      "Kontribusi pada pengembangan fitur/komponen AI (sesuai scope proyek)",
+      "Kolaborasi dengan tim pada integrasi ke aplikasi web"
+    ],
+    "techStack": ["TypeScript", "AI/ML"],
+    "contribution": "Mengembangkan dan mengintegrasikan bagian AI; sisi web dikembangkan oleh teman satu tim.",
+    "visualLabel": "Capstone Percetakan (GitHub)",
+    "imageUrl": "",
+    "repoUrl": "https://github.com/Lipp12/capstone-percetakan",
+    "demoUrl": ""
+  },
+  {
+    "title": "Car Rent",
+    "slug": "car-rent",
+    "category": "Web",
+    "period": "",
+    "role": "Kontributor Proyek",
+    "summary": "Proyek website sewa mobil berbasis HTML sebagai bagian dari portofolio.",
+    "background": "",
+    "objective": "",
+    "features": [],
+    "techStack": ["HTML"],
+    "contribution": "",
+    "visualLabel": "Car Rent (GitHub)",
+    "imageUrl": "",
+    "repoUrl": "https://github.com/Lipp12/car-rent",
+    "demoUrl": ""
+  }
+]

@@ -1,5 +1,5 @@
 /**
- * Seed akun admin awal dari .env + data proyek awal dari JSON Dito & Ismi.
+ * Seed akun admin awal dari .env + data proyek awal dari JSON Dito, Ismi, Alif.
  * Jalankan: npm run seed
  */
 require('dotenv').config();
@@ -7,6 +7,7 @@ const bcrypt = require('bcrypt');
 const pool = require('../src/config/db');
 const ditoProjects = require('./dito-projects.json');
 const ismiatiData = require('../src/modules/ismiati/ismiati.data.json');
+const alifProjects = require('./alif-projects.json');
 
 function slugify(text) {
   return String(text || '')
@@ -92,10 +93,14 @@ async function seed() {
   for (const p of ismiatiData.projects || []) {
     await upsertProject('ismi', p);
   }
+
+  for (const p of alifProjects) {
+    await upsertProject('alif', p);
+  }
 }
 
 seed()
-  .then(() => console.log('Seed selesai (admin + project dito & ismi)'))
+  .then(() => console.log('Seed selesai (admin + project dito, ismi, alif)'))
   .catch((err) => {
     console.error('Seed gagal:', err);
     process.exitCode = 1;
