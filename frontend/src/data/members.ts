@@ -67,9 +67,12 @@ export const members: Member[] = [
     photo: '/assets/members/alif.jpg',
     nim: '102042300057',
     initials: 'AM',
-    description: 'Placeholder — replace with a short personal description.',
-    skills: ['After Effects', 'Framer Motion', 'Three.js', 'GSAP'],
-    projects: [{ title: 'Project A', description: 'Placeholder project description.' }],
-    socialLinks: [{ label: 'GitHub', url: '#' }],
+    description: 'Fokus pada pengembangan bagian AI dalam proyek tim; pengembangan web umumnya dikerjakan oleh rekan satu tim.',
+    skills: ['AI/ML', 'Python', 'TypeScript', 'Vue.js', 'Git'],
+    projects: [
+      { title: 'Capstone Percetakan', description: 'Kontribusi pada bagian AI; pengembangan web dikerjakan oleh teman satu tim.' },
+      { title: 'Car Rent', description: 'Proyek web (HTML) — lihat repositori GitHub.' },
+    ],
+    socialLinks: [{ label: 'GitHub', url: 'https://github.com/Lipp12' }],
   },
 ]
