@@ -1,7 +1,8 @@
 <script setup>
-import { onMounted, ref } from 'vue';
+import { nextTick, onBeforeUnmount, onMounted, ref } from 'vue';
 import '@/features/ismiati/styles/ismiati.css';
 import { fetchIsmiatiProfile } from '@/features/ismiati/api/ismiatiApi';
+import { useBookmarks } from '@/features/ismiati/composables/useBookmarks';
 import BaseButton from '@/features/ismiati/components/ui/BaseButton.vue';
 import BaseBadge from '@/features/ismiati/components/ui/BaseBadge.vue';
 import ToastNotification from '@/features/ismiati/components/ui/ToastNotification.vue';
@@ -29,6 +30,31 @@ const photoError = ref(false);
 const profile = ref(null);
 const profileLoading = ref(true);
 const profileError = ref('');
+const { bookmarkCount } = useBookmarks();
+
+let sectionObserver = null;
+
+function setupSectionObserver() {
+  if (typeof window === 'undefined' || !('IntersectionObserver' in window)) return;
+  sectionObserver?.disconnect();
+
+  sectionObserver = new IntersectionObserver(
+    (entries) => {
+      const visible = entries
+        .filter((entry) => entry.isIntersecting)
+        .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+      if (visible[0]?.target?.id) {
+        activeSection.value = visible[0].target.id;
+      }
+    },
+    { rootMargin: '-20% 0px -55% 0px', threshold: [0.1, 0.35] }
+  );
+
+  navItems.forEach((item) => {
+    const el = document.getElementById(item.id);
+    if (el) sectionObserver.observe(el);
+  });
+}
 
 async function loadProfile() {
   profileLoading.value = true;
@@ -39,6 +65,8 @@ async function loadProfile() {
     profileError.value = err.message || 'Gagal memuat data profil Ismiati.';
   } finally {
     profileLoading.value = false;
+    await nextTick();
+    setupSectionObserver();
   }
 }
 
@@ -51,7 +79,14 @@ function scrollToSection(id) {
   }
 }
 
-onMounted(loadProfile);
+onMounted(() => {
+  loadProfile();
+  setupSectionObserver();
+});
+
+onBeforeUnmount(() => {
+  sectionObserver?.disconnect();
+});
 </script>
 
 <template>
@@ -155,11 +190,18 @@ onMounted(loadProfile);
                 v-for="item in navItems"
                 :key="item.id"
                 :href="`#${item.id}`"
-                class="ismi-nav-link px-3 py-2 rounded-r-xl text-sm"
+                class="ismi-nav-link px-3 py-2 rounded-r-xl text-sm flex items-center justify-between gap-2"
                 :class="{ 'is-active': activeSection === item.id }"
                 @click.prevent="scrollToSection(item.id)"
               >
-                {{ item.label }}
+                <span>{{ item.label }}</span>
+                <span
+                  v-if="item.id === 'proyek' && bookmarkCount > 0"
+                  class="text-[11px] px-2 py-0.5 rounded-full bg-purple-500/20 text-purple-200 border border-purple-400/35"
+                  :title="`${bookmarkCount} proyek tersimpan`"
+                >
+                  ★ {{ bookmarkCount }}
+                </span>
               </a>
             </nav>
 
