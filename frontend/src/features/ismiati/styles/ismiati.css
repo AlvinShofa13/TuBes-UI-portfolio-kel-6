@@ -75,3 +75,10 @@
   outline: 2px solid #818cf8;
   outline-offset: 2px;
 }
+
+@media (max-width: 1023px) {
+  .ismiati-theme {
+    background-attachment: scroll;
+    overflow-x: clip;
+  }
+}
