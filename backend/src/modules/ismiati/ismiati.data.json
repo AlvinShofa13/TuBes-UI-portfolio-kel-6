@@ -1,0 +1,265 @@
+{
+  "profile": {
+    "id": "ismiati",
+    "slug": "ismiati",
+    "name": "Ismiati Andini",
+    "initials": "IA",
+    "nim": "1020423000056",
+    "photo": "/assets/members/ismiati.jpg",
+    "headline": "IT Project Administrator | System Analyst & UI/UX Designer",
+    "location": "Kota Depok, Jawa Barat",
+    "about": "Mahasiswi aktif S1 Sistem Informasi Universitas Telkom Jakarta yang memiliki ketertarikan pada bidang bisnis, komunikasi sosial, manajemen kegiatan, serta analisis sistem. Berpengalaman di lingkungan profesional maupun proyek akademik dalam analisis kebutuhan, administrasi proyek IT, komunikasi, kolaborasi tim, dan pengelolaan waktu secara efektif.",
+    "highlights": [
+      { "label": "Peran Aktif", "value": "IT Project Admin" },
+      { "label": "Fokus Bidang", "value": "System Analysis & UI/UX" },
+      { "label": "Proyek Portofolio", "value": "6 Proyek" }
+    ],
+    "education": {
+      "degree": "S1 Sistem Informasi",
+      "institution": "Telkom University Jakarta",
+      "period": "Sekarang",
+      "focus": "Analisis Sistem, Enterprise Architecture, Proses Bisnis (BPMN 2.0), dan Desain UI/UX"
+    },
+    "contact": {
+      "email": "ismiatiandini6@gmail.com",
+      "phone": "0857-1184-6938",
+      "whatsapp": "https://wa.me/6285711846938",
+      "location": "Kota Depok, Jawa Barat",
+      "github": "",
+      "linkedin": ""
+    },
+    "experiences": [
+      {
+        "id": "peruri-ina-digital",
+        "role": "Intern IT Project Administrator",
+        "organization": "Perum Peruri (INA DIGITAL)",
+        "location": "Jakarta",
+        "period": "2026 – Sekarang",
+        "type": "Magang",
+        "summary": "Mendukung operasional administrasi proyek IT, koordinasi rekrutmen talenta teknologi, serta dokumentasi rapat lintas tim.",
+        "responsibilities": [
+          "Mengelola proses rekrutmen talenta IT secara menyeluruh, mulai dari screening CV, penjadwalan wawancara, hingga koordinasi kandidat dan user internal.",
+          "Menyusun Minutes of Meeting (MOM) secara terstruktur untuk mendokumentasikan keputusan dan tindak lanjut rapat.",
+          "Mengecek dan memvalidasi timesheet karyawan maupun talenta IT secara berkala."
+        ],
+        "tags": ["IT Project Administration", "Talent Recruitment", "MOM", "Timesheet Validation"]
+      },
+      {
+        "id": "pkbm-almeera-finance",
+        "role": "Financial Officer",
+        "organization": "PKBM Almeera",
+        "location": "Depok",
+        "period": "2025 – Sekarang",
+        "type": "Profesional",
+        "summary": "Bertanggung jawab atas perencanaan anggaran sekolah, pelaporan keuangan lembaga, serta ketertiban administrasi pengadaan dan pajak.",
+        "responsibilities": [
+          "Merancang dan mengelola Perencanaan Anggaran Kegiatan Sekolah (ARKAS) sesuai petunjuk teknis yang berlaku.",
+          "Menyusun laporan pertanggungjawaban keuangan (LPJ) serta pencatatan transaksi masuk dan keluar secara rinci.",
+          "Mengelola administrasi pengadaan barang/jasa dan kewajiban perpajakan lembaga."
+        ],
+        "tags": ["ARKAS", "LPJ Keuangan", "Administrasi Pengadaan", "Perpajakan"]
+      },
+      {
+        "id": "pkbm-almeera-ops",
+        "role": "Operations & Data Administrator",
+        "organization": "PKBM Almeera",
+        "location": "Depok",
+        "period": "Operasional Lembaga",
+        "type": "Profesional",
+        "summary": "Mengelola operasional administrasi harian sekolah, sinkronisasi data nasional pendidikan, dan pengarsipan dokumen resmi.",
+        "responsibilities": [
+          "Mengelola administrasi operasional sekolah dan pendataan lembaga secara berkala.",
+          "Melakukan pembaruan, verifikasi, dan sinkronisasi data peserta didik serta PTK pada sistem Dapodik, Verval PD, dan Verval PTK.",
+          "Merapikan arsip dokumen lembaga dan persuratan resmi sekolah."
+        ],
+        "tags": ["Dapodik", "Verval PD & PTK", "Data Verification", "Document Control"]
+      }
+    ],
+    "skills": [
+      {
+        "category": "Core & Soft Skills",
+        "items": [
+          { "name": "Kerja Tim & Kolaborasi", "level": "Kuat" },
+          { "name": "Komunikasi Interpersonal", "level": "Kuat" },
+          { "name": "Manajemen Waktu", "level": "Kuat" },
+          { "name": "Adaptasi dalam Organisasi", "level": "Kuat" }
+        ]
+      },
+      {
+        "category": "Domain & Technical Skills",
+        "items": [
+          { "name": "IT Project Administration", "level": "Mahir" },
+          { "name": "Enterprise Architecture (TOGAF ADM)", "level": "Mahir" },
+          { "name": "Business Process Modeling (BPMN 2.0)", "level": "Mahir" },
+          { "name": "UI/UX Design & Prototyping", "level": "Mahir" },
+          { "name": "System Analysis", "level": "Mahir" },
+          { "name": "Operations & Financial Administration", "level": "Mahir" }
+        ]
+      }
+    ]
+  },
+  "projects": [
+    {
+      "id": 1,
+      "slug": "enterprise-architecture-togaf-adm",
+      "title": "Perancangan Enterprise Architecture Menggunakan TOGAF ADM",
+      "period": "2025 – Sekarang",
+      "category": "Enterprise Architecture",
+      "summary": "Merancang arsitektur enterprise untuk digitalisasi proses persetujuan kontrak proyek.",
+      "background": "Proses persetujuan kontrak proyek yang masih berjalan manual sering menimbulkan hambatan koordinasi antar divisi, keterlambatan peninjauan dokumen, serta minimnya visibilitas status persetujuan secara real-time.",
+      "objectives": [
+        "Menyelaraskan kebutuhan bisnis dengan kapabilitas sistem informasi pada alur persetujuan kontrak proyek.",
+        "Memetakan kondisi arsitektur saat ini (baseline) dan arsitektur target untuk mendukung digitalisasi end-to-end.",
+        "Menyusun peta jalan implementasi yang terukur sebagai panduan pengembangan sistem."
+      ],
+      "deliverables": [
+        "Architecture Vision & Stakeholder Map",
+        "Business, Data, Application, dan Technology Architecture (Baseline & Target)",
+        "Gap Analysis Matrix untuk identifikasi kebutuhan perubahan",
+        "Implementation Roadmap digitalisasi persetujuan kontrak"
+      ],
+      "methodsAndTools": ["TOGAF ADM", "ArchiMate", "Gap Analysis", "Business Capability Mapping"],
+      "visualPreview": {
+        "label": "Blueprint Arsitektur TOGAF ADM",
+        "caption": "Ringkasan lapisan Business, Application, Data, dan Technology untuk alur persetujuan kontrak digital.",
+        "accent": "#0F4C5C"
+      },
+      "contribution": "Menganalisis alur persetujuan kontrak lintas unit, menyusun artefak TOGAF ADM dari fase Architecture Vision hingga Opportunities & Solutions, serta mendokumentasikan analisis kesenjangan (gap analysis)."
+    },
+    {
+      "id": 2,
+      "slug": "sistem-absensi-gaji-pekerja-proyek",
+      "title": "Sistem Absensi & Gaji Pekerja Proyek",
+      "period": "Proyek Akademik",
+      "category": "System Analysis",
+      "summary": "Merancang sistem absensi berbasis QR Code dan GPS untuk perhitungan gaji pekerja proyek secara otomatis.",
+      "background": "Pencatatan kehadiran pekerja lapangan secara manual rawan kesalahan rekap, duplikasi data, dan memperlambat perhitungan upah harian maupun lembur di akhir periode proyek.",
+      "objectives": [
+        "Memastikan validasi kehadiran pekerja di lokasi proyek menggunakan kombinasi QR Code dan titik koordinat GPS.",
+        "Mengotomatiskan rekap jam kerja, lembur, dan potongan ke dalam modul perhitungan gaji.",
+        "Menyediakan rancangan kebutuhan fungsional dan non-fungsional yang jelas bagi tim pengembang."
+      ],
+      "deliverables": [
+        "Dokumen Analisis Kebutuhan (SRS) fungsional & non-fungsional",
+        "Use Case Diagram, Activity Diagram, dan Sequence Diagram",
+        "Perancangan Entity Relationship Diagram (ERD) absensi & penggajian",
+        "Skema aturan bisnis perhitungan upah otomatis"
+      ],
+      "methodsAndTools": ["System Analysis", "UML", "ERD", "QR Code & GPS Validation Flow"],
+      "visualPreview": {
+        "label": "Alur Sistem Absensi QR + GPS & Payroll",
+        "caption": "Integrasi scan kehadiran di lokasi proyek dengan rekap otomatis komponen gaji pekerja.",
+        "accent": "#1E5F74"
+      },
+      "contribution": "Melakukan elisitasi kebutuhan pengguna lapangan dan admin payroll, menyusun pemodelan UML serta struktur data relasional, dan merumuskan alur validasi absensi hingga slip gaji."
+    },
+    {
+      "id": 3,
+      "slug": "ui-sistem-absensi",
+      "title": "UI Sistem Absensi",
+      "period": "Proyek Akademik",
+      "category": "UI/UX Design",
+      "summary": "Mendesain user flow, wireframe, dan prototype antarmuka aplikasi mobile sistem absensi.",
+      "background": "Pekerja proyek membutuhkan antarmuka mobile yang cepat dipahami, memiliki kontras tinggi untuk penggunaan luar ruangan, dan meminimalkan langkah saat melakukan check-in maupun check-out.",
+      "objectives": [
+        "Menyederhanakan alur absensi harian menjadi beberapa langkah cepat dan jelas.",
+        "Menyediakan feedback status kehadiran, lokasi GPS, dan riwayat absensi secara transparan.",
+        "Menghasilkan prototype interaktif yang siap diuji ke calon pengguna."
+      ],
+      "deliverables": [
+        "User Flow check-in, check-out, izin, dan rekap kehadiran",
+        "Low-Fidelity Wireframe seluruh layar utama aplikasi mobile",
+        "High-Fidelity UI Design & Interactive Prototype",
+        "Komponen UI dasar (tombol status, kartu riwayat, notifikasi validasi)"
+      ],
+      "methodsAndTools": ["Figma", "User Flow", "Wireframing", "Interactive Prototyping"],
+      "visualPreview": {
+        "label": "Mobile UI Prototype — Sistem Absensi",
+        "caption": "Layar beranda check-in QR/GPS, indikator lokasi valid, serta ringkasan riwayat kehadiran bulanan.",
+        "accent": "#C86D51"
+      },
+      "contribution": "Merancang struktur informasi dan user flow aplikasi mobile, membuat wireframe hingga desain high-fidelity, serta menyusun prototype interaktif untuk pengujian alur pengguna."
+    },
+    {
+      "id": 4,
+      "slug": "ui-website-pembelian-tiket-konser",
+      "title": "UI Website Pembelian Tiket Konser",
+      "period": "Proyek Akademik",
+      "category": "UI/UX Design",
+      "summary": "Merancang user flow, wireframe, dan antarmuka website pembelian tiket konser yang intuitif dan responsif.",
+      "background": "Tingginya trafik saat penjualan tiket konser menuntut tampilan website yang jelas dalam menyajikan jadwal, kategori kursi, ketersediaan tiket, serta proses checkout agar pengguna tidak bingung di bawah tekanan waktu.",
+      "objectives": [
+        "Mempermudah pencarian konser, perbandingan kategori tiket, dan pemilihan jumlah kursi.",
+        "Menjaga kejelasan tahapan checkout dengan indikator progres dan ringkasan pesanan yang transparan.",
+        "Menghadirkan tata letak responsif yang nyaman di desktop maupun perangkat mobile."
+      ],
+      "deliverables": [
+        "User Flow eksplorasi event hingga e-ticket",
+        "Wireframe responsif halaman beranda, detail konser, pilih tiket, dan checkout",
+        "High-Fidelity Web UI & Design System mini",
+        "Prototype alur pemesanan tiket end-to-end"
+      ],
+      "methodsAndTools": ["Figma", "Responsive Web Design", "Information Architecture", "Prototyping"],
+      "visualPreview": {
+        "label": "Web UI — Platform Tiket Konser",
+        "caption": "Katalog event, pilihan kategori tiket & harga transparan, serta alur checkout bertahap.",
+        "accent": "#9A4A38"
+      },
+      "contribution": "Mendesain alur pembelian tiket end-to-end, merancang tata letak katalog dan halaman checkout yang minim friksi, serta memastikan konsistensi hierarki visual di berbagai ukuran layar."
+    },
+    {
+      "id": 5,
+      "slug": "proses-bisnis-pt-nusa-kharisma-cemerlang",
+      "title": "Perancangan Proses Bisnis PT Nusa Kharisma Cemerlang",
+      "period": "Proyek Akademik",
+      "category": "Business Process",
+      "summary": "Memodelkan alur proses bisnis perusahaan konstruksi menggunakan standar BPMN 2.0.",
+      "background": "Operasional proyek konstruksi melibatkan banyak aktor mulai dari tim proyek, pengadaan, keuangan, hingga manajemen. Tanpa pemodelan proses yang baku, serah terima dokumen dan tanggung jawab mudah tumpang tindih.",
+      "objectives": [
+        "Mendokumentasikan alur kerja aktual (As-Is) secara terstandar menggunakan notasi BPMN 2.0.",
+        "Mengidentifikasi bottleneck, duplikasi aktivitas, dan titik rawan keterlambatan persetujuan.",
+        "Merumuskan rancangan proses usulan (To-Be) yang lebih ringkas dan terkendali."
+      ],
+      "deliverables": [
+        "Pemetaan aktor, pool, dan lane proses operasional konstruksi",
+        "Diagram Proses Bisnis As-Is berbasis standar BPMN 2.0",
+        "Analisis hambatan proses & rekomendasi perbaikan",
+        "Diagram Proses Bisnis To-Be yang teroptimasi"
+      ],
+      "methodsAndTools": ["BPMN 2.0", "Bizagi / Draw.io", "As-Is & To-Be Modeling", "Process Analysis"],
+      "visualPreview": {
+        "label": "Model BPMN 2.0 — PT Nusa Kharisma Cemerlang",
+        "caption": "Diagram kolaborasi lintas unit (Manajemen Proyek, Pengadaan, Keuangan) dari inisiasi hingga pelaporan.",
+        "accent": "#2E6F5E"
+      },
+      "contribution": "Mengidentifikasi aktivitas utama dan pemangku kepentingan di perusahaan konstruksi, memodelkan diagram BPMN 2.0 As-Is dan To-Be, serta menyusun rekomendasi efisiensi alur koordinasi."
+    },
+    {
+      "id": 6,
+      "slug": "manajemen-proyek-pengembangan-website",
+      "title": "Perancangan Manajemen Proyek Pengembangan Website",
+      "period": "Proyek Akademik",
+      "category": "Project Management",
+      "summary": "Menyusun perencanaan manajemen proyek pengembangan website mencakup ruang lingkup, jadwal, dan pembagian peran.",
+      "background": "Pengembangan website kerap meleset dari target waktu dan ruang lingkup apabila perencanaan aktivitas, ketergantungan tugas, risiko, serta tanggung jawab anggota tim tidak dirumuskan sejak awal.",
+      "objectives": [
+        "Mendefinisikan ruang lingkup kerja (scope) dan deliverables website secara terstruktur.",
+        "Menyusun jadwal pelaksanaan proyek, milestone, serta pembagian peran tim yang jelas.",
+        "Menyiapkan kerangka pemantauan progres dan mitigasi risiko selama masa pengembangan."
+      ],
+      "deliverables": [
+        "Project Charter & Scope Statement",
+        "Work Breakdown Structure (WBS) pengembangan website",
+        "Jadwal proyek / Gantt Chart & daftar milestone utama",
+        "Matriks pembagian peran (RACI) dan daftar mitigasi risiko"
+      ],
+      "methodsAndTools": ["Project Management", "WBS", "Gantt Chart", "RACI Matrix", "Risk Register"],
+      "visualPreview": {
+        "label": "Project Plan — Pengembangan Website",
+        "caption": "Struktur WBS, timeline milestone per fase (Inisiasi, Desain, Pengembangan, Uji Coba), dan matriks RACI.",
+        "accent": "#3A5A78"
+      },
+      "contribution": "Menyusun dokumen perencanaan proyek meliputi WBS, penjadwalan timeline dan milestone, pemetaan tanggung jawab tim melalui RACI matrix, serta analisis risiko utama proyek."
+    }
+  ]
+}
