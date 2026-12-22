@@ -4,7 +4,6 @@ import '@/features/ismiati/styles/ismiati.css';
 import { fetchIsmiatiProfile } from '@/features/ismiati/api/ismiatiApi';
 import BaseButton from '@/features/ismiati/components/ui/BaseButton.vue';
 import BaseBadge from '@/features/ismiati/components/ui/BaseBadge.vue';
-import SectionHeader from '@/features/ismiati/components/ui/SectionHeader.vue';
 import ToastNotification from '@/features/ismiati/components/ui/ToastNotification.vue';
 import LoadingSkeleton from '@/features/ismiati/components/states/LoadingSkeleton.vue';
 import ErrorState from '@/features/ismiati/components/states/ErrorState.vue';
@@ -12,6 +11,7 @@ import HeroAboutSection from '@/features/ismiati/components/sections/HeroAboutSe
 import ExperienceSection from '@/features/ismiati/components/sections/ExperienceSection.vue';
 import SkillsSection from '@/features/ismiati/components/sections/SkillsSection.vue';
 import ProjectShowcaseSection from '@/features/ismiati/components/sections/ProjectShowcaseSection.vue';
+import ContactSection from '@/features/ismiati/components/sections/ContactSection.vue';
 
 const navItems = [
   { id: 'profil', label: 'Profil & Pendidikan' },
@@ -196,13 +196,7 @@ onMounted(loadProfile);
 
             <ProjectShowcaseSection />
 
-            <section id="kontak" class="scroll-mt-24 lg:scroll-mt-8 ismi-card p-6 sm:p-9">
-              <SectionHeader
-                eyebrow="05 · Terhubung"
-                title="Kontak"
-                subtitle="Tautan profesional dan form kontak dengan validasi real-time akan diisi pada Step 9."
-              />
-            </section>
+            <ContactSection :contact="profile?.contact" />
           </main>
 
           <footer class="pt-6 border-t border-indigo-300/15 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs sm:text-sm text-slate-400">
