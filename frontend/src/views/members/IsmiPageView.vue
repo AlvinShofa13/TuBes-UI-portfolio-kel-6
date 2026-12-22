@@ -11,6 +11,7 @@ import ErrorState from '@/features/ismiati/components/states/ErrorState.vue';
 import HeroAboutSection from '@/features/ismiati/components/sections/HeroAboutSection.vue';
 import ExperienceSection from '@/features/ismiati/components/sections/ExperienceSection.vue';
 import SkillsSection from '@/features/ismiati/components/sections/SkillsSection.vue';
+import ProjectShowcaseSection from '@/features/ismiati/components/sections/ProjectShowcaseSection.vue';
 
 const navItems = [
   { id: 'profil', label: 'Profil & Pendidikan' },
@@ -193,13 +194,7 @@ onMounted(loadProfile);
               <SkillsSection :skill-groups="profile.skills" />
             </template>
 
-            <section id="proyek" class="scroll-mt-24 lg:scroll-mt-8 ismi-card p-6 sm:p-9">
-              <SectionHeader
-                eyebrow="04 · Portofolio"
-                title="Proyek Pilihan"
-                subtitle="Daftar 6 proyek dengan pencarian, filter kategori, dan detail akan diisi pada Step 7–8."
-              />
-            </section>
+            <ProjectShowcaseSection />
 
             <section id="kontak" class="scroll-mt-24 lg:scroll-mt-8 ismi-card p-6 sm:p-9">
               <SectionHeader
