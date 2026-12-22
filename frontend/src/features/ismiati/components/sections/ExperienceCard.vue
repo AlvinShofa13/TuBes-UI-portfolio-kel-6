@@ -1,4 +1,5 @@
 <script setup>
+import { onBeforeUnmount, ref, watch } from 'vue';
 import BaseBadge from '../ui/BaseBadge.vue';
 
 defineProps({
@@ -13,6 +14,25 @@ defineProps({
 });
 
 const emit = defineEmits(['toggle']);
+const activeImage = ref(null);
+
+function handleKeydown(event) {
+  if (event.key === 'Escape') {
+    activeImage.value = null;
+  }
+}
+
+watch(activeImage, (img) => {
+  if (img) {
+    window.addEventListener('keydown', handleKeydown);
+  } else {
+    window.removeEventListener('keydown', handleKeydown);
+  }
+});
+
+onBeforeUnmount(() => {
+  window.removeEventListener('keydown', handleKeydown);
+});
 </script>
 
 <template>
@@ -85,11 +105,67 @@ const emit = defineEmits(['toggle']);
         </ul>
       </div>
 
+      <div v-if="experience.evidenceImages?.length" class="space-y-2.5 pt-1">
+        <p class="text-xs font-semibold uppercase tracking-[0.14em] text-purple-300">
+          Dokumentasi Kegiatan ({{ experience.evidenceImages.length }} Foto)
+        </p>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <button
+            v-for="(photo, idx) in experience.evidenceImages"
+            :key="photo.src || idx"
+            type="button"
+            class="group relative aspect-[4/3] overflow-hidden rounded-xl border border-indigo-300/20 bg-[#070a18] cursor-zoom-in"
+            :aria-label="`Perbesar ${photo.caption || 'dokumentasi kegiatan'}`"
+            @click="activeImage = photo"
+          >
+            <img
+              :src="photo.src"
+              :alt="photo.caption || experience.organization"
+              loading="lazy"
+              class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
+            />
+            <div
+              class="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 via-black/25 to-transparent px-2.5 py-2 text-left"
+            >
+              <span class="text-[11px] text-slate-100/95">Klik untuk perbesar</span>
+            </div>
+          </button>
+        </div>
+      </div>
+
       <div v-if="experience.tags?.length" class="flex flex-wrap gap-2 pt-1">
         <BaseBadge v-for="tag in experience.tags" :key="tag" variant="neutral" size="sm">
           {{ tag }}
         </BaseBadge>
       </div>
     </div>
+
+    <Teleport to="body">
+      <div
+        v-if="activeImage"
+        class="ismiati-theme fixed inset-0 z-[60] bg-black/90 backdrop-blur-md flex flex-col items-center justify-center p-4 sm:p-8 gap-3"
+        role="dialog"
+        aria-modal="true"
+        :aria-label="activeImage.caption || 'Dokumentasi kegiatan'"
+        @click.self="activeImage = null"
+      >
+        <button
+          type="button"
+          class="absolute top-4 right-4 w-10 h-10 rounded-full border border-white/25 bg-white/10 text-white hover:bg-white/20 cursor-pointer"
+          aria-label="Tutup pratinjau foto"
+          @click="activeImage = null"
+        >
+          ✕
+        </button>
+        <img
+          :src="activeImage.src"
+          :alt="activeImage.caption"
+          class="max-w-full max-h-[82vh] rounded-2xl border border-indigo-300/25 shadow-2xl object-contain"
+        />
+        <p v-if="activeImage.caption" class="text-xs sm:text-sm text-slate-200 text-center">
+          {{ activeImage.caption }}
+        </p>
+      </div>
+    </Teleport>
   </article>
 </template>

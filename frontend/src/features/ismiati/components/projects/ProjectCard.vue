@@ -1,4 +1,5 @@
 <script setup>
+import { computed, ref, watch } from 'vue';
 import BaseBadge from '../ui/BaseBadge.vue';
 import BaseButton from '../ui/BaseButton.vue';
 
@@ -15,6 +16,15 @@ const props = defineProps({
 
 const emit = defineEmits(['select', 'toggle-bookmark']);
 
+const imageFailed = ref(false);
+const thumbnailSrc = computed(
+  () => props.project.visualPreview?.image || props.project.imageUrl || ''
+);
+
+watch(thumbnailSrc, () => {
+  imageFailed.value = false;
+});
+
 function categoryVariant(category) {
   if (category === 'UI/UX Design') return 'accent';
   if (category === 'Enterprise Architecture' || category === 'System Analysis') return 'primary';
@@ -27,6 +37,24 @@ function categoryVariant(category) {
     class="group flex flex-col justify-between rounded-2xl border border-indigo-300/15 bg-white/[0.03] p-5 sm:p-6 transition-all duration-200 hover:border-purple-400/45 hover:bg-white/[0.05] hover:-translate-y-0.5 hover:shadow-[0_14px_34px_rgba(37,99,235,0.16)]"
   >
     <div class="space-y-4">
+      <div
+        v-if="thumbnailSrc && !imageFailed"
+        class="relative aspect-video w-full overflow-hidden rounded-xl border border-indigo-300/20 bg-[#070a18] cursor-pointer"
+        @click="emit('select', project)"
+      >
+        <img
+          :src="thumbnailSrc"
+          :alt="`Evidence ${project.title}`"
+          loading="lazy"
+          class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+          @error="imageFailed = true"
+        />
+        <div
+          class="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#070a18]/55 via-transparent to-transparent"
+          aria-hidden="true"
+        />
+      </div>
+
       <div class="flex items-start justify-between gap-3">
         <div class="flex flex-wrap items-center gap-2">
           <BaseBadge :variant="categoryVariant(project.category)" size="sm">

@@ -1,5 +1,5 @@
 <script setup>
-import { onBeforeUnmount, ref, watch } from 'vue';
+import { computed, onBeforeUnmount, ref, watch } from 'vue';
 import { fetchIsmiatiProjectBySlug } from '../../api/ismiatiApi';
 import BaseBadge from '../ui/BaseBadge.vue';
 import BaseButton from '../ui/BaseButton.vue';
@@ -24,8 +24,17 @@ const prevProject = ref(null);
 const nextProject = ref(null);
 const loading = ref(false);
 const error = ref('');
+const evidenceImageFailed = ref(false);
+const lightboxOpen = ref(false);
+
+const evidenceImageSrc = computed(
+  () => detail.value?.visualPreview?.image || detail.value?.imageUrl || ''
+);
 
 async function loadDetail(targetSlug) {
+  evidenceImageFailed.value = false;
+  lightboxOpen.value = false;
+
   if (!targetSlug) {
     detail.value = null;
     prevProject.value = null;
@@ -49,7 +58,12 @@ async function loadDetail(targetSlug) {
 }
 
 function handleKeydown(event) {
-  if (event.key === 'Escape' && props.slug) {
+  if (event.key !== 'Escape') return;
+  if (lightboxOpen.value) {
+    lightboxOpen.value = false;
+    return;
+  }
+  if (props.slug) {
     emit('close');
   }
 }
@@ -153,16 +167,47 @@ onBeforeUnmount(() => {
             >
               <div class="flex items-center justify-between gap-2 mb-4">
                 <span class="text-[11px] font-semibold uppercase tracking-[0.18em] text-indigo-200">
-                  Dokumentasi Visual · Preview
+                  Dokumentasi Visual · Evidence
                 </span>
-                <div class="flex items-center gap-1.5" aria-hidden="true">
+                <BaseButton
+                  v-if="evidenceImageSrc && !evidenceImageFailed"
+                  variant="outline"
+                  size="sm"
+                  @click="lightboxOpen = true"
+                >
+                  Perbesar Gambar
+                </BaseButton>
+                <div v-else class="flex items-center gap-1.5" aria-hidden="true">
                   <span class="w-2.5 h-2.5 rounded-full bg-blue-400/60" />
                   <span class="w-2.5 h-2.5 rounded-full bg-indigo-400/60" />
                   <span class="w-2.5 h-2.5 rounded-full bg-purple-400/60" />
                 </div>
               </div>
 
-              <div class="rounded-xl border border-white/12 bg-[#070a18]/75 p-5 space-y-2.5">
+              <div
+                v-if="evidenceImageSrc && !evidenceImageFailed"
+                class="space-y-3"
+              >
+                <button
+                  type="button"
+                  class="block w-full overflow-hidden rounded-xl border border-white/15 bg-[#070a18] cursor-zoom-in"
+                  :aria-label="`Perbesar gambar evidence ${detail.title}`"
+                  @click="lightboxOpen = true"
+                >
+                  <img
+                    :src="evidenceImageSrc"
+                    :alt="detail.visualPreview?.label || detail.title"
+                    class="w-full max-h-80 object-contain mx-auto"
+                    @error="evidenceImageFailed = true"
+                  />
+                </button>
+                <p class="text-xs sm:text-sm text-slate-200/85 leading-relaxed">
+                  <strong class="text-white">{{ detail.visualPreview?.label }}:</strong>
+                  {{ detail.visualPreview?.caption || detail.summary }}
+                </p>
+              </div>
+
+              <div v-else class="rounded-xl border border-white/12 bg-[#070a18]/75 p-5 space-y-2.5">
                 <p class="ismi-heading text-lg font-semibold text-slate-50">
                   {{ detail.visualPreview?.label || detail.title }}
                 </p>
@@ -269,6 +314,26 @@ onBeforeUnmount(() => {
           </BaseButton>
         </footer>
       </aside>
+
+      <div
+        v-if="lightboxOpen && evidenceImageSrc"
+        class="fixed inset-0 z-[60] bg-black/90 backdrop-blur-md flex items-center justify-center p-4 sm:p-8"
+        @click.self="lightboxOpen = false"
+      >
+        <button
+          type="button"
+          class="absolute top-4 right-4 w-10 h-10 rounded-full border border-white/25 bg-white/10 text-white hover:bg-white/20 cursor-pointer"
+          aria-label="Tutup tampilan perbesar"
+          @click="lightboxOpen = false"
+        >
+          ✕
+        </button>
+        <img
+          :src="evidenceImageSrc"
+          :alt="detail?.visualPreview?.label || detail?.title"
+          class="max-w-full max-h-[88vh] rounded-2xl border border-indigo-300/25 shadow-2xl object-contain"
+        />
+      </div>
     </div>
   </Teleport>
 </template>
