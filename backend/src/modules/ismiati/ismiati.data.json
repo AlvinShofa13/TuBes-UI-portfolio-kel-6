@@ -42,7 +42,21 @@
           "Menyusun Minutes of Meeting (MOM) secara terstruktur untuk mendokumentasikan keputusan dan tindak lanjut rapat.",
           "Mengecek dan memvalidasi timesheet karyawan maupun talenta IT secara berkala."
         ],
-        "tags": ["IT Project Administration", "Talent Recruitment", "MOM", "Timesheet Validation"]
+        "tags": ["IT Project Administration", "Talent Recruitment", "MOM", "Timesheet Validation"],
+        "evidenceImages": [
+          {
+            "src": "/assets/ismiati/experience/magang-peruri-1.jpg",
+            "caption": "Dokumentasi Magang Perum Peruri (INA DIGITAL) #1"
+          },
+          {
+            "src": "/assets/ismiati/experience/magang-peruri-2.jpg",
+            "caption": "Dokumentasi Magang Perum Peruri (INA DIGITAL) #2"
+          },
+          {
+            "src": "/assets/ismiati/experience/magang-peruri-3.jpg",
+            "caption": "Dokumentasi Magang Perum Peruri (INA DIGITAL) #3"
+          }
+        ]
       },
       {
         "id": "pkbm-almeera-finance",
@@ -122,7 +136,8 @@
       "visualPreview": {
         "label": "Blueprint Arsitektur TOGAF ADM",
         "caption": "Ringkasan lapisan Business, Application, Data, dan Technology untuk alur persetujuan kontrak digital.",
-        "accent": "#0F4C5C"
+        "accent": "#0F4C5C",
+        "image": "/assets/ismiati/projects/project-1-togaf.png"
       },
       "contribution": "Menganalisis alur persetujuan kontrak lintas unit, menyusun artefak TOGAF ADM dari fase Architecture Vision hingga Opportunities & Solutions, serta mendokumentasikan analisis kesenjangan (gap analysis)."
     },
@@ -149,7 +164,8 @@
       "visualPreview": {
         "label": "Alur Sistem Absensi QR + GPS & Payroll",
         "caption": "Integrasi scan kehadiran di lokasi proyek dengan rekap otomatis komponen gaji pekerja.",
-        "accent": "#1E5F74"
+        "accent": "#1E5F74",
+        "image": "/assets/ismiati/projects/project-2-absensi-gaji.png"
       },
       "contribution": "Melakukan elisitasi kebutuhan pengguna lapangan dan admin payroll, menyusun pemodelan UML serta struktur data relasional, dan merumuskan alur validasi absensi hingga slip gaji."
     },
@@ -176,7 +192,8 @@
       "visualPreview": {
         "label": "Mobile UI Prototype — Sistem Absensi",
         "caption": "Layar beranda check-in QR/GPS, indikator lokasi valid, serta ringkasan riwayat kehadiran bulanan.",
-        "accent": "#C86D51"
+        "accent": "#C86D51",
+        "image": "/assets/ismiati/projects/project-3-ui-absensi.png"
       },
       "contribution": "Merancang struktur informasi dan user flow aplikasi mobile, membuat wireframe hingga desain high-fidelity, serta menyusun prototype interaktif untuk pengujian alur pengguna."
     },
@@ -203,7 +220,8 @@
       "visualPreview": {
         "label": "Web UI — Platform Tiket Konser",
         "caption": "Katalog event, pilihan kategori tiket & harga transparan, serta alur checkout bertahap.",
-        "accent": "#9A4A38"
+        "accent": "#9A4A38",
+        "image": "/assets/ismiati/projects/project-4-ui-tiket-konser.png"
       },
       "contribution": "Mendesain alur pembelian tiket end-to-end, merancang tata letak katalog dan halaman checkout yang minim friksi, serta memastikan konsistensi hierarki visual di berbagai ukuran layar."
     },
@@ -230,7 +248,8 @@
       "visualPreview": {
         "label": "Model BPMN 2.0 — PT Nusa Kharisma Cemerlang",
         "caption": "Diagram kolaborasi lintas unit (Manajemen Proyek, Pengadaan, Keuangan) dari inisiasi hingga pelaporan.",
-        "accent": "#2E6F5E"
+        "accent": "#2E6F5E",
+        "image": "/assets/ismiati/projects/project-5-bpmn-nkc.png"
       },
       "contribution": "Mengidentifikasi aktivitas utama dan pemangku kepentingan di perusahaan konstruksi, memodelkan diagram BPMN 2.0 As-Is dan To-Be, serta menyusun rekomendasi efisiensi alur koordinasi."
     },
@@ -257,7 +276,8 @@
       "visualPreview": {
         "label": "Project Plan — Pengembangan Website",
         "caption": "Struktur WBS, timeline milestone per fase (Inisiasi, Desain, Pengembangan, Uji Coba), dan matriks RACI.",
-        "accent": "#3A5A78"
+        "accent": "#3A5A78",
+        "image": "/assets/ismiati/projects/project-6-manajemen-proyek.png"
       },
       "contribution": "Menyusun dokumen perencanaan proyek meliputi WBS, penjadwalan timeline dan milestone, pemetaan tanggung jawab tim melalui RACI matrix, serta analisis risiko utama proyek."
     }

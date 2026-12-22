@@ -153,13 +153,13 @@ onBeforeUnmount(() => {
 
             <div class="relative flex items-center lg:flex-col lg:items-start gap-4">
               <div
-                class="w-16 h-16 lg:w-20 lg:h-20 rounded-2xl overflow-hidden border border-purple-400/30 bg-gradient-to-br from-[#1e2959] via-[#271b59] to-[#0f172a] flex items-center justify-center shrink-0 shadow-[0_8px_24px_rgba(99,102,241,0.25)]"
+                class="w-18 h-18 lg:w-24 lg:h-24 rounded-2xl overflow-hidden border border-purple-400/35 bg-gradient-to-br from-[#1e2959] via-[#271b59] to-[#0f172a] flex items-center justify-center shrink-0 shadow-[0_8px_24px_rgba(99,102,241,0.28)]"
               >
                 <img
                   v-if="!photoError"
                   :src="profile?.photo || photoUrl"
                   :alt="`Foto ${profile?.name || 'Ismiati Andini'}`"
-                  class="w-full h-full object-cover"
+                  class="w-full h-full object-cover object-top"
                   @error="photoError = true"
                 />
                 <span v-else class="ismi-heading text-xl lg:text-2xl font-semibold text-indigo-100">
