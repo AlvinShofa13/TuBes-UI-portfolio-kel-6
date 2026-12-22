@@ -9,6 +9,7 @@ import ToastNotification from '@/features/ismiati/components/ui/ToastNotificatio
 import LoadingSkeleton from '@/features/ismiati/components/states/LoadingSkeleton.vue';
 import ErrorState from '@/features/ismiati/components/states/ErrorState.vue';
 import HeroAboutSection from '@/features/ismiati/components/sections/HeroAboutSection.vue';
+import ExperienceSection from '@/features/ismiati/components/sections/ExperienceSection.vue';
 import SkillsSection from '@/features/ismiati/components/sections/SkillsSection.vue';
 
 const navItems = [
@@ -187,13 +188,7 @@ onMounted(loadProfile);
             <template v-else-if="profile">
               <HeroAboutSection :profile="profile" @navigate="scrollToSection" />
 
-              <section id="pengalaman" class="scroll-mt-24 lg:scroll-mt-8 ismi-card p-6 sm:p-9">
-                <SectionHeader
-                  eyebrow="02 · Riwayat Kerja"
-                  title="Pengalaman Profesional"
-                  subtitle="Bagian pengalaman (Perum Peruri & PKBM Almeera) akan diisi pada Step 6."
-                />
-              </section>
+              <ExperienceSection :experiences="profile.experiences" />
 
               <SkillsSection :skill-groups="profile.skills" />
             </template>
