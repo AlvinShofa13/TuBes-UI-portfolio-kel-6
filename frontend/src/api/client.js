@@ -5,7 +5,7 @@
  * - Otomatis sisipkan Bearer token jika ada
  * - Lempar Error bila response tidak ok
  */
-const BASE_URL = import.meta.env.VITE_API_URL;
+const BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:3000/api';
 export const TOKEN_KEY = 'token';
 
 export async function request(path, { method = 'GET', body, headers = {} } = {}) {

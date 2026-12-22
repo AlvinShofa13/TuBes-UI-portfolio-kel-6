@@ -1,18 +1,41 @@
 <script setup>
-import { useMember } from '@/composables/useMember';
-
-const { member, loading, error } = useMember('anggota-4');
+import DitoNavbar from '@/features/dito/components/DitoNavbar.vue';
+import HeroAboutSection from '@/features/dito/components/sections/HeroAboutSection.vue';
+import ExperienceSection from '@/features/dito/components/sections/ExperienceSection.vue';
+import SkillsContactSection from '@/features/dito/components/sections/SkillsContactSection.vue';
+import ProjectShowcaseSection from '@/features/dito/components/sections/ProjectShowcaseSection.vue';
+import { profileData } from '@/features/dito/data/profileData';
 </script>
 
 <template>
-  <section class="member-page">
-    <p v-if="loading">Memuat...</p>
-    <p v-else-if="error">Gagal memuat data.</p>
-    <template v-else-if="member">
-      <!-- TODO: profil -->
-      <!-- TODO: daftar project (member.projects) -->
-    </template>
-  </section>
-</template>
+  <div class="min-h-screen bg-slate-50 text-slate-900 flex flex-col">
+    <DitoNavbar />
 
-<style scoped></style>
+    <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 space-y-16">
+      <HeroAboutSection id="profil" :profile="profileData" />
+
+      <ExperienceSection
+        id="pengalaman"
+        :experiences="profileData.experiences"
+        :certifications="profileData.certifications"
+      />
+
+      <SkillsContactSection
+        :technical-skills="profileData.technicalSkills"
+        :soft-skills="profileData.softSkills"
+        :contacts="profileData.contacts"
+      >
+        <ProjectShowcaseSection id="proyek" />
+      </SkillsContactSection>
+    </main>
+
+    <footer class="border-t border-slate-200 bg-white py-6">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
+        <p>&copy; {{ new Date().getFullYear() }} {{ profileData.fullName }} &mdash; Kelompok 6 UI Lanjut</p>
+        <router-link to="/" class="text-blue-600 hover:text-blue-700 font-medium">
+          Kembali ke Beranda Kelompok
+        </router-link>
+      </div>
+    </footer>
+  </div>
+</template>
