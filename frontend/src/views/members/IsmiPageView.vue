@@ -1,23 +1,44 @@
 <script setup>
-import { ref } from 'vue';
+import { onMounted, ref } from 'vue';
 import '@/features/ismiati/styles/ismiati.css';
+import { fetchIsmiatiProfile } from '@/features/ismiati/api/ismiatiApi';
 import BaseButton from '@/features/ismiati/components/ui/BaseButton.vue';
 import BaseBadge from '@/features/ismiati/components/ui/BaseBadge.vue';
 import SectionHeader from '@/features/ismiati/components/ui/SectionHeader.vue';
 import ToastNotification from '@/features/ismiati/components/ui/ToastNotification.vue';
+import LoadingSkeleton from '@/features/ismiati/components/states/LoadingSkeleton.vue';
+import ErrorState from '@/features/ismiati/components/states/ErrorState.vue';
+import HeroAboutSection from '@/features/ismiati/components/sections/HeroAboutSection.vue';
+import SkillsSection from '@/features/ismiati/components/sections/SkillsSection.vue';
 
 const navItems = [
-  { id: 'profil', label: 'Profil & Pendidikan', eyebrow: '01 · Profil' },
-  { id: 'pengalaman', label: 'Pengalaman', eyebrow: '02 · Riwayat Kerja' },
-  { id: 'keahlian', label: 'Keahlian', eyebrow: '03 · Kompetensi' },
-  { id: 'proyek', label: 'Proyek Pilihan', eyebrow: '04 · Portofolio' },
-  { id: 'kontak', label: 'Kontak', eyebrow: '05 · Terhubung' },
+  { id: 'profil', label: 'Profil & Pendidikan' },
+  { id: 'pengalaman', label: 'Pengalaman' },
+  { id: 'keahlian', label: 'Keahlian' },
+  { id: 'proyek', label: 'Proyek Pilihan' },
+  { id: 'kontak', label: 'Kontak' },
 ];
 
 const activeSection = ref('profil');
 const mobileMenuOpen = ref(false);
 const photoUrl = '/assets/members/ismiati.jpg';
 const photoError = ref(false);
+
+const profile = ref(null);
+const profileLoading = ref(true);
+const profileError = ref('');
+
+async function loadProfile() {
+  profileLoading.value = true;
+  profileError.value = '';
+  try {
+    profile.value = await fetchIsmiatiProfile();
+  } catch (err) {
+    profileError.value = err.message || 'Gagal memuat data profil Ismiati.';
+  } finally {
+    profileLoading.value = false;
+  }
+}
 
 function scrollToSection(id) {
   activeSection.value = id;
@@ -27,6 +48,8 @@ function scrollToSection(id) {
     el.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 }
+
+onMounted(loadProfile);
 </script>
 
 <template>
@@ -38,7 +61,7 @@ function scrollToSection(id) {
           <span>Beranda</span>
         </BaseButton>
         <span class="ismi-heading text-base font-semibold text-slate-50 truncate">
-          Ismiati Andini
+          {{ profile?.name || 'Ismiati Andini' }}
         </span>
         <BaseButton
           variant="outline"
@@ -97,30 +120,32 @@ function scrollToSection(id) {
               >
                 <img
                   v-if="!photoError"
-                  :src="photoUrl"
-                  alt="Foto Ismiati Andini"
+                  :src="profile?.photo || photoUrl"
+                  :alt="`Foto ${profile?.name || 'Ismiati Andini'}`"
                   class="w-full h-full object-cover"
                   @error="photoError = true"
                 />
                 <span v-else class="ismi-heading text-xl lg:text-2xl font-semibold text-indigo-100">
-                  IA
+                  {{ profile?.initials || 'IA' }}
                 </span>
               </div>
 
               <div class="min-w-0">
                 <BaseBadge variant="accent" size="sm">Kelompok 6</BaseBadge>
                 <h1 class="ismi-heading ismi-gradient-text text-2xl font-semibold mt-2 leading-tight">
-                  Ismiati Andini
+                  {{ profile?.name || 'Ismiati Andini' }}
                 </h1>
-                <p class="text-xs font-mono text-blue-300/90 mt-1">NIM 1020423000056</p>
+                <p class="text-xs font-mono text-blue-300/90 mt-1">
+                  NIM {{ profile?.nim || '1020423000056' }}
+                </p>
               </div>
             </div>
 
             <p class="relative text-sm text-slate-300 mt-4 leading-relaxed">
-              IT Project Administrator · System Analyst &amp; UI/UX Designer
+              {{ profile?.headline || 'IT Project Administrator | System Analyst & UI/UX Designer' }}
             </p>
             <p class="relative text-xs text-slate-400 mt-1.5">
-              Kota Depok, Jawa Barat
+              {{ profile?.location || 'Kota Depok, Jawa Barat' }}
             </p>
 
             <nav aria-label="Navigasi portofolio" class="relative hidden lg:flex flex-col gap-1 mt-6 pt-5 border-t border-indigo-300/15">
@@ -149,35 +174,49 @@ function scrollToSection(id) {
 
         <div class="min-w-0 space-y-10">
           <main class="space-y-8">
-            <section id="profil" class="scroll-mt-24 lg:scroll-mt-8 ismi-card p-6 sm:p-9">
+            <LoadingSkeleton v-if="profileLoading" variant="profile" label="Memuat profil Ismiati..." />
+
+            <ErrorState
+              v-else-if="profileError"
+              title="Gagal memuat data profil"
+              :message="profileError"
+              :retrying="profileLoading"
+              @retry="loadProfile"
+            />
+
+            <template v-else-if="profile">
+              <HeroAboutSection :profile="profile" @navigate="scrollToSection" />
+
+              <section id="pengalaman" class="scroll-mt-24 lg:scroll-mt-8 ismi-card p-6 sm:p-9">
+                <SectionHeader
+                  eyebrow="02 · Riwayat Kerja"
+                  title="Pengalaman Profesional"
+                  subtitle="Bagian pengalaman (Perum Peruri & PKBM Almeera) akan diisi pada Step 6."
+                />
+              </section>
+
+              <SkillsSection :skill-groups="profile.skills" />
+            </template>
+
+            <section id="proyek" class="scroll-mt-24 lg:scroll-mt-8 ismi-card p-6 sm:p-9">
               <SectionHeader
-                eyebrow="01 · Profil"
-                title="Tentang Ismiati Andini"
-                subtitle="S1 Sistem Informasi — Telkom University Jakarta"
+                eyebrow="04 · Portofolio"
+                title="Proyek Pilihan"
+                subtitle="Daftar 6 proyek dengan pencarian, filter kategori, dan detail akan diisi pada Step 7–8."
               />
-              <p class="text-sm sm:text-base text-slate-300/85 max-w-2xl">
-                Tema Elegant Galaxy (biru · hitam · ungu) dengan tata letak editorial 2-kolom
-                sudah aktif. Konten profil lengkap, pendidikan, dan keahlian akan diisi pada tahap
-                berikutnya.
-              </p>
             </section>
 
-            <section
-              v-for="section in navItems.slice(1)"
-              :id="section.id"
-              :key="section.id"
-              class="scroll-mt-24 lg:scroll-mt-8 ismi-card p-6 sm:p-9"
-            >
+            <section id="kontak" class="scroll-mt-24 lg:scroll-mt-8 ismi-card p-6 sm:p-9">
               <SectionHeader
-                :eyebrow="section.eyebrow"
-                :title="section.label"
-                :subtitle="`Bagian ${section.label.toLowerCase()} akan diisi pada tahap berikutnya.`"
+                eyebrow="05 · Terhubung"
+                title="Kontak"
+                subtitle="Tautan profesional dan form kontak dengan validasi real-time akan diisi pada Step 9."
               />
             </section>
           </main>
 
           <footer class="pt-6 border-t border-indigo-300/15 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs sm:text-sm text-slate-400">
-            <p>Ismiati Andini · NIM 1020423000056 · Portofolio Kelompok 6</p>
+            <p>Ismiati Andini · NIM {{ profile?.nim || '1020423000056' }} · Portofolio Kelompok 6</p>
             <RouterLink to="/" class="font-medium text-indigo-300 hover:text-purple-200 hover:underline transition-colors">
               ← Kembali ke Beranda Kelompok
             </RouterLink>
