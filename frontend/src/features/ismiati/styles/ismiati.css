@@ -1,0 +1,77 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+
+.ismiati-theme {
+  --ismi-bg: #060711;
+  --ismi-surface: rgba(14, 18, 36, 0.74);
+  --ismi-surface-strong: rgba(18, 23, 46, 0.88);
+  --ismi-surface-soft: rgba(99, 102, 241, 0.1);
+  --ismi-border: rgba(148, 163, 224, 0.16);
+  --ismi-border-hover: rgba(167, 139, 250, 0.42);
+  --ismi-primary: #6366f1;
+  --ismi-accent: #a78bfa;
+  --ismi-blue: #60a5fa;
+  --ismi-text: #f8fafc;
+  --ismi-text-muted: #cbd5e1;
+  --ismi-text-subtle: #94a3b8;
+  --ismi-gradient: linear-gradient(135deg, #2563eb 0%, #6366f1 52%, #9333ea 100%);
+
+  position: relative;
+  background-color: var(--ismi-bg);
+  background-image:
+    radial-gradient(ellipse 75% 55% at 10% 0%, rgba(37, 99, 235, 0.24), transparent 60%),
+    radial-gradient(ellipse 65% 50% at 90% 12%, rgba(126, 34, 206, 0.24), transparent 58%),
+    radial-gradient(ellipse 55% 45% at 55% 88%, rgba(49, 46, 129, 0.26), transparent 62%),
+    linear-gradient(180deg, #060711 0%, #090b1a 48%, #070814 100%);
+  background-attachment: fixed;
+  color: var(--ismi-text);
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  line-height: 1.7;
+  scroll-behavior: smooth;
+}
+
+.ismiati-theme .ismi-heading {
+  font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  letter-spacing: -0.015em;
+  color: var(--ismi-text);
+}
+
+.ismiati-theme .ismi-gradient-text {
+  background: linear-gradient(120deg, #f8fafc 10%, #bfdbfe 55%, #d8b4fe 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.ismiati-theme .ismi-card {
+  background: var(--ismi-surface);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--ismi-border);
+  border-radius: 1rem;
+  box-shadow:
+    0 12px 34px rgba(2, 4, 15, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+.ismiati-theme .ismi-nav-link {
+  color: var(--ismi-text-subtle);
+  border-left: 2px solid transparent;
+  transition: color 0.18s ease, background-color 0.18s ease, border-color 0.18s ease;
+}
+
+.ismiati-theme .ismi-nav-link:hover {
+  color: #e2e8f0;
+  background-color: rgba(255, 255, 255, 0.04);
+}
+
+.ismiati-theme .ismi-nav-link.is-active {
+  color: #f8fafc;
+  background: linear-gradient(90deg, rgba(99, 102, 241, 0.22), rgba(147, 51, 234, 0.08));
+  border-left-color: #a78bfa;
+  font-weight: 600;
+}
+
+.ismiati-theme :focus-visible {
+  outline: 2px solid #818cf8;
+  outline-offset: 2px;
+}
