@@ -18,6 +18,11 @@ function handleLogout() {
       <nav class="nav">
         <RouterLink :to="{ name: 'admin-projects' }">Daftar Project</RouterLink>
         <RouterLink :to="{ name: 'admin-project-create' }">+ Tambah Project</RouterLink>
+        <RouterLink :to="{ name: 'admin-experiences' }">Daftar Experience</RouterLink>
+        <RouterLink :to="{ name: 'admin-experience-create' }">+ Tambah Experience</RouterLink>
+        <RouterLink :to="{ name: 'admin-skills' }">Daftar Skill</RouterLink>
+        <RouterLink :to="{ name: 'admin-skill-create' }">+ Tambah Skill</RouterLink>
+        <RouterLink :to="{ name: 'admin-members' }">Anggota</RouterLink>
         <RouterLink to="/">Lihat Website</RouterLink>
       </nav>
       <button type="button" class="logout-btn" @click="handleLogout">Logout</button>
@@ -35,6 +40,15 @@ function handleLogout() {
 }
 .sidebar {
   width: 220px;
+  flex: 0 0 220px;
+  height: 100vh;
+  min-height: 100vh;
+  max-height: 100vh;
+  position: sticky;
+  top: 0;
+  align-self: flex-start;
+  overflow-y: auto;
+  box-sizing: border-box;
   padding: 24px 16px;
   background: #1e293b;
   border-right: 1px solid #334155;
@@ -73,7 +87,69 @@ function handleLogout() {
 }
 .content {
   flex: 1;
+  min-width: 0;
   padding: 32px;
   overflow-x: auto;
+}
+@media (max-width: 900px) {
+  .admin-layout {
+    flex-direction: column;
+  }
+  .sidebar {
+    width: 100%;
+    flex: 0 0 auto;
+    height: auto;
+    min-height: 0;
+    max-height: none;
+    position: static;
+    overflow-y: visible;
+    flex-direction: row;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 12px 16px;
+    border-right: none;
+    border-bottom: 1px solid #334155;
+  }
+  .brand {
+    flex: 0 0 auto;
+  }
+  .nav {
+    flex-direction: row;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 6px;
+    overflow-x: auto;
+    padding-bottom: 2px;
+    scrollbar-width: thin;
+  }
+  .nav a {
+    white-space: nowrap;
+    padding: 6px 10px;
+    font-size: 0.85rem;
+  }
+  .logout-btn {
+    margin-left: auto;
+    padding: 6px 10px;
+    font-size: 0.85rem;
+  }
+  .content {
+    padding: 20px 16px;
+  }
+}
+@media (max-width: 480px) {
+  .sidebar {
+    gap: 8px;
+  }
+  .nav {
+    order: 3;
+    flex-basis: 100%;
+  }
+  .logout-btn {
+    margin-left: auto;
+  }
+  .content {
+    padding: 16px 12px;
+  }
 }
 </style>

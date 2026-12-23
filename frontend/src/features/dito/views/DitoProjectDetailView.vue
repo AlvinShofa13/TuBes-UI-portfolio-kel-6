@@ -2,10 +2,7 @@
 import { ref, computed, watch } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 import { getDitoProjectById } from '@/features/dito/api/ditoProjectsApi';
-import BaseBadge from '@/features/dito/components/ui/BaseBadge.vue';
-import BaseButton from '@/features/dito/components/ui/BaseButton.vue';
-import LoadingSkeleton from '@/features/dito/components/states/LoadingSkeleton.vue';
-import ErrorState from '@/features/dito/components/states/ErrorState.vue';
+import { resolveAssetUrl } from '@/api/client';
 
 const route = useRoute();
 const router = useRouter();
@@ -22,6 +19,12 @@ const categoryVariantMap = {
 };
 
 const badgeVariant = computed(() => categoryVariantMap[project.value?.category] || 'primary');
+const galleryImages = computed(() => {
+  if (!project.value) return [];
+  if (Array.isArray(project.value.images) && project.value.images.length) return project.value.images;
+  return project.value.imageUrl ? [project.value.imageUrl] : [];
+});
+const coverImage = computed(() => resolveAssetUrl(galleryImages.value[0] || ''));
 
 async function loadProject() {
   loading.value = true;
@@ -138,8 +141,8 @@ watch(
         <figure class="bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-xs">
           <div class="relative min-h-60 sm:min-h-80 bg-slate-100 flex items-center justify-center p-6">
             <img
-              v-if="project.imageUrl && !imageError"
-              :src="project.imageUrl"
+              v-if="coverImage && !imageError"
+              :src="coverImage"
               :alt="project.title"
               class="absolute inset-0 w-full h-full object-cover"
               @error="imageError = true"
@@ -162,6 +165,24 @@ watch(
             {{ project.visualLabel || `Dokumentasi visual untuk ${project.title}` }}
           </figcaption>
         </figure>
+
+        <section v-if="galleryImages.length > 1" class="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 shadow-xs space-y-4">
+          <div class="flex items-center justify-between gap-3">
+            <h2 class="text-xs font-mono uppercase tracking-wider text-blue-600 font-semibold">
+              Galeri Foto Project
+            </h2>
+            <span class="text-xs font-mono text-slate-400">{{ galleryImages.length }}/5 foto</span>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+            <img
+              v-for="(img, idx) in galleryImages"
+              :key="`${img}-${idx}`"
+              :src="resolveAssetUrl(img)"
+              :alt="`${project.title} foto ${idx + 1}`"
+              class="w-full h-32 sm:h-40 object-cover rounded-xl border border-slate-200"
+            />
+          </div>
+        </section>
 
         <div class="grid grid-cols-1 lg:grid-cols-[1fr_290px] gap-6 items-start">
           <div class="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 shadow-xs space-y-8">

@@ -1,64 +1,60 @@
 <script setup>
-import { ref, computed, onMounted } from 'vue';
-import { members } from '@/data/members';
-import { request } from '@/api/client';
+import { computed, ref } from 'vue';
+import { useMember } from '@/composables/useMember';
+import { resolveAssetUrl } from '@/api/client';
+import ExperienceDetailModal from '@/components/ExperienceDetailModal.vue';
+import { buildMemberContactLinks } from '@/utils/memberContacts';
 
-const profile = computed(() => members.find((m) => m.slug === 'alif') || {
-  name: 'Alif Mursalim',
-  nim: '102042300057',
-  initials: 'AM',
-  photo: '/assets/members/alif.jpg',
-  skills: ['AI/ML', 'Python', 'TypeScript', 'Vue.js', 'Git'],
-  socialLinks: [{ label: 'GitHub', url: 'https://github.com/Lipp12' }],
-  description: 'Fokus pada pengembangan bagian AI dalam proyek tim; pengembangan web umumnya dikerjakan oleh rekan satu tim.',
-});
+const { member, loading, error, reload } = useMember('alif');
 
-const projects = ref([]);
-const loading = ref(true);
-const errorMsg = ref('');
+const profile = computed(() => member.value || null);
+const contactLinks = computed(() => buildMemberContactLinks(profile.value));
+const skills = computed(() => member.value?.skills || []);
+const internships = computed(() => member.value?.experiences || []);
+const projects = computed(() => member.value?.projects || []);
 
-const internships = [
-  {
-    place: 'Isi nama perusahaan/instansi magang',
-    role: 'Posisi / Peran (contoh: AI Engineer Intern / AI Developer Intern)',
-    period: 'Isi periode (contoh: Jul 2025 - Sep 2025)',
-    description:
-      'Fokus pada pengembangan/eksperimen bagian AI (jelaskan singkat: apa yang dibangun, tools/model yang dipakai, hasil/impact singkat). Bagian web/non-AI bila ada dapat dikoordinasikan dengan tim.',
-  },
-];
+const selectedExperience = ref(null);
 
-async function loadProjects() {
-  loading.value = true;
-  errorMsg.value = '';
-  try {
-    projects.value = await request('/alif/project');
-  } catch (err) {
-    errorMsg.value = err.message || 'Gagal memuat project dari server.';
-  } finally {
-    loading.value = false;
-  }
+function openExperienceDetail(exp) {
+  selectedExperience.value = exp;
 }
 
-onMounted(loadProjects);
+function closeExperienceDetail() {
+  selectedExperience.value = null;
+}
 </script>
 
 <template>
-  <div class="alif-page">
+  <div class="alif-page" data-theme="alif">
     <header class="topbar">
       <RouterLink to="/" class="brand">
         <span class="blue">KELOMPOK</span> <span>6</span>
       </RouterLink>
       <div class="topbar-actions">
-        <RouterLink to="/" class="btn-outline">← Kembali ke Tim</RouterLink>
+        <BaseButton to="/" variant="outline" size="sm">← Kembali ke Tim</BaseButton>
       </div>
     </header>
 
-    <main class="container">
+    <main v-if="loading" class="state-page">
+      <LoadingSkeleton variant="profile" label="Memuat profil Alif..." />
+    </main>
+
+    <main v-else-if="error" class="state-page">
+      <ErrorState
+        title="Gagal memuat profil Alif"
+        :message="error.message || 'Gagal memuat data dari server.'"
+        :retrying="loading"
+        @retry="reload"
+      />
+    </main>
+
+    <main v-else-if="profile" class="container">
       <aside class="profile-card">
         <div class="avatar-box">
           <span class="initials">{{ profile.initials }}</span>
           <img
-            :src="profile.photo"
+            v-if="profile.photo"
+            :src="resolveAssetUrl(profile.photo)"
             :alt="profile.name"
             class="avatar-img"
             @error="(e) => (e.target.style.display = 'none')"
@@ -66,24 +62,33 @@ onMounted(loadProjects);
         </div>
         <h1>{{ profile.name }}</h1>
         <p class="nim">NIM {{ profile.nim }}</p>
-        <p class="role">Fokus Pengembangan AI</p>
+        <p class="role">{{ profile.headline || 'Fokus Pengembangan AI' }}</p>
         <p class="bio">{{ profile.description }}</p>
 
         <div class="skills">
-          <span v-for="s in profile.skills" :key="s" class="skill-chip">{{ s }}</span>
+          <span v-for="s in skills" :key="s.id || s.name" class="skill-chip">{{ s.name }}</span>
         </div>
+        <p v-if="!skills.length" class="skills-empty">Belum ada data keahlian di database.</p>
 
         <div class="socials">
-          <a
-            v-for="s in profile.socialLinks"
-            :key="s.label"
-            :href="s.url"
-            target="_blank"
-            rel="noreferrer"
-            class="social-link"
-          >
-            {{ s.label }}
-          </a>
+          <template v-for="link in contactLinks" :key="link.key">
+            <a
+              v-if="link.url"
+              :href="link.url"
+              :target="link.key === 'email' ? undefined : '_blank'"
+              :rel="link.key === 'email' ? undefined : 'noreferrer'"
+              class="social-link"
+            >
+              {{ link.label }}
+            </a>
+            <span
+              v-else
+              class="social-link social-link--empty"
+              :title="`${link.label} belum ditautkan`"
+            >
+              {{ link.label }}
+            </span>
+          </template>
         </div>
       </aside>
 
@@ -97,17 +102,32 @@ onMounted(loadProjects);
 
         <div class="block">
           <h3 class="block-title">Pengalaman Magang</h3>
-          <div v-for="(it, idx) in internships" :key="idx" class="intern-card">
+          <EmptyState
+            v-if="!internships.length"
+            title="Belum ada pengalaman magang"
+            description="Data pengalaman Alif belum ditambahkan. Silakan tambahkan melalui halaman Admin."
+            :show-action="false"
+          />
+          <div
+            v-for="(it, idx) in internships"
+            :key="it.id || idx"
+            class="intern-card"
+            role="button"
+            tabindex="0"
+            @click="openExperienceDetail(it)"
+            @keydown.enter.prevent="openExperienceDetail(it)"
+            @keydown.space.prevent="openExperienceDetail(it)"
+          >
             <div class="intern-head">
               <div>
-                <p class="intern-place">{{ it.place }}</p>
+                <p class="intern-place">{{ it.organization || it.place }}</p>
                 <p class="intern-role">{{ it.role }}</p>
               </div>
               <span class="intern-period">{{ it.period }}</span>
             </div>
-            <p class="intern-desc">{{ it.description }}</p>
+            <p class="intern-desc">{{ it.description || it.summary }}</p>
+            <span class="detail-cta">Lihat Detail →</span>
           </div>
-          <p class="hint">Tip: edit teks magang langsung di <code>AlifPageView.vue</code> (bagian <code>internships</code>).</p>
         </div>
 
         <div class="block">
@@ -116,14 +136,12 @@ onMounted(loadProjects);
             Catatan: pada proyek di bawah, kontribusi saya berfokus pada bagian <strong>AI</strong>; pengembangan web dikerjakan oleh teman satu tim (kecuali disebut lain).
           </p>
 
-          <div v-if="loading" class="state-box">Memuat proyek dari server...</div>
-          <div v-else-if="errorMsg" class="state-box error">
-            <p>{{ errorMsg }}</p>
-            <button type="button" class="btn-primary" @click="loadProjects">Coba Lagi</button>
-          </div>
-          <div v-else-if="!projects.length" class="state-box">
-            <p>Belum ada proyek untuk Alif di database. Jalankan seed atau tambah lewat admin.</p>
-          </div>
+          <EmptyState
+            v-if="!projects.length"
+            title="Belum ada proyek"
+            description="Belum ada proyek untuk Alif di database. Jalankan seed atau tambah lewat admin."
+            :show-action="false"
+          />
           <div v-else class="project-grid">
             <article v-for="p in projects" :key="p.id || p.slug || p.title" class="project-card">
               <div class="card-top">
@@ -131,6 +149,18 @@ onMounted(loadProjects);
                 <span v-if="p.period" class="period">{{ p.period }}</span>
               </div>
               <h4 class="project-title">{{ p.title }}</h4>
+              <div v-if="p.owners?.length > 1" class="owner-badges">
+                <span v-for="o in p.owners" :key="o" class="owner-badge">{{ o.toUpperCase() }}</span>
+              </div>
+              <div v-if="(p.images || (p.imageUrl ? [p.imageUrl] : [])).length" class="project-photos">
+                <img
+                  v-for="(img, idx) in (p.images || [p.imageUrl])"
+                  :key="`${img}-${idx}`"
+                  :src="resolveAssetUrl(img)"
+                  :alt="`${p.title} foto ${idx + 1}`"
+                  class="project-photo"
+                />
+              </div>
               <p class="summary">{{ p.summary }}</p>
               <div v-if="p.tech_stack?.length || p.techStack?.length" class="tech-list">
                 <span v-for="t in (p.tech_stack || p.techStack || [])" :key="t" class="tech-chip">{{ t }}</span>
@@ -141,6 +171,13 @@ onMounted(loadProjects);
         </div>
       </section>
     </main>
+
+    <ExperienceDetailModal
+      :open="Boolean(selectedExperience)"
+      :experience="selectedExperience"
+      theme="alif"
+      @close="closeExperienceDetail"
+    />
   </div>
 </template>
 
@@ -150,10 +187,27 @@ onMounted(loadProjects);
   background: #050816;
   color: #e6eaf2;
 }
+.state-page {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 48px 24px;
+}
+@media (max-width: 640px) {
+  .state-page {
+    padding: 32px 16px;
+  }
+}
+.skills-empty {
+  margin: 0;
+  font-size: 0.8rem;
+  color: #9aa3b2;
+}
 .topbar {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
   padding: 20px 32px;
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
@@ -168,6 +222,7 @@ onMounted(loadProjects);
 }
 .topbar-actions {
   display: flex;
+  flex-wrap: wrap;
   gap: 10px;
 }
 .btn-outline {
@@ -275,6 +330,11 @@ onMounted(loadProjects);
   border-radius: 6px;
   text-decoration: none;
 }
+.social-link--empty {
+  opacity: 0.55;
+  border-style: dashed;
+  cursor: default;
+}
 .content-section {
   min-width: 0;
 }
@@ -310,6 +370,22 @@ onMounted(loadProjects);
   border-radius: 12px;
   border: 1px solid rgba(255, 255, 255, 0.1);
   background: rgba(255, 255, 255, 0.03);
+  cursor: pointer;
+  transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+.intern-card:hover,
+.intern-card:focus-visible {
+  border-color: rgba(96, 165, 250, 0.55);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 26px rgba(2, 6, 23, 0.35);
+  outline: none;
+}
+.intern-card:focus-visible {
+  box-shadow: 0 0 0 2px rgba(96, 165, 250, 0.55), 0 12px 26px rgba(2, 6, 23, 0.35);
+}
+.intern-desc + .detail-cta {
+  display: inline-block;
+  margin-top: 10px;
 }
 .intern-head {
   display: flex;
@@ -360,7 +436,7 @@ onMounted(loadProjects);
 }
 .project-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(270px, 100%), 1fr));
   gap: 16px;
 }
 .project-card {
@@ -414,6 +490,30 @@ onMounted(loadProjects);
   background: rgba(139, 92, 246, 0.16);
   color: #c4b5fd;
 }
+.owner-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.owner-badge {
+  font-size: 0.66rem;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: rgba(59, 130, 246, 0.16);
+  color: #93c5fd;
+}
+.project-photos {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(78px, 1fr));
+  gap: 6px;
+}
+.project-photo {
+  width: 100%;
+  height: 64px;
+  object-fit: cover;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
 .detail-cta {
   font-size: 0.82rem;
   color: #3b82f6;
@@ -425,6 +525,24 @@ onMounted(loadProjects);
 }
 @media (max-width: 820px) {
   .container {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+}
+@media (max-width: 640px) {
+  .topbar {
+    padding: 16px;
+  }
+  .container {
+    padding: 24px 16px;
+  }
+  .profile-card {
+    padding: 20px;
+  }
+  .section-head h2 {
+    font-size: 1.35rem;
+  }
+  .project-grid {
     grid-template-columns: 1fr;
   }
 }

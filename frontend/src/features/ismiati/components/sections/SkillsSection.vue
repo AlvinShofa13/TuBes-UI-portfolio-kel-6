@@ -1,7 +1,5 @@
 <script setup>
 import { computed, ref } from 'vue';
-import SectionHeader from '../ui/SectionHeader.vue';
-import BaseBadge from '../ui/BaseBadge.vue';
 
 const props = defineProps({
   skillGroups: {

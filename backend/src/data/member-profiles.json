@@ -1,0 +1,125 @@
+[
+  {
+    "id": "nandito",
+    "owner": "dito",
+    "name": "Nandito Maulana Yedikar",
+    "fullName": "Nandito Maulana Yedikar",
+    "slug": "nandito",
+    "photo": "/assets/members/nandito.jpg",
+    "nim": "102042300053",
+    "initials": "NM",
+    "headline": "Technical Writer | Web & Game Developer",
+    "location": "Kuningan, Jakarta",
+    "education": {
+      "degree": "S1 Sistem Informasi",
+      "institution": "Universitas Telkom Jakarta",
+      "period": "2023 – Sekarang"
+    },
+    "about": "Mahasiswa S1 Sistem Informasi Universitas Telkom Jakarta yang saat ini berkarier sebagai Technical Writer di PT. Neuronworks Indonesia serta berpengalaman dalam pengembangan web interaktif (Frontend & Backend) dan game Android 3D. Terbiasa bekerja mandiri maupun dalam tim dengan pendekatan kreatif, terstruktur, dan solutif.",
+    "contacts": {
+      "email": "nanditomaulanayedikar@gmail.com",
+      "phone": "+62 831-1905-1731",
+      "whatsappUrl": "https://wa.me/6283119051731",
+      "githubUrl": "https://github.com/Nandito2545",
+      "linkedinUrl": "https://www.linkedin.com/in/nandito-maulana-yedikar-362236385/"
+    },
+    "description": "Technical Writer | Web & Game Developer. Mahasiswa S1 Sistem Informasi Universitas Telkom Jakarta.",
+    "socialLinks": [
+      { "label": "Email", "url": "mailto:nanditomaulanayedikar@gmail.com" },
+      { "label": "GitHub", "url": "https://github.com/Nandito2545" },
+      {
+        "label": "LinkedIn",
+        "url": "https://www.linkedin.com/in/nandito-maulana-yedikar-362236385/"
+      }
+    ]
+  },
+  {
+    "id": "ismiati",
+    "owner": "ismi",
+    "name": "Ismiati Andini",
+    "fullName": "Ismiati Andini",
+    "slug": "ismiati",
+    "photo": "/assets/members/ismiati.jpg",
+    "nim": "1020423000056",
+    "initials": "IA",
+    "headline": "IT Project Administrator | System Analyst & UI/UX Designer",
+    "location": "Kota Depok, Jawa Barat",
+    "description": "IT Project Administrator | System Analyst & UI/UX Designer.",
+    "contacts": {
+      "email": "ismiatiandini6@gmail.com",
+      "githubUrl": "https://github.com/ismiatiandini",
+      "linkedinUrl": ""
+    },
+    "socialLinks": [
+      { "label": "Email", "url": "mailto:ismiatiandini6@gmail.com" },
+      { "label": "GitHub", "url": "https://github.com/ismiatiandini" }
+    ]
+  },
+  {
+    "id": "azriel",
+    "owner": "azriel",
+    "name": "Azriel Sabiq",
+    "fullName": "Azriel Sabiq",
+    "slug": "azriel",
+    "photo": "/assets/members/azriel.jpg",
+    "nim": "102042300059",
+    "initials": "AS",
+    "headline": "Backend Developer",
+    "location": "Indonesia",
+    "description": "Fokus pada pengembangan backend, REST API, dan pengelolaan basis data.",
+    "contacts": {
+      "email": "suimetal67@gmail.com",
+      "githubUrl": "https://github.com/enduser666",
+      "linkedinUrl": ""
+    },
+    "socialLinks": [
+      { "label": "Email", "url": "mailto:suimetal67@gmail.com" },
+      { "label": "GitHub", "url": "https://github.com/enduser666" }
+    ]
+  },
+  {
+    "id": "ahmad-alvin",
+    "owner": "alvin",
+    "name": "Ahmad Alvin",
+    "fullName": "Ahmad Alvin Shofa Fahim Thoroba Habib",
+    "slug": "ahmad-alvin",
+    "photo": "/assets/members/ahmad-alvin.jpg",
+    "nim": "102042330058",
+    "initials": "AA",
+    "headline": "Fullstack & Mobile Developer",
+    "location": "Indonesia",
+    "description": "Fullstack & Mobile Developer yang fokus pada pengembangan aplikasi web dan mobile menggunakan React/Vue, Flutter, dan Node.js/FastAPI.",
+    "contacts": {
+      "githubUrl": "https://github.com/AlvinShofa13",
+      "linkedinUrl": "https://www.linkedin.com/in/ahmadalvinshofa/",
+      "email": "alvinahmad863@gmail.com"
+    },
+    "socialLinks": [
+      { "label": "Email", "url": "mailto:alvinahmad863@gmail.com" },
+      { "label": "GitHub", "url": "https://github.com/AlvinShofa13" },
+      { "label": "LinkedIn", "url": "https://www.linkedin.com/in/ahmadalvinshofa/" }
+    ]
+  },
+  {
+    "id": "alif",
+    "owner": "alif",
+    "name": "Alif Mursalim",
+    "fullName": "Alif Mursalim",
+    "slug": "alif",
+    "photo": "/assets/members/alif.jpg",
+    "nim": "102042300057",
+    "initials": "AM",
+    "headline": "AI Developer",
+    "location": "Indonesia",
+    "description": "Fokus pada pengembangan bagian AI dalam proyek tim.",
+    "contacts": {
+      "email": "alif.mursalim@gmail.com",
+      "githubUrl": "https://github.com/Lipp12",
+      "linkedinUrl": ""
+    },
+    "socialLinks": [
+      { "label": "Email", "url": "mailto:alif.mursalim@gmail.com" },
+      { "label": "GitHub", "url": "https://github.com/Lipp12" }
+    ]
+  }
+]

@@ -6,16 +6,9 @@ import {
   markDitoMessageRead,
   deleteDitoMessage,
 } from '@/features/dito/api/ditoProjectsApi';
-import BaseBadge from '@/features/dito/components/ui/BaseBadge.vue';
-import BaseButton from '@/features/dito/components/ui/BaseButton.vue';
-import BaseModal from '@/features/dito/components/ui/BaseModal.vue';
-import BaseToast from '@/features/dito/components/ui/BaseToast.vue';
 import ProjectFilterBar from '@/features/dito/components/projects/ProjectFilterBar.vue';
 import ProjectFormModal from '@/features/dito/components/admin/ProjectFormModal.vue';
 import AdminInboxPanel from '@/features/dito/components/admin/AdminInboxPanel.vue';
-import LoadingSkeleton from '@/features/dito/components/states/LoadingSkeleton.vue';
-import ErrorState from '@/features/dito/components/states/ErrorState.vue';
-import EmptyState from '@/features/dito/components/states/EmptyState.vue';
 
 const {
   projects,
@@ -177,7 +170,7 @@ async function handleDeleteMessage(msg) {
 <template>
   <div class="min-h-screen bg-slate-50 text-slate-900 flex flex-col">
     <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-slate-200">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <div class="max-w-none mx-auto px-4 sm:px-6 lg:px-8 min-h-16 py-3 flex flex-wrap items-center justify-between gap-2 sm:gap-4">
         <div class="flex items-center gap-3 min-w-0">
           <router-link
             to="/anggota/nandito"
@@ -214,7 +207,7 @@ async function handleDeleteMessage(msg) {
       </div>
     </header>
 
-    <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 space-y-8">
+    <main class="flex-1 max-w-none w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 space-y-8">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div>
           <p class="text-xs font-mono uppercase tracking-wider text-blue-600 font-semibold">
@@ -244,13 +237,13 @@ async function handleDeleteMessage(msg) {
         </button>
       </div>
 
-      <div class="border-b border-slate-200 flex items-center gap-6" role="tablist">
+      <div class="border-b border-slate-200 flex items-center gap-6 overflow-x-auto" role="tablist">
         <button
           type="button"
           role="tab"
           :aria-selected="activeTab === 'projects'"
           :class="[
-            'pb-3 text-sm font-semibold border-b-2 transition-colors cursor-pointer flex items-center gap-2',
+            'pb-3 text-sm font-semibold border-b-2 transition-colors cursor-pointer flex items-center gap-2 whitespace-nowrap',
             activeTab === 'projects'
               ? 'border-blue-600 text-blue-600'
               : 'border-transparent text-slate-500 hover:text-slate-800',
@@ -268,7 +261,7 @@ async function handleDeleteMessage(msg) {
           role="tab"
           :aria-selected="activeTab === 'messages'"
           :class="[
-            'pb-3 text-sm font-semibold border-b-2 transition-colors cursor-pointer flex items-center gap-2',
+            'pb-3 text-sm font-semibold border-b-2 transition-colors cursor-pointer flex items-center gap-2 whitespace-nowrap',
             activeTab === 'messages'
               ? 'border-blue-600 text-blue-600'
               : 'border-transparent text-slate-500 hover:text-slate-800',

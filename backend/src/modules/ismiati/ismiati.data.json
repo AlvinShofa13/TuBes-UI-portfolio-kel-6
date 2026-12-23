@@ -10,9 +10,18 @@
     "location": "Kota Depok, Jawa Barat",
     "about": "Mahasiswi aktif S1 Sistem Informasi Universitas Telkom Jakarta yang memiliki ketertarikan pada bidang bisnis, komunikasi sosial, manajemen kegiatan, serta analisis sistem. Berpengalaman di lingkungan profesional maupun proyek akademik dalam analisis kebutuhan, administrasi proyek IT, komunikasi, kolaborasi tim, dan pengelolaan waktu secara efektif.",
     "highlights": [
-      { "label": "Peran Aktif", "value": "IT Project Admin" },
-      { "label": "Fokus Bidang", "value": "System Analysis & UI/UX" },
-      { "label": "Proyek Portofolio", "value": "6 Proyek" }
+      {
+        "label": "Peran Aktif",
+        "value": "IT Project Admin"
+      },
+      {
+        "label": "Fokus Bidang",
+        "value": "System Analysis & UI/UX"
+      },
+      {
+        "label": "Proyek Portofolio",
+        "value": "6 Proyek"
+      }
     ],
     "education": {
       "degree": "S1 Sistem Informasi",
@@ -25,7 +34,7 @@
       "phone": "0857-1184-6938",
       "whatsapp": "https://wa.me/6285711846938",
       "location": "Kota Depok, Jawa Barat",
-      "github": "",
+      "github": "https://github.com/ismiatiandini",
       "linkedin": ""
     },
     "experiences": [
@@ -42,7 +51,12 @@
           "Menyusun Minutes of Meeting (MOM) secara terstruktur untuk mendokumentasikan keputusan dan tindak lanjut rapat.",
           "Mengecek dan memvalidasi timesheet karyawan maupun talenta IT secara berkala."
         ],
-        "tags": ["IT Project Administration", "Talent Recruitment", "MOM", "Timesheet Validation"],
+        "tags": [
+          "IT Project Administration",
+          "Talent Recruitment",
+          "MOM",
+          "Timesheet Validation"
+        ],
         "evidenceImages": [
           {
             "src": "/assets/ismiati/experience/magang-peruri-1.jpg",
@@ -71,7 +85,12 @@
           "Menyusun laporan pertanggungjawaban keuangan (LPJ) serta pencatatan transaksi masuk dan keluar secara rinci.",
           "Mengelola administrasi pengadaan barang/jasa dan kewajiban perpajakan lembaga."
         ],
-        "tags": ["ARKAS", "LPJ Keuangan", "Administrasi Pengadaan", "Perpajakan"]
+        "tags": [
+          "ARKAS",
+          "LPJ Keuangan",
+          "Administrasi Pengadaan",
+          "Perpajakan"
+        ]
       },
       {
         "id": "pkbm-almeera-ops",
@@ -86,28 +105,63 @@
           "Melakukan pembaruan, verifikasi, dan sinkronisasi data peserta didik serta PTK pada sistem Dapodik, Verval PD, dan Verval PTK.",
           "Merapikan arsip dokumen lembaga dan persuratan resmi sekolah."
         ],
-        "tags": ["Dapodik", "Verval PD & PTK", "Data Verification", "Document Control"]
+        "tags": [
+          "Dapodik",
+          "Verval PD & PTK",
+          "Data Verification",
+          "Document Control"
+        ]
       }
     ],
     "skills": [
       {
         "category": "Core & Soft Skills",
         "items": [
-          { "name": "Kerja Tim & Kolaborasi", "level": "Kuat" },
-          { "name": "Komunikasi Interpersonal", "level": "Kuat" },
-          { "name": "Manajemen Waktu", "level": "Kuat" },
-          { "name": "Adaptasi dalam Organisasi", "level": "Kuat" }
+          {
+            "name": "Kerja Tim & Kolaborasi",
+            "level": "Kuat"
+          },
+          {
+            "name": "Komunikasi Interpersonal",
+            "level": "Kuat"
+          },
+          {
+            "name": "Manajemen Waktu",
+            "level": "Kuat"
+          },
+          {
+            "name": "Adaptasi dalam Organisasi",
+            "level": "Kuat"
+          }
         ]
       },
       {
         "category": "Domain & Technical Skills",
         "items": [
-          { "name": "IT Project Administration", "level": "Mahir" },
-          { "name": "Enterprise Architecture (TOGAF ADM)", "level": "Mahir" },
-          { "name": "Business Process Modeling (BPMN 2.0)", "level": "Mahir" },
-          { "name": "UI/UX Design & Prototyping", "level": "Mahir" },
-          { "name": "System Analysis", "level": "Mahir" },
-          { "name": "Operations & Financial Administration", "level": "Mahir" }
+          {
+            "name": "IT Project Administration",
+            "level": "Mahir"
+          },
+          {
+            "name": "Enterprise Architecture (TOGAF ADM)",
+            "level": "Mahir"
+          },
+          {
+            "name": "Business Process Modeling (BPMN 2.0)",
+            "level": "Mahir"
+          },
+          {
+            "name": "UI/UX Design & Prototyping",
+            "level": "Mahir"
+          },
+          {
+            "name": "System Analysis",
+            "level": "Mahir"
+          },
+          {
+            "name": "Operations & Financial Administration",
+            "level": "Mahir"
+          }
         ]
       }
     ]
@@ -132,7 +186,12 @@
         "Gap Analysis Matrix untuk identifikasi kebutuhan perubahan",
         "Implementation Roadmap digitalisasi persetujuan kontrak"
       ],
-      "methodsAndTools": ["TOGAF ADM", "ArchiMate", "Gap Analysis", "Business Capability Mapping"],
+      "methodsAndTools": [
+        "TOGAF ADM",
+        "ArchiMate",
+        "Gap Analysis",
+        "Business Capability Mapping"
+      ],
       "visualPreview": {
         "label": "Blueprint Arsitektur TOGAF ADM",
         "caption": "Ringkasan lapisan Business, Application, Data, dan Technology untuk alur persetujuan kontrak digital.",
@@ -160,7 +219,12 @@
         "Perancangan Entity Relationship Diagram (ERD) absensi & penggajian",
         "Skema aturan bisnis perhitungan upah otomatis"
       ],
-      "methodsAndTools": ["System Analysis", "UML", "ERD", "QR Code & GPS Validation Flow"],
+      "methodsAndTools": [
+        "System Analysis",
+        "UML",
+        "ERD",
+        "QR Code & GPS Validation Flow"
+      ],
       "visualPreview": {
         "label": "Alur Sistem Absensi QR + GPS & Payroll",
         "caption": "Integrasi scan kehadiran di lokasi proyek dengan rekap otomatis komponen gaji pekerja.",
@@ -188,7 +252,12 @@
         "High-Fidelity UI Design & Interactive Prototype",
         "Komponen UI dasar (tombol status, kartu riwayat, notifikasi validasi)"
       ],
-      "methodsAndTools": ["Figma", "User Flow", "Wireframing", "Interactive Prototyping"],
+      "methodsAndTools": [
+        "Figma",
+        "User Flow",
+        "Wireframing",
+        "Interactive Prototyping"
+      ],
       "visualPreview": {
         "label": "Mobile UI Prototype — Sistem Absensi",
         "caption": "Layar beranda check-in QR/GPS, indikator lokasi valid, serta ringkasan riwayat kehadiran bulanan.",
@@ -216,7 +285,12 @@
         "High-Fidelity Web UI & Design System mini",
         "Prototype alur pemesanan tiket end-to-end"
       ],
-      "methodsAndTools": ["Figma", "Responsive Web Design", "Information Architecture", "Prototyping"],
+      "methodsAndTools": [
+        "Figma",
+        "Responsive Web Design",
+        "Information Architecture",
+        "Prototyping"
+      ],
       "visualPreview": {
         "label": "Web UI — Platform Tiket Konser",
         "caption": "Katalog event, pilihan kategori tiket & harga transparan, serta alur checkout bertahap.",
@@ -244,7 +318,12 @@
         "Analisis hambatan proses & rekomendasi perbaikan",
         "Diagram Proses Bisnis To-Be yang teroptimasi"
       ],
-      "methodsAndTools": ["BPMN 2.0", "Bizagi / Draw.io", "As-Is & To-Be Modeling", "Process Analysis"],
+      "methodsAndTools": [
+        "BPMN 2.0",
+        "Bizagi / Draw.io",
+        "As-Is & To-Be Modeling",
+        "Process Analysis"
+      ],
       "visualPreview": {
         "label": "Model BPMN 2.0 — PT Nusa Kharisma Cemerlang",
         "caption": "Diagram kolaborasi lintas unit (Manajemen Proyek, Pengadaan, Keuangan) dari inisiasi hingga pelaporan.",
@@ -272,7 +351,13 @@
         "Jadwal proyek / Gantt Chart & daftar milestone utama",
         "Matriks pembagian peran (RACI) dan daftar mitigasi risiko"
       ],
-      "methodsAndTools": ["Project Management", "WBS", "Gantt Chart", "RACI Matrix", "Risk Register"],
+      "methodsAndTools": [
+        "Project Management",
+        "WBS",
+        "Gantt Chart",
+        "RACI Matrix",
+        "Risk Register"
+      ],
       "visualPreview": {
         "label": "Project Plan — Pengembangan Website",
         "caption": "Struktur WBS, timeline milestone per fase (Inisiasi, Desain, Pengembangan, Uji Coba), dan matriks RACI.",

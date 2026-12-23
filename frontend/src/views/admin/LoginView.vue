@@ -9,6 +9,7 @@ const { login } = useAuth();
 
 const username = ref('');
 const password = ref('');
+const showPassword = ref(false);
 const loading = ref(false);
 const errorMsg = ref('');
 
@@ -40,7 +41,55 @@ async function handleSubmit() {
 
       <label>
         Password
-        <input v-model="password" type="password" required autocomplete="current-password" />
+        <span class="password-field">
+          <input
+            v-model="password"
+            :type="showPassword ? 'text' : 'password'"
+            required
+            autocomplete="current-password"
+          />
+          <button
+            type="button"
+            class="password-toggle"
+            :aria-label="showPassword ? 'Sembunyikan password' : 'Tampilkan password'"
+            :aria-pressed="showPassword"
+            :title="showPassword ? 'Sembunyikan password' : 'Tampilkan password'"
+            @click="showPassword = !showPassword"
+          >
+            <svg
+              v-if="showPassword"
+              viewBox="0 0 24 24"
+              width="18"
+              height="18"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M17.94 17.94A10.94 10.94 0 0 1 12 20C7 20 2.73 16.11 1 12c.74-1.76 1.93-3.3 3.37-4.53" />
+              <path d="M9.9 4.24A10.94 10.94 0 0 1 12 4c5 0 9.27 3.89 11 8a11.72 11.72 0 0 1-2.16 3.19" />
+              <path d="M14.12 14.12A3 3 0 1 1 9.88 9.88" />
+              <path d="M1 1l22 22" />
+            </svg>
+            <svg
+              v-else
+              viewBox="0 0 24 24"
+              width="18"
+              height="18"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8S1 12 1 12z" />
+              <circle cx="12" cy="12" r="3" />
+            </svg>
+          </button>
+        </span>
       </label>
 
       <button type="submit" :disabled="loading">
@@ -56,10 +105,16 @@ async function handleSubmit() {
   display: flex;
   align-items: center;
   justify-content: center;
+  padding: 16px;
+}
+@media (max-width: 480px) {
+  .login-card {
+    padding: 20px;
+  }
 }
 .login-card {
   width: 100%;
-  max-width: 360px;
+  max-width: 400px;
   padding: 28px;
   background: #1e293b;
   border: 1px solid #334155;
@@ -79,13 +134,46 @@ label {
   font-size: 0.9rem;
 }
 input {
+  width: 100%;
+  box-sizing: border-box;
   padding: 10px;
   border-radius: 6px;
   border: 1px solid #475569;
   background: #0f172a;
   color: #fff;
 }
-button {
+.password-field {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+.password-field input {
+  padding-right: 42px;
+}
+.password-toggle {
+  position: absolute;
+  right: 6px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: #94a3b8;
+  cursor: pointer;
+}
+.password-toggle:hover,
+.password-toggle:focus-visible {
+  color: #e2e8f0;
+  background: rgba(148, 163, 184, 0.16);
+  outline: none;
+}
+button[type='submit'] {
   margin-top: 6px;
   padding: 10px;
   background: #3b82f6;
@@ -95,7 +183,7 @@ button {
   font-weight: 600;
   cursor: pointer;
 }
-button:disabled {
+button[type='submit']:disabled {
   opacity: 0.6;
 }
 .error {

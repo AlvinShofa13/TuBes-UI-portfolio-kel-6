@@ -1,9 +1,8 @@
 <script setup>
-import { ref } from 'vue';
-import BaseBadge from '@/features/dito/components/ui/BaseBadge.vue';
-import BaseButton from '@/features/dito/components/ui/BaseButton.vue';
+import { computed, ref } from 'vue';
+import { resolveAssetUrl } from '@/api/client';
 
-defineProps({
+const props = defineProps({
   profile: {
     type: Object,
     required: true,
@@ -12,6 +11,7 @@ defineProps({
 
 const photoUrl = '/assets/members/nandito.jpg';
 const photoFailed = ref(false);
+const photoSrc = computed(() => resolveAssetUrl(props.profile.photo || photoUrl));
 
 function scrollTo(selector) {
   const el = document.querySelector(selector);
@@ -54,6 +54,14 @@ function scrollTo(selector) {
             Hubungi Saya
           </BaseButton>
           <a
+            v-if="profile.contacts?.email"
+            :href="`mailto:${profile.contacts.email}`"
+            class="inline-flex items-center gap-1.5 px-3.5 py-2 text-sm font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-100 rounded-lg transition-colors"
+          >
+            <span>Email</span>
+            <span aria-hidden="true">&nearr;</span>
+          </a>
+          <a
             v-if="profile.contacts?.githubUrl"
             :href="profile.contacts.githubUrl"
             target="_blank"
@@ -82,7 +90,7 @@ function scrollTo(selector) {
             <span>{{ profile.initials }}</span>
             <img
               v-if="!photoFailed"
-              :src="photoUrl"
+              :src="photoSrc"
               :alt="profile.fullName"
               class="absolute inset-0 w-full h-full object-cover"
               @error="photoFailed = true"

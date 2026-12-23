@@ -1,10 +1,7 @@
 <script setup>
 import { computed, onBeforeUnmount, ref, watch } from 'vue';
 import { fetchIsmiatiProjectBySlug } from '../../api/ismiatiApi';
-import BaseBadge from '../ui/BaseBadge.vue';
-import BaseButton from '../ui/BaseButton.vue';
-import LoadingSkeleton from '../states/LoadingSkeleton.vue';
-import ErrorState from '../states/ErrorState.vue';
+import { resolveAssetUrl } from '@/api/client';
 
 const props = defineProps({
   slug: {
@@ -27,9 +24,13 @@ const error = ref('');
 const evidenceImageFailed = ref(false);
 const lightboxOpen = ref(false);
 
-const evidenceImageSrc = computed(
-  () => detail.value?.visualPreview?.image || detail.value?.imageUrl || ''
-);
+const detailImages = computed(() => {
+  if (!detail.value) return [];
+  if (Array.isArray(detail.value.images) && detail.value.images.length) return detail.value.images;
+  const fallback = detail.value.visualPreview?.image || detail.value.imageUrl || '';
+  return fallback ? [fallback] : [];
+});
+const evidenceImageSrc = computed(() => resolveAssetUrl(detailImages.value[0] || ''));
 
 async function loadDetail(targetSlug) {
   evidenceImageFailed.value = false;
@@ -107,7 +108,7 @@ onBeforeUnmount(() => {
       <aside
         class="relative z-10 w-full max-w-2xl h-full flex flex-col bg-[#0a0d1f] border-l border-indigo-300/20 shadow-[0_0_60px_rgba(2,4,15,0.8)]"
       >
-        <header class="shrink-0 flex items-center justify-between gap-3 px-5 sm:px-7 py-4 border-b border-indigo-300/15 bg-[#0c1026]/90 backdrop-blur">
+        <header class="shrink-0 flex flex-wrap items-center justify-between gap-3 px-5 sm:px-7 py-4 border-b border-indigo-300/15 bg-[#0c1026]/90 backdrop-blur">
           <BaseButton variant="outline" size="sm" @click="emit('close')">
             <span aria-hidden="true">←</span>
             <span>Kembali ke Daftar</span>
@@ -165,7 +166,7 @@ onBeforeUnmount(() => {
               class="rounded-2xl border border-purple-400/25 p-5 sm:p-6 relative overflow-hidden"
               style="background: linear-gradient(135deg, rgba(37,99,235,0.18) 0%, rgba(99,102,241,0.14) 52%, rgba(147,51,234,0.2) 100%)"
             >
-              <div class="flex items-center justify-between gap-2 mb-4">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
                 <span class="text-[11px] font-semibold uppercase tracking-[0.18em] text-indigo-200">
                   Dokumentasi Visual · Evidence
                 </span>
@@ -205,6 +206,16 @@ onBeforeUnmount(() => {
                   <strong class="text-white">{{ detail.visualPreview?.label }}:</strong>
                   {{ detail.visualPreview?.caption || detail.summary }}
                 </p>
+                <div v-if="detailImages.length > 1" class="grid grid-cols-2 sm:grid-cols-3 gap-2 pt-1">
+                  <img
+                    v-for="(img, idx) in detailImages"
+                    :key="`${img}-${idx}`"
+                    :src="resolveAssetUrl(img)"
+                    :alt="`${detail.title} foto ${idx + 1}`"
+                    class="w-full h-20 sm:h-24 object-cover rounded-lg border border-white/10 cursor-zoom-in"
+                    @click="lightboxOpen = true"
+                  />
+                </div>
               </div>
 
               <div v-else class="rounded-xl border border-white/12 bg-[#070a18]/75 p-5 space-y-2.5">

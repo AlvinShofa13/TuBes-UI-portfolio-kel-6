@@ -1,7 +1,8 @@
 <script setup>
 import { reactive, computed, watch } from 'vue';
-import BaseModal from '@/features/dito/components/ui/BaseModal.vue';
-import BaseButton from '@/features/dito/components/ui/BaseButton.vue';
+import ProjectPhotoUploader from '@/components/ProjectPhotoUploader.vue';
+
+const OWNERS = ['azriel', 'alif', 'ismi', 'dito', 'alvin'];
 
 const props = defineProps({
   open: {
@@ -38,7 +39,8 @@ const form = reactive({
   featuresText: '',
   contribution: '',
   visualLabel: '',
-  imageUrl: '',
+  images: [],
+  collaborators: [],
   demoUrl: '',
   repoUrl: '',
 });
@@ -47,7 +49,7 @@ const touched = reactive({
   title: false,
   category: false,
   summary: false,
-  imageUrl: false,
+  images: false,
   demoUrl: false,
   repoUrl: false,
 });
@@ -72,7 +74,12 @@ function populateForm(data) {
   form.featuresText = Array.isArray(data?.features) ? data.features.join('\n') : '';
   form.contribution = data?.contribution || '';
   form.visualLabel = data?.visualLabel || '';
-  form.imageUrl = data?.imageUrl || '';
+  form.images = Array.isArray(data?.images) && data.images.length
+    ? [...data.images]
+    : (data?.imageUrl ? [data.imageUrl] : []);
+  form.collaborators = Array.isArray(data?.owners)
+    ? data.owners.filter((owner) => owner !== 'dito')
+    : [];
   form.demoUrl = data?.demoUrl || '';
   form.repoUrl = data?.repoUrl || '';
   resetTouched();
@@ -106,9 +113,10 @@ const errors = computed(() => ({
     form.summary.trim().length < 10
       ? 'Ringkasan proyek minimal 10 karakter.'
       : '',
-  imageUrl: !isValidOptionalUrl(form.imageUrl)
-    ? 'Gunakan URL diawali http://, https://, atau path /...'
-    : '',
+  images:
+    form.images.length > 5
+      ? 'Maksimal 5 foto per project.'
+      : '',
   demoUrl: !isValidOptionalUrl(form.demoUrl)
     ? 'Gunakan URL lengkap diawali http:// atau https://'
     : '',
@@ -158,7 +166,9 @@ function handleSubmit() {
     features,
     contribution: form.contribution.trim(),
     visualLabel: form.visualLabel.trim() || 'Dokumentasi Visual Proyek',
-    imageUrl: form.imageUrl.trim(),
+    images: [...form.images],
+    imageUrl: form.images[0] || '',
+    owners: ['dito', ...form.collaborators].filter((v, i, arr) => arr.indexOf(v) === i),
     demoUrl: form.demoUrl.trim(),
     repoUrl: form.repoUrl.trim(),
   });
@@ -175,7 +185,7 @@ function handleClose() {
     :open="open"
     :title="isEdit ? 'Edit Data Proyek' : 'Tambah Proyek Baru'"
     :description="isEdit ? 'Perbarui informasi studi kasus proyek Anda.' : 'Isi detail proyek untuk ditampilkan di halaman portofolio.'"
-    max-width="xl"
+    max-width="full"
     :close-on-backdrop="!saving"
     @close="handleClose"
   >
@@ -325,6 +335,35 @@ function handleClose() {
         />
       </div>
 
+      <div class="pt-2 border-t border-slate-100 space-y-3">
+        <span class="block text-xs font-semibold text-slate-700">
+          Kolaborator Project (opsional, bisa lebih dari satu)
+        </span>
+        <div class="flex flex-wrap gap-3">
+          <label
+            v-for="owner in OWNERS"
+            :key="owner"
+            class="inline-flex items-center gap-1.5 text-xs font-medium text-slate-700"
+          >
+            <input
+              v-model="form.collaborators"
+              type="checkbox"
+              :value="owner"
+              :disabled="owner === 'dito'"
+              class="accent-blue-600"
+            />
+            {{ owner.toUpperCase() }}
+          </label>
+        </div>
+      </div>
+
+      <div class="pt-2 border-t border-slate-100">
+        <ProjectPhotoUploader v-model="form.images" :max="5" />
+        <p v-if="touched.images && errors.images" class="mt-1 text-xs text-red-600">
+          {{ errors.images }}
+        </p>
+      </div>
+
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2 border-t border-slate-100">
         <div>
           <label for="pf-visual-label" class="block text-xs font-semibold text-slate-700 mb-1">
@@ -337,23 +376,6 @@ function handleClose() {
             placeholder="Keterangan pratinjau proyek"
             :class="fieldClass('visualLabel')"
           />
-        </div>
-
-        <div>
-          <label for="pf-img" class="block text-xs font-semibold text-slate-700 mb-1">
-            URL Gambar (opsional)
-          </label>
-          <input
-            id="pf-img"
-            v-model="form.imageUrl"
-            type="url"
-            placeholder="https://..."
-            :class="fieldClass('imageUrl')"
-            @blur="touched.imageUrl = true"
-          />
-          <p v-if="touched.imageUrl && errors.imageUrl" class="mt-1 text-xs text-red-600">
-            {{ errors.imageUrl }}
-          </p>
         </div>
 
         <div>

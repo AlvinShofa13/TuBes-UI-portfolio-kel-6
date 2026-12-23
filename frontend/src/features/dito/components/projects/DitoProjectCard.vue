@@ -1,6 +1,6 @@
 <script setup>
 import { computed, ref } from 'vue';
-import BaseBadge from '@/features/dito/components/ui/BaseBadge.vue';
+import { resolveAssetUrl } from '@/api/client';
 
 const props = defineProps({
   project: {
@@ -11,6 +11,12 @@ const props = defineProps({
 
 const emit = defineEmits(['select']);
 const imageError = ref(false);
+
+const images = computed(() => {
+  if (Array.isArray(props.project.images) && props.project.images.length) return props.project.images;
+  return props.project.imageUrl ? [props.project.imageUrl] : [];
+});
+const coverImage = computed(() => resolveAssetUrl(images.value[0] || ''));
 
 const categoryVariantMap = {
   'Web Development': 'web',
@@ -30,12 +36,18 @@ const extraTechCount = computed(() => Math.max(0, (props.project.techStack || []
   >
     <div class="relative h-40 bg-slate-100 border-b border-slate-100 overflow-hidden flex items-center justify-center p-5">
       <img
-        v-if="project.imageUrl && !imageError"
-        :src="project.imageUrl"
+        v-if="coverImage && !imageError"
+        :src="coverImage"
         :alt="project.title"
         class="absolute inset-0 w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-300"
         @error="imageError = true"
       />
+      <span
+        v-if="images.length > 1"
+        class="absolute top-2 right-2 z-10 text-[10px] font-mono bg-slate-900/75 text-white px-2 py-0.5 rounded-full"
+      >
+        {{ images.length }} foto
+      </span>
       <div v-else class="text-center px-3">
         <span class="inline-block text-[11px] font-mono uppercase tracking-wider text-blue-600/80 bg-white/90 border border-slate-200/80 px-2.5 py-0.5 rounded-md">
           {{ project.category }}

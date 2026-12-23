@@ -2,6 +2,7 @@ const fs = require('fs/promises');
 const path = require('path');
 const router = require('express').Router();
 const ApiError = require('../utils/ApiError');
+const auth = require('../middlewares/auth.middleware');
 const projectService = require('../services/project.service');
 
 const MESSAGES_PATH = path.join(__dirname, '../../database/dito-messages.json');
@@ -53,7 +54,7 @@ router.get('/projects/:id', async (req, res, next) => {
     }
 
     const project = await projectService.findById(id);
-    if (project.owner !== 'dito') {
+    if (!(project.owners || [project.owner]).includes('dito')) {
       throw new ApiError(404, 'Proyek tidak ditemukan');
     }
 
@@ -63,7 +64,7 @@ router.get('/projects/:id', async (req, res, next) => {
   }
 });
 
-router.post('/projects', async (req, res, next) => {
+router.post('/projects', auth, async (req, res, next) => {
   try {
     const newProject = await projectService.create({ ...(req.body || {}), owner: 'dito' });
     res.status(201).json({ data: newProject });
@@ -72,7 +73,7 @@ router.post('/projects', async (req, res, next) => {
   }
 });
 
-router.put('/projects/:id', async (req, res, next) => {
+router.put('/projects/:id', auth, async (req, res, next) => {
   try {
     const id = Number(req.params.id);
     if (!Number.isInteger(id) || id <= 0) {
@@ -80,7 +81,7 @@ router.put('/projects/:id', async (req, res, next) => {
     }
 
     const existing = await projectService.findById(id);
-    if (existing.owner !== 'dito') {
+    if (!(existing.owners || [existing.owner]).includes('dito')) {
       throw new ApiError(404, 'Proyek tidak ditemukan');
     }
 
@@ -91,7 +92,7 @@ router.put('/projects/:id', async (req, res, next) => {
   }
 });
 
-router.delete('/projects/:id', async (req, res, next) => {
+router.delete('/projects/:id', auth, async (req, res, next) => {
   try {
     const id = Number(req.params.id);
     if (!Number.isInteger(id) || id <= 0) {
@@ -99,7 +100,7 @@ router.delete('/projects/:id', async (req, res, next) => {
     }
 
     const existing = await projectService.findById(id);
-    if (existing.owner !== 'dito') {
+    if (!(existing.owners || [existing.owner]).includes('dito')) {
       throw new ApiError(404, 'Proyek tidak ditemukan');
     }
 
@@ -110,7 +111,7 @@ router.delete('/projects/:id', async (req, res, next) => {
   }
 });
 
-router.get('/messages', async (req, res, next) => {
+router.get('/messages', auth, async (req, res, next) => {
   try {
     const messages = await readMessages();
     res.json({ data: messages });
@@ -152,7 +153,7 @@ router.post('/messages', async (req, res, next) => {
   }
 });
 
-router.patch('/messages/:id/read', async (req, res, next) => {
+router.patch('/messages/:id/read', auth, async (req, res, next) => {
   try {
     const messages = await readMessages();
     const index = messages.findIndex((m) => String(m.id) === String(req.params.id));
@@ -173,7 +174,7 @@ router.patch('/messages/:id/read', async (req, res, next) => {
   }
 });
 
-router.delete('/messages/:id', async (req, res, next) => {
+router.delete('/messages/:id', auth, async (req, res, next) => {
   try {
     const messages = await readMessages();
     const index = messages.findIndex((m) => String(m.id) === String(req.params.id));
