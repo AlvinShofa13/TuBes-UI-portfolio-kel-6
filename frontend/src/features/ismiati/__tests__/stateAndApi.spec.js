@@ -3,6 +3,7 @@ import { flushPromises, mount } from '@vue/test-utils';
 import SkillsSection from '../components/sections/SkillsSection.vue';
 import ProjectShowcaseSection from '../components/sections/ProjectShowcaseSection.vue';
 import ContactSection from '../components/sections/ContactSection.vue';
+import ui from '@/plugins/ui';
 import { useBookmarks } from '../composables/useBookmarks';
 import * as ismiatiApi from '../api/ismiatiApi';
 
@@ -55,6 +56,7 @@ const mockSkillGroups = [
 
 const mountOptions = {
   global: {
+    plugins: [ui],
     stubs: { RouterLink: true },
   },
 };
@@ -72,6 +74,7 @@ describe('State Management, Form Validation & Mock API (Ismiati)', () => {
 
   it('memfilter daftar keahlian berdasarkan tab kategori pada SkillsSection', async () => {
     const wrapper = mount(SkillsSection, {
+      ...mountOptions,
       props: { skillGroups: mockSkillGroups },
     });
 
@@ -175,6 +178,25 @@ describe('State Management, Form Validation & Mock API (Ismiati)', () => {
     await flushPromises();
 
     expect(wrapper.text()).toContain('Perancangan Enterprise Architecture Menggunakan TOGAF ADM');
+  });
+
+  it('menampilkan tautan Email, GitHub, dan LinkedIn pada ContactSection', () => {
+    const wrapper = mount(ContactSection, {
+      ...mountOptions,
+      props: {
+        contact: {
+          email: 'ismiatiandini6@gmail.com',
+          github: 'https://github.com/ismiatiandini',
+          linkedin: '',
+        },
+      },
+    });
+
+    expect(wrapper.find('a[href="mailto:ismiatiandini6@gmail.com"]').exists()).toBe(true);
+    expect(wrapper.find('a[href="https://github.com/ismiatiandini"]').exists()).toBe(true);
+    const linkedin = wrapper.find('a[href^="https://www.linkedin.com/search/results/all/"]');
+    expect(linkedin.exists()).toBe(true);
+    expect(decodeURIComponent(linkedin.attributes('href'))).toContain('Ismiati Andini');
   });
 
   it('memvalidasi form kontak secara real-time dan mengirim data valid ke API', async () => {

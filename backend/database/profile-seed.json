@@ -1,0 +1,80 @@
+{
+  "dito": {
+    "experiences": [
+      {
+        "role": "Technical Writer",
+        "organization": "PT. Neuronworks Indonesia",
+        "location": "",
+        "period": "September 2026 – Sekarang",
+        "type": "Pekerjaan",
+        "description": "Menyusun dokumentasi teknis perangkat lunak, spesifikasi kebutuhan sistem, serta berkolaborasi lintas tim pengembangan di perusahaan software house & AI.",
+        "responsibilities": [],
+        "tags": [],
+        "evidenceImages": [],
+        "current": true
+      },
+      {
+        "role": "Web Developer",
+        "organization": "Galeri Buku Jakarta",
+        "period": "Maret 2023 – Sekarang",
+        "type": "Pekerjaan",
+        "description": "Mengembangkan dan memelihara website dari sisi Frontend dan Backend, mencakup UI responsif, pengembangan fitur & alur sistem, integrasi database, pengelolaan konten, serta optimalisasi performa.",
+        "current": true
+      },
+      {
+        "role": "Web Developer",
+        "organization": "Web Profile WAMEN HAM",
+        "period": "Januari 2025 – Juli 2025",
+        "type": "Proyek",
+        "description": "Mengembangkan frontend interaktif & responsif serta membangun sistem pengelolaan admin (backend) yang dinamis dan fungsional.",
+        "current": false
+      },
+      {
+        "role": "Game Developer (Magang)",
+        "organization": "PT. Khailabs",
+        "period": "Juni 2022 – Desember 2022",
+        "type": "Magang",
+        "description": "Mengembangkan 2 game Android offline serta menyusun dan mempresentasikan konsep desain 3D dan key visual ke tim internal untuk pitching proyek.",
+        "current": false
+      }
+    ],
+    "skills": [
+      { "name": "Laravel (PHP Framework)", "category": "Technical", "level": "Intermediate" },
+      { "name": "Web Development (HTML, CSS, JavaScript)", "category": "Technical", "level": "Intermediate" },
+      { "name": "Backend Development (PHP, MySQL)", "category": "Technical", "level": "Intermediate" },
+      { "name": "Frontend Development (Responsive Design & UI Development)", "category": "Technical", "level": "Intermediate" },
+      { "name": "Git & Version Control", "category": "Technical", "level": "Intermediate" },
+      { "name": "Technical Writing & System Documentation", "category": "Technical", "level": "Experienced" },
+      { "name": "Teamwork & Collaboration", "category": "Soft", "level": "Strong" },
+      { "name": "Problem Solving & Analytical Thinking", "category": "Soft", "level": "Strong" }
+    ]
+  },
+  "alif": {
+    "experiences": [],
+    "skills": [
+      { "name": "AI/ML", "category": "Technical", "level": "Intermediate" },
+      { "name": "Python", "category": "Technical", "level": "Intermediate" },
+      { "name": "TypeScript", "category": "Technical", "level": "Intermediate" },
+      { "name": "Vue.js", "category": "Technical", "level": "Intermediate" },
+      { "name": "Git", "category": "Technical", "level": "Intermediate" }
+    ]
+  },
+  "alvin": {
+    "experiences": [],
+    "skills": [
+      { "name": "Vue", "category": "Technical", "level": "Intermediate" },
+      { "name": "Node.js", "category": "Technical", "level": "Intermediate" },
+      { "name": "Express", "category": "Technical", "level": "Intermediate" },
+      { "name": "MySQL", "category": "Technical", "level": "Intermediate" }
+    ]
+  },
+  "azriel": {
+    "experiences": [],
+    "skills": [
+      { "name": "Node.js", "category": "Technical", "level": "Intermediate" },
+      { "name": "Express", "category": "Technical", "level": "Intermediate" },
+      { "name": "PostgreSQL", "category": "Technical", "level": "Intermediate" },
+      { "name": "REST API", "category": "Technical", "level": "Intermediate" }
+    ]
+  }
+}

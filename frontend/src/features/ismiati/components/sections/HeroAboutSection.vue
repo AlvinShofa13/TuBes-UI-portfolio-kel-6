@@ -1,6 +1,4 @@
 <script setup>
-import BaseBadge from '../ui/BaseBadge.vue';
-import BaseButton from '../ui/BaseButton.vue';
 
 defineProps({
   profile: {

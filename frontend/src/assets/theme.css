@@ -1,0 +1,498 @@
+/**
+ * Token tema global untuk komponen UI bersama.
+ * Komponen di src/components/ui membaca token --ui-* di bawah ini.
+ * Setiap halaman anggota memberi scope data-theme="..." sehingga tampilan
+ * komponen global tetap berbeda sesuai preferensi masing-masing anggota.
+ */
+
+:root,
+[data-theme='admin'] {
+  --ui-font: inherit;
+  --ui-heading-font: inherit;
+  --ui-btn-radius: 6px;
+  --ui-btn-font-weight: 600;
+  --ui-badge-radius: 999px;
+  --ui-card-radius: 10px;
+
+  --ui-btn-primary-bg: #3b82f6;
+  --ui-btn-primary-color: #ffffff;
+  --ui-btn-primary-border: transparent;
+  --ui-btn-primary-shadow: none;
+  --ui-btn-primary-hover: #2563eb;
+
+  --ui-btn-secondary-bg: #334155;
+  --ui-btn-secondary-color: #ffffff;
+  --ui-btn-secondary-border: transparent;
+  --ui-btn-secondary-hover: #475569;
+
+  --ui-btn-outline-bg: transparent;
+  --ui-btn-outline-color: #cbd5e1;
+  --ui-btn-outline-border: #475569;
+  --ui-btn-outline-hover: #1e293b;
+
+  --ui-btn-ghost-bg: transparent;
+  --ui-btn-ghost-color: #cbd5e1;
+  --ui-btn-ghost-border: transparent;
+  --ui-btn-ghost-hover: rgba(148, 163, 184, 0.12);
+
+  --ui-btn-danger-bg: #ef4444;
+  --ui-btn-danger-color: #ffffff;
+  --ui-btn-danger-border: transparent;
+  --ui-btn-danger-hover: #dc2626;
+
+  --ui-badge-primary-bg: rgba(59, 130, 246, 0.16);
+  --ui-badge-primary-color: #93c5fd;
+  --ui-badge-primary-border: rgba(59, 130, 246, 0.35);
+  --ui-badge-primary-dot: #3b82f6;
+
+  --ui-badge-accent-bg: rgba(139, 92, 246, 0.16);
+  --ui-badge-accent-color: #c4b5fd;
+  --ui-badge-accent-border: rgba(139, 92, 246, 0.35);
+  --ui-badge-accent-dot: #8b5cf6;
+
+  --ui-badge-neutral-bg: rgba(148, 163, 184, 0.14);
+  --ui-badge-neutral-color: #cbd5e1;
+  --ui-badge-neutral-border: rgba(148, 163, 184, 0.3);
+  --ui-badge-neutral-dot: #94a3b8;
+
+  --ui-badge-success-bg: rgba(16, 185, 129, 0.16);
+  --ui-badge-success-color: #6ee7b7;
+  --ui-badge-success-border: rgba(16, 185, 129, 0.35);
+  --ui-badge-success-dot: #10b981;
+
+  --ui-badge-warning-bg: rgba(245, 158, 11, 0.16);
+  --ui-badge-warning-color: #fcd34d;
+  --ui-badge-warning-border: rgba(245, 158, 11, 0.35);
+  --ui-badge-warning-dot: #f59e0b;
+
+  --ui-badge-danger-bg: rgba(244, 63, 94, 0.16);
+  --ui-badge-danger-color: #fda4af;
+  --ui-badge-danger-border: rgba(244, 63, 94, 0.35);
+  --ui-badge-danger-dot: #f43f5e;
+
+  --ui-badge-web-bg: rgba(14, 165, 233, 0.16);
+  --ui-badge-web-color: #7dd3fc;
+  --ui-badge-web-border: rgba(14, 165, 233, 0.35);
+  --ui-badge-web-dot: #0ea5e9;
+
+  --ui-badge-game-bg: rgba(139, 92, 246, 0.16);
+  --ui-badge-game-color: #c4b5fd;
+  --ui-badge-game-border: rgba(139, 92, 246, 0.35);
+  --ui-badge-game-dot: #8b5cf6;
+
+  --ui-badge-writing-bg: rgba(20, 184, 166, 0.16);
+  --ui-badge-writing-color: #5eead4;
+  --ui-badge-writing-border: rgba(20, 184, 166, 0.35);
+  --ui-badge-writing-dot: #14b8a6;
+
+  --ui-badge-active-bg: linear-gradient(135deg, #2563eb 0%, #6366f1 55%, #9333ea 100%);
+  --ui-badge-active-color: #ffffff;
+  --ui-badge-active-border: transparent;
+
+  --ui-surface: #1e293b;
+  --ui-surface-muted: #0f172a;
+  --ui-border: #334155;
+  --ui-text: #e2e8f0;
+  --ui-text-muted: #94a3b8;
+  --ui-heading-color: #f8fafc;
+  --ui-accent: #38bdf8;
+
+  --ui-danger-bg: rgba(239, 68, 68, 0.12);
+  --ui-danger-border: rgba(239, 68, 68, 0.4);
+  --ui-danger-text: #fca5a5;
+
+  --ui-skeleton-bg: rgba(148, 163, 184, 0.18);
+  --ui-skeleton-strong: rgba(148, 163, 184, 0.3);
+}
+
+/* Ismiati — dark cosmic, glass, gradasi indigo-ungu, tombol pill */
+.ismiati-theme,
+[data-theme='ismiati'] {
+  --ui-font: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --ui-heading-font: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  --ui-btn-radius: 999px;
+  --ui-btn-font-weight: 500;
+  --ui-card-radius: 1rem;
+
+  --ui-btn-primary-bg: linear-gradient(135deg, #2563eb 0%, #6366f1 52%, #9333ea 100%);
+  --ui-btn-primary-color: #ffffff;
+  --ui-btn-primary-border: rgba(129, 140, 248, 0.3);
+  --ui-btn-primary-shadow: 0 6px 20px rgba(99, 102, 241, 0.3);
+  --ui-btn-primary-hover: linear-gradient(135deg, #3b82f6 0%, #818cf8 52%, #a855f7 100%);
+
+  --ui-btn-secondary-bg: rgba(99, 102, 241, 0.15);
+  --ui-btn-secondary-color: #e0e7ff;
+  --ui-btn-secondary-border: rgba(129, 140, 248, 0.3);
+  --ui-btn-secondary-hover: rgba(99, 102, 241, 0.28);
+
+  --ui-btn-outline-bg: rgba(255, 255, 255, 0.04);
+  --ui-btn-outline-color: #e2e8f0;
+  --ui-btn-outline-border: rgba(148, 163, 184, 0.2);
+  --ui-btn-outline-hover: rgba(255, 255, 255, 0.09);
+
+  --ui-btn-ghost-bg: transparent;
+  --ui-btn-ghost-color: #cbd5e1;
+  --ui-btn-ghost-border: transparent;
+  --ui-btn-ghost-hover: rgba(255, 255, 255, 0.06);
+
+  --ui-btn-danger-bg: rgba(225, 29, 72, 0.9);
+  --ui-btn-danger-color: #ffffff;
+  --ui-btn-danger-border: rgba(251, 113, 133, 0.3);
+  --ui-btn-danger-hover: #e11d48;
+
+  --ui-badge-primary-bg: rgba(59, 130, 246, 0.15);
+  --ui-badge-primary-color: #bfdbfe;
+  --ui-badge-primary-border: rgba(96, 165, 250, 0.3);
+  --ui-badge-accent-bg: rgba(168, 85, 247, 0.15);
+  --ui-badge-accent-color: #e9d5ff;
+  --ui-badge-accent-border: rgba(192, 132, 252, 0.35);
+  --ui-badge-neutral-bg: rgba(255, 255, 255, 0.06);
+  --ui-badge-neutral-color: #cbd5e1;
+  --ui-badge-neutral-border: rgba(255, 255, 255, 0.12);
+  --ui-badge-success-bg: rgba(16, 185, 129, 0.15);
+  --ui-badge-success-color: #a7f3d0;
+  --ui-badge-success-border: rgba(52, 211, 153, 0.3);
+  --ui-badge-warning-bg: rgba(245, 158, 11, 0.15);
+  --ui-badge-warning-color: #fde68a;
+  --ui-badge-warning-border: rgba(251, 191, 36, 0.3);
+  --ui-badge-danger-bg: rgba(244, 63, 94, 0.15);
+  --ui-badge-danger-color: #fecdd3;
+  --ui-badge-danger-border: rgba(251, 113, 133, 0.3);
+  --ui-badge-web-bg: rgba(14, 165, 233, 0.15);
+  --ui-badge-web-color: #bae6fd;
+  --ui-badge-web-border: rgba(56, 189, 248, 0.3);
+  --ui-badge-game-bg: rgba(139, 92, 246, 0.15);
+  --ui-badge-game-color: #ddd6fe;
+  --ui-badge-game-border: rgba(167, 139, 250, 0.3);
+  --ui-badge-writing-bg: rgba(20, 184, 166, 0.15);
+  --ui-badge-writing-color: #99f6e4;
+  --ui-badge-writing-border: rgba(45, 212, 191, 0.3);
+  --ui-badge-active-bg: linear-gradient(90deg, #2563eb 0%, #6366f1 52%, #9333ea 100%);
+  --ui-badge-active-color: #ffffff;
+  --ui-badge-active-border: transparent;
+
+  --ui-surface: rgba(14, 18, 36, 0.74);
+  --ui-surface-muted: rgba(255, 255, 255, 0.04);
+  --ui-border: rgba(148, 163, 224, 0.16);
+  --ui-text: #f8fafc;
+  --ui-text-muted: #cbd5e1;
+  --ui-heading-color: #f8fafc;
+  --ui-accent: #a78bfa;
+  --ui-danger-bg: rgba(76, 5, 25, 0.3);
+  --ui-danger-border: rgba(251, 113, 133, 0.3);
+  --ui-danger-text: #fecdd3;
+  --ui-skeleton-bg: rgba(148, 163, 184, 0.12);
+  --ui-skeleton-strong: rgba(148, 163, 184, 0.2);
+}
+
+/* Nandito/Dito — light, putih/slate, biru solid */
+[data-theme='dito'] {
+  --ui-font: 'Inter', system-ui, -apple-system, sans-serif;
+  --ui-heading-font: inherit;
+  --ui-btn-radius: 8px;
+  --ui-btn-font-weight: 500;
+  --ui-card-radius: 1rem;
+
+  --ui-btn-primary-bg: #2563eb;
+  --ui-btn-primary-color: #ffffff;
+  --ui-btn-primary-border: transparent;
+  --ui-btn-primary-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
+  --ui-btn-primary-hover: #1d4ed8;
+
+  --ui-btn-secondary-bg: #ffffff;
+  --ui-btn-secondary-color: #334155;
+  --ui-btn-secondary-border: #cbd5e1;
+  --ui-btn-secondary-hover: #f8fafc;
+
+  --ui-btn-outline-bg: transparent;
+  --ui-btn-outline-color: #334155;
+  --ui-btn-outline-border: #cbd5e1;
+  --ui-btn-outline-hover: #f1f5f9;
+
+  --ui-btn-ghost-bg: transparent;
+  --ui-btn-ghost-color: #475569;
+  --ui-btn-ghost-border: transparent;
+  --ui-btn-ghost-hover: #f1f5f9;
+
+  --ui-btn-danger-bg: #dc2626;
+  --ui-btn-danger-color: #ffffff;
+  --ui-btn-danger-border: transparent;
+  --ui-btn-danger-hover: #b91c1c;
+
+  --ui-badge-primary-bg: #eff6ff;
+  --ui-badge-primary-color: #1d4ed8;
+  --ui-badge-primary-border: #bfdbfe;
+  --ui-badge-primary-dot: #2563eb;
+  --ui-badge-accent-bg: #f5f3ff;
+  --ui-badge-accent-color: #6d28d9;
+  --ui-badge-accent-border: #ddd6fe;
+  --ui-badge-accent-dot: #7c3aed;
+  --ui-badge-neutral-bg: #f1f5f9;
+  --ui-badge-neutral-color: #334155;
+  --ui-badge-neutral-border: #e2e8f0;
+  --ui-badge-neutral-dot: #94a3b8;
+  --ui-badge-success-bg: #ecfdf5;
+  --ui-badge-success-color: #047857;
+  --ui-badge-success-border: #a7f3d0;
+  --ui-badge-success-dot: #10b981;
+  --ui-badge-warning-bg: #fffbeb;
+  --ui-badge-warning-color: #b45309;
+  --ui-badge-warning-border: #fde68a;
+  --ui-badge-warning-dot: #f59e0b;
+  --ui-badge-danger-bg: #fef2f2;
+  --ui-badge-danger-color: #b91c1c;
+  --ui-badge-danger-border: #fecaca;
+  --ui-badge-danger-dot: #dc2626;
+  --ui-badge-web-bg: #f0f9ff;
+  --ui-badge-web-color: #0369a1;
+  --ui-badge-web-border: #bae6fd;
+  --ui-badge-web-dot: #0284c7;
+  --ui-badge-game-bg: #f5f3ff;
+  --ui-badge-game-color: #6d28d9;
+  --ui-badge-game-border: #ddd6fe;
+  --ui-badge-game-dot: #7c3aed;
+  --ui-badge-writing-bg: #f0fdfa;
+  --ui-badge-writing-color: #0f766e;
+  --ui-badge-writing-border: #99f6e4;
+  --ui-badge-writing-dot: #0d9488;
+  --ui-badge-active-bg: #2563eb;
+  --ui-badge-active-color: #ffffff;
+  --ui-badge-active-border: transparent;
+
+  --ui-surface: #ffffff;
+  --ui-surface-muted: #f8fafc;
+  --ui-border: #e2e8f0;
+  --ui-text: #0f172a;
+  --ui-text-muted: #64748b;
+  --ui-heading-color: #0f172a;
+  --ui-accent: #2563eb;
+  --ui-danger-bg: #fef2f2;
+  --ui-danger-border: #fecaca;
+  --ui-danger-text: #b91c1c;
+  --ui-skeleton-bg: #e2e8f0;
+  --ui-skeleton-strong: #cbd5e1;
+}
+
+/* Alif — dark navy, biru neon, chip biru/ungu */
+[data-theme='alif'] {
+  --ui-font: system-ui, -apple-system, sans-serif;
+  --ui-heading-font: inherit;
+  --ui-btn-radius: 8px;
+  --ui-btn-font-weight: 600;
+  --ui-card-radius: 14px;
+
+  --ui-btn-primary-bg: #3b82f6;
+  --ui-btn-primary-color: #ffffff;
+  --ui-btn-primary-border: transparent;
+  --ui-btn-primary-hover: #2563eb;
+
+  --ui-btn-secondary-bg: rgba(59, 130, 246, 0.14);
+  --ui-btn-secondary-color: #bfdbfe;
+  --ui-btn-secondary-border: rgba(59, 130, 246, 0.3);
+  --ui-btn-secondary-hover: rgba(59, 130, 246, 0.24);
+
+  --ui-btn-outline-bg: transparent;
+  --ui-btn-outline-color: #cbd5e1;
+  --ui-btn-outline-border: rgba(255, 255, 255, 0.16);
+  --ui-btn-outline-hover: rgba(255, 255, 255, 0.06);
+
+  --ui-btn-ghost-bg: transparent;
+  --ui-btn-ghost-color: #9aa3b2;
+  --ui-btn-ghost-border: transparent;
+  --ui-btn-ghost-hover: rgba(255, 255, 255, 0.05);
+
+  --ui-btn-danger-bg: rgba(239, 68, 68, 0.9);
+  --ui-btn-danger-color: #ffffff;
+  --ui-btn-danger-border: transparent;
+  --ui-btn-danger-hover: #dc2626;
+
+  --ui-badge-primary-bg: rgba(59, 130, 246, 0.14);
+  --ui-badge-primary-color: #bfdbfe;
+  --ui-badge-primary-border: rgba(59, 130, 246, 0.3);
+  --ui-badge-accent-bg: rgba(139, 92, 246, 0.16);
+  --ui-badge-accent-color: #c4b5fd;
+  --ui-badge-accent-border: rgba(139, 92, 246, 0.3);
+  --ui-badge-neutral-bg: rgba(255, 255, 255, 0.04);
+  --ui-badge-neutral-color: #cbd5e1;
+  --ui-badge-neutral-border: rgba(255, 255, 255, 0.12);
+  --ui-badge-success-bg: rgba(16, 185, 129, 0.15);
+  --ui-badge-success-color: #6ee7b7;
+  --ui-badge-success-border: rgba(16, 185, 129, 0.3);
+  --ui-badge-warning-bg: rgba(245, 158, 11, 0.15);
+  --ui-badge-warning-color: #fcd34d;
+  --ui-badge-warning-border: rgba(245, 158, 11, 0.3);
+  --ui-badge-danger-bg: rgba(244, 63, 94, 0.15);
+  --ui-badge-danger-color: #fda4af;
+  --ui-badge-danger-border: rgba(244, 63, 94, 0.3);
+  --ui-badge-web-bg: rgba(14, 165, 233, 0.15);
+  --ui-badge-web-color: #7dd3fc;
+  --ui-badge-web-border: rgba(14, 165, 233, 0.3);
+  --ui-badge-game-bg: rgba(139, 92, 246, 0.15);
+  --ui-badge-game-color: #c4b5fd;
+  --ui-badge-game-border: rgba(139, 92, 246, 0.3);
+  --ui-badge-writing-bg: rgba(20, 184, 166, 0.15);
+  --ui-badge-writing-color: #5eead4;
+  --ui-badge-writing-border: rgba(20, 184, 166, 0.3);
+  --ui-badge-active-bg: linear-gradient(135deg, #2563eb, #7c3aed);
+  --ui-badge-active-color: #ffffff;
+  --ui-badge-active-border: transparent;
+
+  --ui-surface: rgba(255, 255, 255, 0.03);
+  --ui-surface-muted: rgba(255, 255, 255, 0.05);
+  --ui-border: rgba(255, 255, 255, 0.1);
+  --ui-text: #e6eaf2;
+  --ui-text-muted: #9aa3b2;
+  --ui-heading-color: #ffffff;
+  --ui-accent: #22d3ee;
+  --ui-danger-bg: rgba(239, 68, 68, 0.12);
+  --ui-danger-border: rgba(239, 68, 68, 0.45);
+  --ui-danger-text: #fca5a5;
+  --ui-skeleton-bg: rgba(148, 163, 184, 0.12);
+  --ui-skeleton-strong: rgba(148, 163, 184, 0.22);
+}
+
+/* Alvin — dark slate dengan aksen biru/cyan */
+[data-theme='alvin'] {
+  --ui-font: system-ui, -apple-system, sans-serif;
+  --ui-heading-font: inherit;
+  --ui-btn-radius: 8px;
+  --ui-card-radius: 14px;
+
+  --ui-btn-primary-bg: #3b82f6;
+  --ui-btn-primary-color: #ffffff;
+  --ui-btn-primary-border: transparent;
+  --ui-btn-primary-hover: #2563eb;
+  --ui-btn-secondary-bg: rgba(34, 211, 238, 0.14);
+  --ui-btn-secondary-color: #a5f3fc;
+  --ui-btn-secondary-border: rgba(34, 211, 238, 0.3);
+  --ui-btn-secondary-hover: rgba(34, 211, 238, 0.24);
+  --ui-btn-outline-bg: transparent;
+  --ui-btn-outline-color: #cbd5e1;
+  --ui-btn-outline-border: rgba(255, 255, 255, 0.16);
+  --ui-btn-outline-hover: rgba(255, 255, 255, 0.06);
+  --ui-btn-ghost-bg: transparent;
+  --ui-btn-ghost-color: #9aa3b2;
+  --ui-btn-ghost-border: transparent;
+  --ui-btn-ghost-hover: rgba(255, 255, 255, 0.05);
+  --ui-btn-danger-bg: #dc2626;
+  --ui-btn-danger-color: #ffffff;
+  --ui-btn-danger-border: transparent;
+  --ui-btn-danger-hover: #b91c1c;
+
+  --ui-badge-primary-bg: rgba(59, 130, 246, 0.14);
+  --ui-badge-primary-color: #bfdbfe;
+  --ui-badge-primary-border: rgba(59, 130, 246, 0.3);
+  --ui-badge-accent-bg: rgba(34, 211, 238, 0.14);
+  --ui-badge-accent-color: #a5f3fc;
+  --ui-badge-accent-border: rgba(34, 211, 238, 0.3);
+  --ui-badge-neutral-bg: rgba(255, 255, 255, 0.04);
+  --ui-badge-neutral-color: #cbd5e1;
+  --ui-badge-neutral-border: rgba(255, 255, 255, 0.12);
+  --ui-badge-success-bg: rgba(16, 185, 129, 0.15);
+  --ui-badge-success-color: #6ee7b7;
+  --ui-badge-success-border: rgba(16, 185, 129, 0.3);
+  --ui-badge-warning-bg: rgba(245, 158, 11, 0.15);
+  --ui-badge-warning-color: #fcd34d;
+  --ui-badge-warning-border: rgba(245, 158, 11, 0.3);
+  --ui-badge-danger-bg: rgba(244, 63, 94, 0.15);
+  --ui-badge-danger-color: #fda4af;
+  --ui-badge-danger-border: rgba(244, 63, 94, 0.3);
+  --ui-badge-web-bg: rgba(14, 165, 233, 0.15);
+  --ui-badge-web-color: #7dd3fc;
+  --ui-badge-web-border: rgba(14, 165, 233, 0.3);
+  --ui-badge-game-bg: rgba(139, 92, 246, 0.15);
+  --ui-badge-game-color: #c4b5fd;
+  --ui-badge-game-border: rgba(139, 92, 246, 0.3);
+  --ui-badge-writing-bg: rgba(20, 184, 166, 0.15);
+  --ui-badge-writing-color: #5eead4;
+  --ui-badge-writing-border: rgba(20, 184, 166, 0.3);
+  --ui-badge-active-bg: linear-gradient(135deg, #2563eb, #06b6d4);
+  --ui-badge-active-color: #ffffff;
+  --ui-badge-active-border: transparent;
+
+  --ui-surface: rgba(255, 255, 255, 0.03);
+  --ui-surface-muted: rgba(255, 255, 255, 0.05);
+  --ui-border: rgba(255, 255, 255, 0.1);
+  --ui-text: #e6eaf2;
+  --ui-text-muted: #9aa3b2;
+  --ui-heading-color: #ffffff;
+  --ui-accent: #22d3ee;
+  --ui-danger-bg: rgba(239, 68, 68, 0.12);
+  --ui-danger-border: rgba(239, 68, 68, 0.45);
+  --ui-danger-text: #fca5a5;
+  --ui-skeleton-bg: rgba(148, 163, 184, 0.12);
+  --ui-skeleton-strong: rgba(148, 163, 184, 0.22);
+}
+
+/* Azriel — dark slate dengan aksen emerald/cyan */
+[data-theme='azriel'] {
+  --ui-font: system-ui, -apple-system, sans-serif;
+  --ui-heading-font: inherit;
+  --ui-btn-radius: 10px;
+  --ui-card-radius: 16px;
+
+  --ui-btn-primary-bg: #10b981;
+  --ui-btn-primary-color: #042f2e;
+  --ui-btn-primary-border: transparent;
+  --ui-btn-primary-hover: #34d399;
+  --ui-btn-secondary-bg: rgba(16, 185, 129, 0.14);
+  --ui-btn-secondary-color: #a7f3d0;
+  --ui-btn-secondary-border: rgba(16, 185, 129, 0.3);
+  --ui-btn-secondary-hover: rgba(16, 185, 129, 0.24);
+  --ui-btn-outline-bg: transparent;
+  --ui-btn-outline-color: #cbd5e1;
+  --ui-btn-outline-border: rgba(255, 255, 255, 0.16);
+  --ui-btn-outline-hover: rgba(255, 255, 255, 0.06);
+  --ui-btn-ghost-bg: transparent;
+  --ui-btn-ghost-color: #9aa3b2;
+  --ui-btn-ghost-border: transparent;
+  --ui-btn-ghost-hover: rgba(255, 255, 255, 0.05);
+  --ui-btn-danger-bg: #dc2626;
+  --ui-btn-danger-color: #ffffff;
+  --ui-btn-danger-border: transparent;
+  --ui-btn-danger-hover: #b91c1c;
+
+  --ui-badge-primary-bg: rgba(16, 185, 129, 0.14);
+  --ui-badge-primary-color: #a7f3d0;
+  --ui-badge-primary-border: rgba(16, 185, 129, 0.3);
+  --ui-badge-accent-bg: rgba(34, 211, 238, 0.14);
+  --ui-badge-accent-color: #a5f3fc;
+  --ui-badge-accent-border: rgba(34, 211, 238, 0.3);
+  --ui-badge-neutral-bg: rgba(255, 255, 255, 0.04);
+  --ui-badge-neutral-color: #cbd5e1;
+  --ui-badge-neutral-border: rgba(255, 255, 255, 0.12);
+  --ui-badge-success-bg: rgba(16, 185, 129, 0.15);
+  --ui-badge-success-color: #6ee7b7;
+  --ui-badge-success-border: rgba(16, 185, 129, 0.3);
+  --ui-badge-warning-bg: rgba(245, 158, 11, 0.15);
+  --ui-badge-warning-color: #fcd34d;
+  --ui-badge-warning-border: rgba(245, 158, 11, 0.3);
+  --ui-badge-danger-bg: rgba(244, 63, 94, 0.15);
+  --ui-badge-danger-color: #fda4af;
+  --ui-badge-danger-border: rgba(244, 63, 94, 0.3);
+  --ui-badge-web-bg: rgba(14, 165, 233, 0.15);
+  --ui-badge-web-color: #7dd3fc;
+  --ui-badge-web-border: rgba(14, 165, 233, 0.3);
+  --ui-badge-game-bg: rgba(139, 92, 246, 0.15);
+  --ui-badge-game-color: #c4b5fd;
+  --ui-badge-game-border: rgba(139, 92, 246, 0.3);
+  --ui-badge-writing-bg: rgba(20, 184, 166, 0.15);
+  --ui-badge-writing-color: #5eead4;
+  --ui-badge-writing-border: rgba(20, 184, 166, 0.3);
+  --ui-badge-active-bg: linear-gradient(135deg, #10b981, #06b6d4);
+  --ui-badge-active-color: #042f2e;
+  --ui-badge-active-border: transparent;
+
+  --ui-surface: rgba(255, 255, 255, 0.03);
+  --ui-surface-muted: rgba(255, 255, 255, 0.05);
+  --ui-border: rgba(255, 255, 255, 0.1);
+  --ui-text: #e6eaf2;
+  --ui-text-muted: #9aa3b2;
+  --ui-heading-color: #ffffff;
+  --ui-accent: #34d399;
+  --ui-danger-bg: rgba(239, 68, 68, 0.12);
+  --ui-danger-border: rgba(239, 68, 68, 0.45);
+  --ui-danger-text: #fca5a5;
+  --ui-skeleton-bg: rgba(148, 163, 184, 0.12);
+  --ui-skeleton-strong: rgba(148, 163, 184, 0.22);
+}

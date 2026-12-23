@@ -1,13 +1,11 @@
 <script setup>
 import { nextTick, onBeforeUnmount, onMounted, ref } from 'vue';
 import '@/features/ismiati/styles/ismiati.css';
+import { resolveAssetUrl } from '@/api/client';
 import { fetchIsmiatiProfile } from '@/features/ismiati/api/ismiatiApi';
 import { useBookmarks } from '@/features/ismiati/composables/useBookmarks';
-import BaseButton from '@/features/ismiati/components/ui/BaseButton.vue';
-import BaseBadge from '@/features/ismiati/components/ui/BaseBadge.vue';
+import { useMemberContent } from '@/composables/useMemberContent';
 import ToastNotification from '@/features/ismiati/components/ui/ToastNotification.vue';
-import LoadingSkeleton from '@/features/ismiati/components/states/LoadingSkeleton.vue';
-import ErrorState from '@/features/ismiati/components/states/ErrorState.vue';
 import HeroAboutSection from '@/features/ismiati/components/sections/HeroAboutSection.vue';
 import ExperienceSection from '@/features/ismiati/components/sections/ExperienceSection.vue';
 import SkillsSection from '@/features/ismiati/components/sections/SkillsSection.vue';
@@ -31,6 +29,13 @@ const profile = ref(null);
 const profileLoading = ref(true);
 const profileError = ref('');
 const { bookmarkCount } = useBookmarks();
+const {
+  experiences,
+  groupedSkills,
+  loading: contentLoading,
+  error: contentError,
+  reload: reloadContent,
+} = useMemberContent('ismi');
 
 let sectionObserver = null;
 
@@ -90,14 +95,14 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div class="ismiati-theme min-h-screen">
+  <div class="ismiati-theme min-h-screen" data-theme="ismiati">
     <header class="lg:hidden sticky top-0 z-30 bg-[#080a18]/85 backdrop-blur-md border-b border-indigo-300/15">
       <div class="max-w-5xl mx-auto px-4 h-16 flex items-center justify-between gap-3">
         <BaseButton to="/" variant="outline" size="sm">
           <span aria-hidden="true">←</span>
           <span>Beranda</span>
         </BaseButton>
-        <span class="ismi-heading text-base font-semibold text-slate-50 truncate">
+        <span class="ismi-heading text-base font-semibold text-slate-50 truncate min-w-0 flex-1 text-center">
           {{ profile?.name || 'Ismiati Andini' }}
         </span>
         <BaseButton
@@ -157,7 +162,7 @@ onBeforeUnmount(() => {
               >
                 <img
                   v-if="!photoError"
-                  :src="profile?.photo || photoUrl"
+                  :src="resolveAssetUrl(profile?.photo || photoUrl)"
                   :alt="`Foto ${profile?.name || 'Ismiati Andini'}`"
                   class="w-full h-full object-cover object-top"
                   @error="photoError = true"
@@ -231,9 +236,26 @@ onBeforeUnmount(() => {
             <template v-else-if="profile">
               <HeroAboutSection :profile="profile" @navigate="scrollToSection" />
 
-              <ExperienceSection :experiences="profile.experiences" />
+              <LoadingSkeleton
+                v-if="contentLoading"
+                variant="cards"
+                :count="2"
+                label="Memuat pengalaman dan keahlian..."
+              />
 
-              <SkillsSection :skill-groups="profile.skills" />
+              <ErrorState
+                v-else-if="contentError"
+                title="Gagal memuat pengalaman & keahlian"
+                :message="contentError"
+                :retrying="contentLoading"
+                @retry="reloadContent"
+              />
+
+              <template v-else>
+                <ExperienceSection :experiences="experiences" />
+
+                <SkillsSection :skill-groups="groupedSkills" />
+              </template>
             </template>
 
             <ProjectShowcaseSection />

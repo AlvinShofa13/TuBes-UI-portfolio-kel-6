@@ -1,5 +1,4 @@
 <script setup>
-import BaseButton from '@/features/dito/components/ui/BaseButton.vue';
 
 defineProps({
   title: {

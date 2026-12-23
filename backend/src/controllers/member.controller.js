@@ -1,14 +1,15 @@
 /**
  * Member controller.
- * TODO getAll:    memberService.findAll()            -> { data: [...] }
- * TODO getBySlug: memberService.findBySlug(slug)     -> { data: { ...member, projects: [...] } }
- * TODO update:    memberService.update(id, req.body) -> { data: member }
+ * GET  /api/members        -> daftar profil anggota
+ * GET  /api/members/:slug  -> profil anggota + projects, experiences, skills dari database
+ * PUT  /api/members/:id    -> belum diimplementasi
  */
-// const memberService = require('../services/member.service');
+const memberService = require('../services/member.service');
 
 exports.getAll = async (req, res, next) => {
   try {
-    res.status(501).json({ message: 'Belum diimplementasi' });
+    const members = await memberService.findAll();
+    res.json({ data: members });
   } catch (err) {
     next(err);
   }
@@ -16,7 +17,8 @@ exports.getAll = async (req, res, next) => {
 
 exports.getBySlug = async (req, res, next) => {
   try {
-    res.status(501).json({ message: 'Belum diimplementasi' });
+    const member = await memberService.findBySlug(req.params.slug);
+    res.json({ data: member });
   } catch (err) {
     next(err);
   }
@@ -24,7 +26,8 @@ exports.getBySlug = async (req, res, next) => {
 
 exports.update = async (req, res, next) => {
   try {
-    res.status(501).json({ message: 'Belum diimplementasi' });
+    const member = await memberService.update(req.params.id, req.body || {});
+    res.json({ data: member });
   } catch (err) {
     next(err);
   }

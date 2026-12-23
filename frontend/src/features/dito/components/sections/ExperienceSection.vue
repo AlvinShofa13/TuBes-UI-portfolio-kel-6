@@ -1,5 +1,6 @@
 <script setup>
-import BaseBadge from '@/features/dito/components/ui/BaseBadge.vue';
+import { ref } from 'vue';
+import ExperienceDetailModal from '@/components/ExperienceDetailModal.vue';
 
 defineProps({
   experiences: {
@@ -11,6 +12,16 @@ defineProps({
     default: () => [],
   },
 });
+
+const selectedExperience = ref(null);
+
+function openExperienceDetail(exp) {
+  selectedExperience.value = exp;
+}
+
+function closeExperienceDetail() {
+  selectedExperience.value = null;
+}
 </script>
 
 <template>
@@ -26,7 +37,13 @@ defineProps({
 
     <div class="grid grid-cols-1 lg:grid-cols-[1fr_320px] gap-6 items-start">
       <div class="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 shadow-xs">
-        <ol class="relative border-l-2 border-slate-200 ml-3 space-y-8">
+        <EmptyState
+          v-if="!experiences.length"
+          title="Belum ada pengalaman"
+          description="Data pengalaman kerja dan organisasi belum ditambahkan untuk Nandito."
+          :show-action="false"
+        />
+        <ol v-else class="relative border-l-2 border-slate-200 ml-3 space-y-8">
           <li
             v-for="item in experiences"
             :key="item.id"
@@ -50,12 +67,21 @@ defineProps({
             </div>
 
             <p class="mt-0.5 text-sm font-medium text-blue-600">
-              {{ item.company }}
+              {{ item.organization || item.company }}
             </p>
 
             <p class="mt-2 text-sm text-slate-600 leading-relaxed">
-              {{ item.description }}
+              {{ item.description || item.summary }}
             </p>
+
+            <button
+              type="button"
+              class="mt-3 inline-flex items-center gap-1.5 text-xs font-semibold text-blue-600 hover:text-blue-700 cursor-pointer"
+              @click="openExperienceDetail(item)"
+            >
+              Lihat Detail
+              <span aria-hidden="true">&rarr;</span>
+            </button>
           </li>
         </ol>
       </div>
@@ -91,5 +117,12 @@ defineProps({
         </div>
       </aside>
     </div>
+
+    <ExperienceDetailModal
+      :open="Boolean(selectedExperience)"
+      :experience="selectedExperience"
+      theme="dito"
+      @close="closeExperienceDetail"
+    />
   </section>
 </template>

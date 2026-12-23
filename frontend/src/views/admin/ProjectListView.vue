@@ -39,7 +39,7 @@ onMounted(loadProjects);
     <div class="header">
       <h1>Daftar Project Kelompok</h1>
       <div class="actions">
-        <select v-model="selectedOwner" @change="loadProjects">
+        <select v-model="selectedOwner" aria-label="Filter pemilik" @change="loadProjects">
           <option value="">Semua Anggota</option>
           <option v-for="o in OWNERS" :key="o" :value="o">{{ o.toUpperCase() }}</option>
         </select>
@@ -48,45 +48,68 @@ onMounted(loadProjects);
     </div>
 
     <p v-if="loading">Memuat...</p>
-    <p v-else-if="errorMsg" class="error">{{ errorMsg }}</p>
+    <p v-else-if="errorMsg" class="error" role="alert">{{ errorMsg }}</p>
     <p v-else-if="!projects.length">Belum ada project.</p>
 
-    <table v-else class="table">
-      <thead>
-        <tr>
-          <th>Pemilik</th>
-          <th>Judul</th>
-          <th>Kategori</th>
-          <th>Periode</th>
-          <th>Aksi</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr v-for="p in projects" :key="p.id">
-          <td><span class="badge">{{ p.owner }}</span></td>
-          <td>{{ p.title }}</td>
-          <td>{{ p.category }}</td>
-          <td>{{ p.period || '-' }}</td>
-          <td class="row-actions">
-            <RouterLink :to="{ name: 'admin-project-edit', params: { id: p.id } }">Edit</RouterLink>
-            <button type="button" class="btn-danger" @click="handleDelete(p)">Hapus</button>
-          </td>
-        </tr>
-      </tbody>
-    </table>
+    <div v-else class="table-wrap">
+      <table class="table">
+        <thead>
+          <tr>
+            <th>Pemilik / Kolaborator</th>
+            <th>Judul</th>
+            <th>Kategori</th>
+            <th>Foto</th>
+            <th>Periode</th>
+            <th>Aksi</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr v-for="p in projects" :key="p.id">
+            <td>
+              <div class="owner-list">
+                <span v-for="o in (p.owners?.length ? p.owners : [p.owner])" :key="o" class="badge">
+                  {{ o }}
+                </span>
+              </div>
+            </td>
+            <td>{{ p.title }}</td>
+            <td>{{ p.category }}</td>
+            <td>{{ (p.images?.length || (p.imageUrl ? 1 : 0)) }}/5</td>
+            <td>{{ p.period || '-' }}</td>
+            <td>
+              <div class="row-actions">
+                <RouterLink :to="{ name: 'admin-project-edit', params: { id: p.id } }">Edit</RouterLink>
+                <button type="button" class="btn-danger" @click="handleDelete(p)">Hapus</button>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
   </section>
 </template>
 
 <style scoped>
+.admin-projects {
+  max-width: none;
+  width: 100%;
+}
 .header {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  flex-wrap: wrap;
   gap: 12px;
   margin-bottom: 20px;
 }
+.header h1 {
+  margin: 0;
+  font-size: 1.5rem;
+}
 .actions {
   display: flex;
+  align-items: center;
+  flex-wrap: wrap;
   gap: 10px;
 }
 select {
@@ -104,17 +127,28 @@ select {
   border-radius: 6px;
   font-size: 0.9rem;
 }
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  background: #1e293b;
+  border: 1px solid #334155;
+  border-radius: 8px;
+}
 .table {
   width: 100%;
+  min-width: 620px;
   border-collapse: collapse;
   background: #1e293b;
-  border-radius: 8px;
-  overflow: hidden;
 }
 th, td {
   padding: 12px 14px;
   text-align: left;
   border-bottom: 1px solid #334155;
+}
+.owner-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
 }
 .badge {
   text-transform: capitalize;
@@ -125,6 +159,7 @@ th, td {
 }
 .row-actions {
   display: flex;
+  flex-wrap: wrap;
   gap: 10px;
   align-items: center;
 }
@@ -142,5 +177,17 @@ th, td {
 }
 .error {
   color: #fca5a5;
+}
+@media (max-width: 640px) {
+  .actions {
+    width: 100%;
+  }
+  .actions select {
+    flex: 1;
+    min-width: 0;
+  }
+  .btn-primary {
+    white-space: nowrap;
+  }
 }
 </style>

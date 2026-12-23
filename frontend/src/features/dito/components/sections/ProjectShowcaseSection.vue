@@ -3,9 +3,6 @@ import { onMounted } from 'vue';
 import { useDitoProjects } from '@/features/dito/composables/useDitoProjects';
 import ProjectFilterBar from '@/features/dito/components/projects/ProjectFilterBar.vue';
 import DitoProjectCard from '@/features/dito/components/projects/DitoProjectCard.vue';
-import LoadingSkeleton from '@/features/dito/components/states/LoadingSkeleton.vue';
-import ErrorState from '@/features/dito/components/states/ErrorState.vue';
-import EmptyState from '@/features/dito/components/states/EmptyState.vue';
 
 const {
   projects,

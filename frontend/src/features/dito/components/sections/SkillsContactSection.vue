@@ -1,9 +1,6 @@
 <script setup>
 import { reactive, ref, computed } from 'vue';
 import { sendDitoMessage } from '@/features/dito/api/ditoProjectsApi';
-import BaseBadge from '@/features/dito/components/ui/BaseBadge.vue';
-import BaseButton from '@/features/dito/components/ui/BaseButton.vue';
-import BaseToast from '@/features/dito/components/ui/BaseToast.vue';
 
 defineProps({
   technicalSkills: {
@@ -147,14 +144,21 @@ function inputClasses(field) {
             Teknologi pengembangan web, pengelolaan backend, dan penulisan dokumentasi sistem.
           </p>
 
-          <ul class="mt-5 divide-y divide-slate-100">
+          <EmptyState
+            v-if="!technicalSkills.length"
+            class="mt-5"
+            title="Belum ada technical skills"
+            description="Data keahlian teknis belum tersedia untuk Nandito."
+            :show-action="false"
+          />
+          <ul v-else class="mt-5 divide-y divide-slate-100">
             <li
               v-for="skill in technicalSkills"
               :key="skill.name"
               class="py-3 first:pt-0 last:pb-0 flex items-center justify-between gap-4"
             >
               <span class="text-sm font-medium text-slate-800">{{ skill.name }}</span>
-              <BaseBadge variant="primary" size="sm">{{ skill.level }}</BaseBadge>
+              <BaseBadge v-if="skill.level" variant="primary" size="sm">{{ skill.level }}</BaseBadge>
             </li>
           </ul>
         </div>
@@ -166,14 +170,21 @@ function inputClasses(field) {
               Pendekatan kerja tim lintas divisi dan penyelesaian masalah secara terstruktur.
             </p>
 
-            <ul class="mt-5 space-y-3">
+            <EmptyState
+              v-if="!softSkills.length"
+              class="mt-5"
+              title="Belum ada soft skills"
+              description="Data keahlian kolaborasi belum tersedia untuk Nandito."
+              :show-action="false"
+            />
+            <ul v-else class="mt-5 space-y-3">
               <li
                 v-for="skill in softSkills"
                 :key="skill.name"
                 class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 flex items-center justify-between gap-3"
               >
                 <span class="text-sm font-medium text-slate-800">{{ skill.name }}</span>
-                <BaseBadge variant="success" size="sm">{{ skill.level }}</BaseBadge>
+                <BaseBadge v-if="skill.level" variant="success" size="sm">{{ skill.level }}</BaseBadge>
               </li>
             </ul>
           </div>

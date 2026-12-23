@@ -1,7 +1,6 @@
 <script setup>
 import { computed, ref, watch } from 'vue';
-import BaseBadge from '../ui/BaseBadge.vue';
-import BaseButton from '../ui/BaseButton.vue';
+import { resolveAssetUrl } from '@/api/client';
 
 const props = defineProps({
   project: {
@@ -17,9 +16,12 @@ const props = defineProps({
 const emit = defineEmits(['select', 'toggle-bookmark']);
 
 const imageFailed = ref(false);
-const thumbnailSrc = computed(
-  () => props.project.visualPreview?.image || props.project.imageUrl || ''
-);
+const projectImages = computed(() => {
+  if (Array.isArray(props.project.images) && props.project.images.length) return props.project.images;
+  const fallback = props.project.visualPreview?.image || props.project.imageUrl || '';
+  return fallback ? [fallback] : [];
+});
+const thumbnailSrc = computed(() => resolveAssetUrl(projectImages.value[0] || ''));
 
 watch(thumbnailSrc, () => {
   imageFailed.value = false;
@@ -53,6 +55,12 @@ function categoryVariant(category) {
           class="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#070a18]/55 via-transparent to-transparent"
           aria-hidden="true"
         />
+        <span
+          v-if="projectImages.length > 1"
+          class="absolute top-2 right-2 text-[10px] font-mono px-2 py-0.5 rounded-full bg-black/65 text-indigo-100 border border-white/15"
+        >
+          {{ projectImages.length }} foto
+        </span>
       </div>
 
       <div class="flex items-start justify-between gap-3">
@@ -92,6 +100,15 @@ function categoryVariant(category) {
         >
           {{ project.title }}
         </h3>
+        <div v-if="project.owners?.length > 1" class="flex flex-wrap gap-1.5 mt-2">
+          <span
+            v-for="owner in project.owners"
+            :key="owner"
+            class="text-[10px] uppercase px-2 py-0.5 rounded-full bg-purple-500/15 border border-purple-400/25 text-purple-200"
+          >
+            {{ owner }}
+          </span>
+        </div>
         <p class="text-sm text-slate-300/85 mt-2 leading-relaxed">
           {{ project.summary }}
         </p>

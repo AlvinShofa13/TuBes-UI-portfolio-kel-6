@@ -2,11 +2,13 @@ const API_BASE = import.meta.env.VITE_API_URL || 'http://localhost:3000/api';
 
 async function fetchJson(path, options = {}) {
   const { method = 'GET', body } = options;
+  const token = typeof localStorage !== 'undefined' ? localStorage.getItem('token') : null;
 
   const res = await fetch(`${API_BASE}${path}`, {
     method,
     headers: {
       'Content-Type': 'application/json',
+      ...(token ? { Authorization: `Bearer ${token}` } : {}),
     },
     body: body !== undefined ? JSON.stringify(body) : undefined,
   });

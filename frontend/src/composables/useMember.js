@@ -10,7 +10,9 @@ export function useMember(slug) {
   const loading = ref(true);
   const error = ref(null);
 
-  onMounted(async () => {
+  async function load() {
+    loading.value = true;
+    error.value = null;
     try {
       member.value = await getMemberBySlug(slug);
     } catch (err) {
@@ -18,7 +20,9 @@ export function useMember(slug) {
     } finally {
       loading.value = false;
     }
-  });
+  }
 
-  return { member, loading, error };
+  onMounted(load);
+
+  return { member, loading, error, reload: load };
 }
