@@ -179,9 +179,9 @@ Semua di bawah prefix `/api`, format sukses `{ "data": ... }`, error
   lebih dari satu anggota; `projects.owner` tetap menjadi pemilik utama/creator.
 - `member_profiles(owner, photo)` menyimpan override foto profil anggota.
 - Seed (`npm run seed`) membuat akun admin dari `.env` dan mengisi data awal:
-  proyek Ismi/Dito/Alif beserta `project_members` dan `images`, experiences &
-  skills Ismi, serta skills Dito/Alvin/Azriel dari
-  `backend/database/profile-seed.json`.
+  proyek Ismi/Dito/Alif/Azriel (`backend/database/azriel-projects.json`) beserta
+  `project_members` dan `images`, experiences & skills Ismi/Azriel, serta skills
+  Dito/Alvin dari `backend/database/profile-seed.json`.
 - Field Ismi (`responsibilities`, `tags`, `evidenceImages`) disimpan sebagai teks
   JSON dan tetap dikembalikan sebagai array oleh service.
 - Experience Alif sengaja kosong (data lama hanya placeholder) sehingga halaman

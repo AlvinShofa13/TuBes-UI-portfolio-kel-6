@@ -1,9 +1,23 @@
 <script setup>
-defineProps({
+import { computed } from 'vue';
+
+const props = defineProps({
   name: {
     type: String,
-    required: true,
+    default: '',
   },
+  label: {
+    type: String,
+    default: '',
+  },
+});
+
+const monogram = computed(() => {
+  const source = String(props.label || props.name || '').replace(/[^a-zA-Z0-9 ]/g, ' ').trim();
+  if (!source) return '?';
+  const parts = source.split(/\s+/).filter(Boolean);
+  if (parts.length >= 2) return `${parts[0][0]}${parts[1][0]}`.toUpperCase();
+  return source.slice(0, 2).toUpperCase();
 });
 </script>
 
@@ -109,10 +123,8 @@ defineProps({
       </defs>
     </svg>
 
-    <!-- Fallback -->
-    <svg v-else viewBox="0 0 24 24" fill="none">
-      <circle cx="12" cy="12" r="7" stroke="#132238" stroke-width="1.8"/>
-    </svg>
+    <!-- Fallback: monogram for skills without a bundled icon -->
+    <span v-else class="az-tech-monogram">{{ monogram }}</span>
   </span>
 </template>
 
@@ -129,5 +141,21 @@ defineProps({
   width: 100%;
   height: 100%;
   display: block;
+}
+.az-tech-monogram {
+  width: 28px;
+  height: 28px;
+  border-radius: 9px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(148, 163, 184, 0.16);
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  color: #cbd5e1;
+  font-family: 'Outfit', system-ui, -apple-system, sans-serif;
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  line-height: 1;
 }
 </style>

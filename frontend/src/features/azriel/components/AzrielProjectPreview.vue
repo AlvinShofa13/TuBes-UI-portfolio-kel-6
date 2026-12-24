@@ -1,5 +1,5 @@
 <script setup>
-import { ref, watch } from 'vue';
+import { computed, ref, watch } from 'vue';
 
 const props = defineProps({
   project: {
@@ -20,16 +20,33 @@ watch(
     imageFailed.value = false;
   }
 );
+
+const variant = computed(() => {
+  const group = String(props.project.group || '').toLowerCase();
+  if (group === 'mobile') return 'mobile';
+  if (group === 'design') return 'design';
+  return 'web';
+});
+
+const previewLabel = computed(() => {
+  if (variant.value === 'mobile') return 'Mobile UI Preview';
+  if (variant.value === 'design') return 'Design Preview';
+  return props.project.category || 'Web Preview';
+});
+
+const displayUrl = computed(
+  () => props.project.slug || props.project.title || 'project-preview'
+);
 </script>
 
 <template>
   <div
     class="az-preview"
-    :class="[`az-preview--${project.mockupType}`, { 'is-alter': alter }]"
+    :class="[`az-preview--${variant}`, { 'is-alter': alter }]"
   >
-    <!-- Real project image when provided and available (never for SIDATA confidential system) -->
+    <!-- Real project image from the database/admin upload when available -->
     <img
-      v-if="project.image && !project.isConfidential && !imageFailed"
+      v-if="project.image && !imageFailed"
       :src="project.image"
       :alt="project.imageAlt"
       class="az-preview__img"
@@ -37,69 +54,17 @@ watch(
       @error="imageFailed = true"
     />
 
-    <!-- SIDATA: Illustrative dummy-data internal dashboard mockup -->
+    <!-- Mobile project without uploaded image: generic phone mockup -->
     <div
-      v-else-if="project.mockupType === 'sidata'"
-      class="az-mock az-mock--sidata"
-      role="img"
-      :aria-label="project.imageAlt"
-    >
-      <div class="az-mock__chrome">
-        <span class="dot"></span><span class="dot"></span><span class="dot"></span>
-        <span class="az-mock__url">internal-monitor.local / overview</span>
-      </div>
-      <div class="az-mock__sidata-body">
-        <div class="az-mock__sidebar">
-          <div class="sb-bar sb-bar--active"></div>
-          <div class="sb-bar"></div>
-          <div class="sb-bar"></div>
-          <div class="sb-bar short"></div>
-          <span class="rbac-pill">RBAC · Demo</span>
-        </div>
-        <div class="az-mock__main">
-          <div class="kpi-row">
-            <div class="kpi-box">
-              <span class="kpi-label">Batch A</span>
-              <span class="kpi-val">120</span>
-            </div>
-            <div class="kpi-box">
-              <span class="kpi-label">Synced</span>
-              <span class="kpi-val">98%</span>
-            </div>
-            <div class="kpi-box">
-              <span class="kpi-label">Roles</span>
-              <span class="kpi-val">04</span>
-            </div>
-          </div>
-          <div class="chart-box">
-            <span class="bar" style="height: 44%"></span>
-            <span class="bar" style="height: 68%"></span>
-            <span class="bar" style="height: 54%"></span>
-            <span class="bar accent" style="height: 86%"></span>
-            <span class="bar" style="height: 62%"></span>
-            <span class="bar accent" style="height: 92%"></span>
-            <span class="bar" style="height: 70%"></span>
-          </div>
-          <div class="table-lines">
-            <span class="tl"></span>
-            <span class="tl short"></span>
-          </div>
-        </div>
-      </div>
-      <span class="az-mock__disclaimer">Illustrative · Dummy Data</span>
-    </div>
-
-    <!-- GymBro: Mobile supplement marketplace & daily recommendation mockup -->
-    <div
-      v-else-if="project.mockupType === 'gymbro'"
-      class="az-mock az-mock--gymbro"
+      v-else-if="variant === 'mobile'"
+      class="az-mock az-mock--mobile"
       role="img"
       :aria-label="project.imageAlt"
     >
       <div class="phone-frame phone-frame--back">
         <div class="phone-notch"></div>
         <div class="phone-hero-card">
-          <span class="ph-chip">Daily Pick</span>
+          <span class="ph-chip">Preview</span>
           <span class="ph-line"></span>
         </div>
         <div class="phone-row">
@@ -110,56 +75,56 @@ watch(
       <div class="phone-frame phone-frame--front">
         <div class="phone-notch"></div>
         <div class="phone-header">
-          <span class="ph-brand">GymBro</span>
-          <span class="ph-voucher">Voucher</span>
+          <span class="ph-brand">{{ project.title }}</span>
+          <span class="ph-voucher">{{ project.period || 'App' }}</span>
         </div>
         <div class="phone-product">
           <div class="ph-thumb"></div>
           <div class="ph-meta">
-            <span class="ph-title">Whey Blend</span>
-            <span class="ph-sub">Rating · Favorite</span>
+            <span class="ph-title">{{ project.category || 'Mobile' }}</span>
+            <span class="ph-sub">UI · Feature</span>
           </div>
         </div>
         <div class="phone-grid">
           <span class="ph-mini"></span>
           <span class="ph-mini alt"></span>
         </div>
-        <div class="phone-btn">Add to Bag</div>
+        <div class="phone-btn">Explore</div>
       </div>
-      <span class="az-mock__disclaimer">Flutter UI Preview</span>
+      <span class="az-mock__disclaimer">{{ previewLabel }}</span>
     </div>
 
-    <!-- BAKTI Monitoring: System analysis, user flow & UML prototype mockup -->
+    <!-- Design / analysis project without uploaded image: generic flow mockup -->
     <div
-      v-else-if="project.mockupType === 'bakti'"
-      class="az-mock az-mock--bakti"
+      v-else-if="variant === 'design'"
+      class="az-mock az-mock--design"
       role="img"
       :aria-label="project.imageAlt"
     >
       <div class="flow-board">
         <div class="flow-node">
           <span class="fn-dot"></span>
-          <span>User Input</span>
+          <span>User Flow</span>
         </div>
         <svg class="flow-arrow" viewBox="0 0 36 16" fill="none" aria-hidden="true">
           <path d="M2 8h30M26 3l6 5-6 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
         <div class="flow-node">
           <span class="fn-dot mid"></span>
-          <span>Verify</span>
+          <span>Wireframe</span>
         </div>
         <svg class="flow-arrow" viewBox="0 0 36 16" fill="none" aria-hidden="true">
           <path d="M2 8h30M26 3l6 5-6 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
         <div class="flow-node">
           <span class="fn-dot end"></span>
-          <span>Report</span>
+          <span>Prototype</span>
         </div>
       </div>
       <div class="wire-card">
         <div class="wc-head">
-          <span class="wc-pill">UML Flow</span>
-          <span class="wc-pill soft">Figma Prototype</span>
+          <span class="wc-pill">{{ project.title }}</span>
+          <span class="wc-pill soft">{{ project.period || 'Design' }}</span>
         </div>
         <div class="wc-lines">
           <span></span>
@@ -167,35 +132,36 @@ watch(
           <span class="w50"></span>
         </div>
       </div>
-      <span class="az-mock__disclaimer">System Flow Placeholder</span>
+      <span class="az-mock__disclaimer">{{ previewLabel }}</span>
     </div>
 
-    <!-- PinjamPro: Equipment borrowing web system mockup -->
+    <!-- Web project without uploaded image: generic browser mockup -->
     <div
       v-else
-      class="az-mock az-mock--pinjampro"
+      class="az-mock az-mock--web"
       role="img"
       :aria-label="project.imageAlt"
     >
       <div class="az-mock__chrome">
         <span class="dot"></span><span class="dot"></span><span class="dot"></span>
-        <span class="az-mock__url">pinjampro / requests</span>
+        <span class="az-mock__url">{{ displayUrl }}</span>
       </div>
-      <div class="pp-body">
-        <div class="pp-row">
-          <span class="pp-name">Projector Unit</span>
-          <span class="pp-badge approved">Approved</span>
+      <div class="web-preview-body">
+        <div class="web-preview-hero">
+          <span class="web-preview-badge">{{ project.category || 'Project' }}</span>
+          <span class="web-preview-title">{{ project.title }}</span>
         </div>
-        <div class="pp-row">
-          <span class="pp-name">Camera Kit</span>
-          <span class="pp-badge pending">Pending</span>
+        <div class="web-preview-grid">
+          <span class="wp-card"></span>
+          <span class="wp-card"></span>
+          <span class="wp-card"></span>
         </div>
-        <div class="pp-row">
-          <span class="pp-name">Audio Recorder</span>
-          <span class="pp-badge returned">Returned</span>
+        <div class="web-preview-lines">
+          <span></span>
+          <span class="short"></span>
         </div>
       </div>
-      <span class="az-mock__disclaimer">Web Workflow Placeholder</span>
+      <span class="az-mock__disclaimer">{{ previewLabel }}</span>
     </div>
   </div>
 </template>
@@ -268,6 +234,7 @@ watch(
   padding: 7px 10px;
   background: rgba(255, 255, 255, 0.04);
   border-bottom: 1px solid var(--p-line);
+  flex-shrink: 0;
 }
 .az-mock__chrome .dot {
   width: 6px;
@@ -299,81 +266,24 @@ watch(
   background: var(--p-soft);
   border: 1px solid var(--p-line);
   color: var(--p-accent-2);
+  white-space: nowrap;
 }
 
-/* SIDATA */
-.az-mock__sidata-body {
-  flex: 1;
-  display: grid;
-  grid-template-columns: 28% 1fr;
-  gap: 10px;
-  padding: 10px;
-  min-height: 0;
-}
-.az-mock__sidebar {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  padding: 8px;
-  border-radius: 8px;
-  background: rgba(255, 255, 255, 0.04);
-}
-.sb-bar { height: 6px; border-radius: 99px; background: rgba(255, 255, 255, 0.14); }
-.sb-bar--active { background: var(--p-accent); width: 82%; }
-.sb-bar.short { width: 58%; }
-.rbac-pill {
-  margin-top: auto;
-  font-size: 0.52rem;
-  font-weight: 600;
-  text-align: center;
-  padding: 3px 5px;
-  border-radius: 999px;
-  background: var(--p-soft);
-  color: var(--p-accent-2);
-  border: 1px solid var(--p-line);
-}
-.az-mock__main { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
-.kpi-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
-.kpi-box {
-  padding: 5px 6px;
-  border-radius: 7px;
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid var(--p-line);
-  display: flex;
-  flex-direction: column;
-}
-.kpi-label { font-size: 0.5rem; color: var(--p-muted); }
-.kpi-val { font-size: 0.72rem; font-weight: 700; color: var(--p-ink); line-height: 1.2; }
-.chart-box {
-  flex: 1;
-  min-height: 36px;
-  display: flex;
-  align-items: flex-end;
-  gap: 6px;
-  padding: 6px 8px 0;
-  border-radius: 8px;
-  background: rgba(255, 255, 255, 0.03);
-}
-.chart-box .bar {
-  flex: 1;
-  border-radius: 4px 4px 0 0;
-  background: color-mix(in srgb, var(--p-accent) 45%, transparent);
-}
-.chart-box .bar.accent { background: var(--p-accent-2); }
-.table-lines { display: flex; flex-direction: column; gap: 4px; padding-bottom: 10px; }
-.table-lines .tl { height: 4px; border-radius: 99px; background: rgba(255, 255, 255, 0.14); }
-.table-lines .tl.short { width: 65%; }
-
-/* GymBro */
-.az-mock--gymbro {
+/* Mobile fallback */
+.az-mock--mobile {
   background: transparent;
   border: none;
   box-shadow: none;
-  flex-direction: row;
-  align-items: center;
   justify-content: center;
-  width: 100%;
-  height: 100%;
+  align-items: center;
+  flex-direction: row;
+  gap: 0;
+}
+.az-preview--mobile .az-mock__disclaimer {
+  background: rgba(5, 8, 22, 0.75);
+}
+.az-preview--mobile.is-alter .az-mock__disclaimer {
+  background: rgba(5, 10, 6, 0.78);
 }
 .phone-frame {
   width: 112px;
@@ -386,6 +296,7 @@ watch(
   display: flex;
   flex-direction: column;
   gap: 6px;
+  flex-shrink: 0;
 }
 .phone-frame--back {
   transform: translateX(12px) translateY(6px) rotate(-8deg) scale(0.9);
@@ -397,9 +308,26 @@ watch(
   border-color: color-mix(in srgb, var(--p-accent) 55%, transparent);
 }
 .phone-notch { width: 34px; height: 4px; border-radius: 99px; background: rgba(255, 255, 255, 0.2); margin: 0 auto 2px; }
-.phone-header { display: flex; align-items: center; justify-content: space-between; }
-.ph-brand { font-size: 0.62rem; font-weight: 700; color: var(--p-ink); }
-.ph-voucher { font-size: 0.48rem; font-weight: 600; padding: 2px 5px; border-radius: 999px; background: var(--p-soft); color: var(--p-accent-2); }
+.phone-header { display: flex; align-items: center; justify-content: space-between; gap: 4px; }
+.ph-brand {
+  font-size: 0.62rem;
+  font-weight: 700;
+  color: var(--p-ink);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
+}
+.ph-voucher {
+  font-size: 0.48rem;
+  font-weight: 600;
+  padding: 2px 5px;
+  border-radius: 999px;
+  background: var(--p-soft);
+  color: var(--p-accent-2);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
 .phone-hero-card {
   padding: 10px 8px;
   border-radius: 10px;
@@ -414,8 +342,8 @@ watch(
 .ph-sq { border-radius: 8px; background: rgba(255, 255, 255, 0.08); }
 .phone-product { display: flex; align-items: center; gap: 6px; padding: 6px; border-radius: 9px; background: rgba(255, 255, 255, 0.06); }
 .ph-thumb { width: 24px; height: 24px; border-radius: 7px; background: linear-gradient(135deg, var(--p-accent), var(--p-accent-2)); flex-shrink: 0; }
-.ph-meta { display: flex; flex-direction: column; }
-.ph-title { font-size: 0.56rem; font-weight: 700; color: var(--p-ink); line-height: 1.1; }
+.ph-meta { display: flex; flex-direction: column; min-width: 0; }
+.ph-title { font-size: 0.56rem; font-weight: 700; color: var(--p-ink); line-height: 1.1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .ph-sub { font-size: 0.44rem; color: var(--p-muted); }
 .phone-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; flex: 1; }
 .ph-mini { border-radius: 8px; background: color-mix(in srgb, var(--p-accent) 22%, transparent); }
@@ -429,12 +357,10 @@ watch(
   background: var(--p-accent);
   color: #050a06;
 }
-.az-preview:not(.is-alter) .phone-btn {
-  color: #ffffff;
-}
+.az-preview:not(.is-alter) .phone-btn { color: #ffffff; }
 
-/* BAKTI */
-.az-mock--bakti { padding: 14px; gap: 12px; justify-content: center; }
+/* Design fallback */
+.az-mock--design { padding: 14px; gap: 12px; justify-content: center; }
 .flow-board { display: flex; align-items: center; justify-content: center; gap: 4px; flex-wrap: nowrap; }
 .flow-node {
   display: flex;
@@ -470,6 +396,10 @@ watch(
   border-radius: 999px;
   background: var(--p-accent);
   color: #050a06;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 .az-preview:not(.is-alter) .wc-pill { color: #ffffff; }
 .wc-pill.soft { background: var(--p-soft); color: var(--p-accent-2); }
@@ -478,21 +408,57 @@ watch(
 .wc-lines .w70 { width: 70%; }
 .wc-lines .w50 { width: 50%; }
 
-/* PinjamPro */
-.pp-body { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 8px; padding: 12px 14px 22px; }
-.pp-row {
+/* Web fallback */
+.web-preview-body {
+  flex: 1;
+  min-height: 0;
+  padding: 12px 14px 24px;
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 8px 10px;
-  border-radius: 10px;
-  background: rgba(255, 255, 255, 0.04);
+  flex-direction: column;
+  gap: 10px;
+}
+.web-preview-hero {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, color-mix(in srgb, var(--p-accent) 24%, transparent), color-mix(in srgb, var(--p-accent-3) 20%, transparent));
   border: 1px solid var(--p-line);
 }
-.pp-name { font-size: 0.66rem; font-weight: 600; color: var(--p-ink); }
-.pp-badge { font-size: 0.54rem; font-weight: 600; padding: 3px 8px; border-radius: 999px; }
-.pp-badge.approved { background: rgba(61, 245, 107, 0.18); color: #9bffae; }
-.pp-badge.pending { background: rgba(251, 191, 36, 0.18); color: #fde68a; }
-.pp-badge.returned { background: rgba(59, 130, 246, 0.22); color: #bae6fd; }
-.az-preview.is-alter .pp-badge.returned { background: rgba(155, 255, 174, 0.18); color: #9bffae; }
+.web-preview-badge {
+  font-size: 0.54rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--p-accent-2);
+}
+.web-preview-title {
+  font-size: 0.92rem;
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--p-ink);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.web-preview-grid {
+  flex: 1;
+  min-height: 36px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+.wp-card {
+  border-radius: 9px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--p-line);
+}
+.wp-card:first-child {
+  background: color-mix(in srgb, var(--p-accent) 22%, transparent);
+}
+.web-preview-lines { display: flex; flex-direction: column; gap: 5px; }
+.web-preview-lines span { height: 5px; width: 88%; border-radius: 99px; background: rgba(255, 255, 255, 0.14); }
+.web-preview-lines .short { width: 58%; }
 </style>

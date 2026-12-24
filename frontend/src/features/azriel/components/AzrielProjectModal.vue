@@ -65,31 +65,42 @@ onBeforeUnmount(() => {
           <div class="az-modal-body">
             <div class="az-modal-meta">
               <span class="az-modal-pill">{{ project.category }}</span>
-              <span class="az-modal-year">{{ project.year }}</span>
+              <span v-if="project.period" class="az-modal-year">{{ project.period }}</span>
               <span v-if="project.role" class="az-modal-role">· {{ project.role }}</span>
             </div>
 
             <h3 :id="`az-modal-title-${project.id}`" class="az-modal-title">
               {{ project.title }}
             </h3>
-            <p class="az-modal-sub">{{ project.subtitle }}</p>
-
-            <p v-if="project.confidentialNote" class="az-modal-note">
-              {{ project.confidentialNote }}
-            </p>
+            <p v-if="project.subtitle" class="az-modal-sub">{{ project.subtitle }}</p>
 
             <p class="az-modal-summary">{{ project.summary }}</p>
 
-            <div class="az-modal-section">
-              <h4>Key Contributions</h4>
+            <div v-if="project.background" class="az-modal-section">
+              <h4>Background</h4>
+              <p class="az-modal-text">{{ project.background }}</p>
+            </div>
+
+            <div v-if="project.objective" class="az-modal-section">
+              <h4>Objective</h4>
+              <p class="az-modal-text">{{ project.objective }}</p>
+            </div>
+
+            <div v-if="project.features?.length" class="az-modal-section">
+              <h4>Key Features &amp; Contributions</h4>
               <ul>
-                <li v-for="(item, idx) in project.contributions" :key="idx">
+                <li v-for="(item, idx) in project.features" :key="idx">
                   {{ item }}
                 </li>
               </ul>
             </div>
 
-            <div class="az-modal-section">
+            <div v-if="project.contribution" class="az-modal-section">
+              <h4>Contribution</h4>
+              <p class="az-modal-text">{{ project.contribution }}</p>
+            </div>
+
+            <div v-if="project.techStack?.length" class="az-modal-section">
               <h4>Tech &amp; Tools</h4>
               <div class="az-modal-tags">
                 <span v-for="tech in project.techStack" :key="tech" class="az-modal-tag">
@@ -98,7 +109,7 @@ onBeforeUnmount(() => {
               </div>
             </div>
 
-            <div class="az-modal-actions">
+            <div v-if="project.repoUrl || project.demoUrl" class="az-modal-actions">
               <a
                 v-if="project.repoUrl"
                 :href="project.repoUrl"
@@ -117,13 +128,6 @@ onBeforeUnmount(() => {
               >
                 Live Demo
               </a>
-              <span v-if="!project.repoUrl && !project.demoUrl" class="az-modal-link-note">
-                {{
-                  project.isConfidential
-                    ? 'Internal project — public repository/demo link unavailable.'
-                    : 'TODO: Public repository or prototype link can be added in azrielData.js.'
-                }}
-              </span>
             </div>
           </div>
         </div>
@@ -219,6 +223,7 @@ onBeforeUnmount(() => {
   font-weight: 600;
   font-size: 0.74rem;
 }
+.az-modal-role { font-weight: 500; }
 .az-modal-year { font-weight: 600; color: var(--m-ink); }
 .az-modal-title {
   margin: 12px 0 4px;
@@ -248,6 +253,12 @@ onBeforeUnmount(() => {
   font-size: 0.96rem;
   line-height: 1.68;
   color: var(--m-muted);
+}
+.az-modal-text {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.62;
+  color: var(--m-ink);
 }
 .az-modal-section { margin-top: 18px; }
 .az-modal-section h4 {

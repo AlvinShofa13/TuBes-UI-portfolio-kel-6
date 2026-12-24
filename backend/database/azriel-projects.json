@@ -1,0 +1,93 @@
+[
+  {
+    "title": "Sistem Informasi Manajemen Monitoring Tindak Lanjut Rekomendasi BPK (SIDATA)",
+    "slug": "sistem-informasi-manajemen-monitoring-tindak-lanjut-rekomendasi-bpk-sidata",
+    "category": "Web Development",
+    "period": "Juni 2026 - Agustus 2026",
+    "role": "Full-Stack Developer",
+    "summary": "SIDATA merupakan sistem informasi berbasis web yang dikembangkan untuk mendukung pengelolaan dan monitoring tindak lanjut rekomendasi BPK di lingkungan Inspektorat Jenderal Kementerian Keuangan. Sistem ini menyediakan pengelolaan data terpusat, integrasi data dari berbagai unit, serta pembatasan akses berdasarkan peran dan kewenangan pengguna.",
+    "background": "Pengelolaan data tindak lanjut rekomendasi BPK sebelumnya masih menggunakan file Excel yang tersebar di berbagai unit kerja. Perbedaan struktur data dan mekanisme pengelolaan menyulitkan proses integrasi, pencarian, serta monitoring informasi secara terpusat.",
+    "objective": "Mengembangkan sistem informasi terintegrasi untuk mempermudah pengelolaan, pemrosesan, dan monitoring tindak lanjut rekomendasi BPK melalui mekanisme pengelolaan data dinamis dan Role-Based Access Control (RBAC).",
+    "features": [
+      "Import dan pengelolaan data rekomendasi BPK dari file Excel",
+      "Dynamic Dataset untuk menangani variasi struktur data",
+      "Manajemen data LHP, temuan, dan rekomendasi",
+      "Monitoring dan pembaruan tindak lanjut rekomendasi",
+      "Role-Based Access Control (RBAC) berdasarkan peran dan unit kerja",
+      "Dashboard dan visualisasi informasi monitoring",
+      "Manajemen pengguna, role, unit, dan hak akses"
+    ],
+    "techStack": ["Next.js", "React", "TypeScript", "Node.js", "MySQL", "Docker", "Python", "Git", "GitHub"],
+    "contribution": "Berkontribusi dalam analisis kebutuhan, perancangan, dan pengembangan SIDATA sebagai sistem informasi monitoring tindak lanjut rekomendasi BPK. Terlibat dalam pengembangan backend dan frontend, integrasi database MySQL, pemrosesan data Excel menggunakan Python, implementasi REST API, serta penerapan Role-Based Access Control (RBAC). Turut melakukan pengujian, audit kode, troubleshooting, dan pengembangan dashboard untuk mendukung pengelolaan serta monitoring data.",
+    "visualLabel": "Data Integration & Monitoring System",
+    "imageUrl": "/uploads/upload-1798124161965-b1fecf140da0.png",
+    "images": ["/uploads/upload-1798124161965-b1fecf140da0.png"],
+    "repoUrl": "",
+    "demoUrl": "",
+    "owners": ["alif"]
+  },
+  {
+    "title": "GymBro",
+    "slug": "gymbro",
+    "category": "Mobile",
+    "period": "2025",
+    "role": "Flutter Developer",
+    "summary": "A Flutter-based mobile application combining administration, a supplement marketplace, product discovery, and daily recommendations.",
+    "background": "",
+    "objective": "",
+    "features": [
+      "Full CRUD workflows, inventory management, and voucher system",
+      "Product discovery, detail views, ratings & reviews, and favorites",
+      "Media management features for product and content assets",
+      "Task management, sprint planning, and progress tracking with Jira"
+    ],
+    "techStack": ["Dart", "Flutter", "Jira"],
+    "contribution": "",
+    "visualLabel": "Flutter Mobile App & Supplement Marketplace",
+    "imageUrl": "",
+    "repoUrl": "",
+    "demoUrl": ""
+  },
+  {
+    "title": "BAKTI Monitoring",
+    "slug": "bakti-monitoring",
+    "category": "Design",
+    "period": "2024",
+    "role": "System Analyst & UI/UX Designer",
+    "summary": "System analysis and UI/UX design for a community service monitoring application, focused on clear workflows and stakeholder alignment.",
+    "background": "",
+    "objective": "",
+    "features": [
+      "Analyzed business requirements and mapped end-to-end user flows",
+      "Created interactive UI prototypes and structured UML diagrams",
+      "Collaborated with Komdigi representatives to validate processes and designs"
+    ],
+    "techStack": ["Figma", "Visual Paradigm", "UML", "UI/UX"],
+    "contribution": "",
+    "visualLabel": "System Analysis & UI/UX Design",
+    "imageUrl": "",
+    "repoUrl": "",
+    "demoUrl": ""
+  },
+  {
+    "title": "PinjamPro",
+    "slug": "pinjampro",
+    "category": "Web",
+    "period": "2024",
+    "role": "Web Application Developer",
+    "summary": "Equipment borrowing web system built with Laravel, PHP, and MySQL covering requests, admin approvals, and real-time loan status tracking.",
+    "background": "",
+    "objective": "",
+    "features": [
+      "Implemented borrowing request flow, admin approval, and loan status tracking",
+      "Modeled system workflows and UML diagrams in Visual Paradigm",
+      "Designed database functionality in MySQL and UI layouts in Figma"
+    ],
+    "techStack": ["Laravel", "PHP", "MySQL", "Figma", "Visual Paradigm"],
+    "contribution": "",
+    "visualLabel": "Web-Based Equipment Borrowing System",
+    "imageUrl": "",
+    "repoUrl": "",
+    "demoUrl": ""
+  }
+]
