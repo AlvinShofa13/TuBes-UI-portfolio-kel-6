@@ -72,38 +72,154 @@ const azrielMember = {
   name: 'Azriel Sabiq',
   fullName: 'Azriel Sabiq',
   slug: 'azriel',
+  photo: '/azriel/photo.png',
   initials: 'AS',
   nim: '102042300059',
-  headline: 'Backend Developer',
-  description: 'Fokus backend dan API.',
+  headline: 'Data Analyst & System Developer',
+  location: 'Jakarta, Indonesia',
+  availability: 'Open to opportunities',
+  university: 'Telkom University Jakarta',
+  major: 'Information Systems',
+  gpa: '3.61/4.00',
+  description:
+    'Information Systems student at Telkom University Jakarta with hands-on experience as a Data Analyst Intern.',
+  aboutParagraphs: [
+    'I am an Information Systems student at Telkom University Jakarta (GPA 3.61/4.00), based in Jakarta, Indonesia.',
+    'I enjoy turning complex operational needs into clear, reliable tools.',
+  ],
   contacts: {
-    email: 'suimetal67@gmail.com',
+    email: 'sbqazriel@gmail.com',
     githubUrl: 'https://github.com/enduser666',
+    linkedinUrl: 'https://www.linkedin.com/in/azriel-sabiq-75481b385',
   },
   socialLinks: [
-    { label: 'Email', url: 'mailto:suimetal67@gmail.com' },
+    { label: 'Email', url: 'mailto:sbqazriel@gmail.com' },
     { label: 'GitHub', url: 'https://github.com/enduser666' },
-    { label: 'LinkedIn', url: 'https://linkedin.com/in/azriel' },
+    { label: 'LinkedIn', url: 'https://www.linkedin.com/in/azriel-sabiq-75481b385' },
   ],
-  skills: [{ id: 1, name: 'Node.js' }],
+  skills: [
+    { id: 1, name: 'Node.js', category: 'Technical', level: 'Intermediate' },
+    { id: 2, name: 'Python', category: 'Language', level: 'Intermediate' },
+    { id: 3, name: 'MySQL', category: 'Database', level: 'Intermediate' },
+    { id: 4, name: 'Figma', category: 'Design', level: 'Intermediate' },
+    { id: 5, name: 'Visual Paradigm', category: 'Modeling', level: 'Intermediate' },
+    { id: 6, name: 'Canva', category: 'Design', level: 'Intermediate' },
+    { id: 7, name: 'Analytical Thinking', category: 'Soft', level: 'Strong' },
+    { id: 8, name: 'Problem Solving', category: 'Soft', level: 'Strong' },
+  ],
   experiences: [
     {
       id: 31,
-      role: 'Backend Intern',
-      organization: 'PT Backend',
-      period: '2025',
-      description: 'Membangun REST API.',
+      role: 'Data Analyst Intern',
+      organization: 'Inspektorat Jenderal Kemenkeu RI',
+      location: 'Jakarta Pusat, Indonesia',
+      period: 'Jun - Sep 2026',
+      type: 'Internship',
+      description: 'Contributed to SIDATA to modernize structured data processing.',
+      responsibilities: [
+        'Migrated Excel data into MySQL with Python',
+        'Built dashboards and RBAC features',
+      ],
+      tags: ['Python', 'MySQL'],
+      current: false,
+    },
+    {
+      id: 32,
+      role: 'Deputy Head of Creative Media',
+      organization: 'HIMSI Telkom University Jakarta',
+      period: 'Present',
+      type: 'Organization',
+      description: 'Lead digital media production and visual identity.',
+      responsibilities: ['Coordinate digital media production'],
+      tags: ['Canva'],
+      current: true,
+    },
+    {
+      id: 33,
+      role: 'Laboratory Assistant',
+      organization: 'Telkom University Jakarta',
+      period: 'Academic Term',
+      type: 'Teaching',
+      description: 'Supported practicum sessions for Information Systems courses.',
+      responsibilities: ['Guided system modeling and UML exercises'],
+      tags: ['UML'],
+      current: false,
     },
   ],
   projects: [
     {
-      id: 41,
-      title: 'API Inventaris',
-      category: 'Backend',
-      role: 'Backend Developer',
+      id: 13,
+      owner: 'azriel',
+      slug: 'sistem-informasi-manajemen-monitoring-tindak-lanjut-rekomendasi-bpk-sidata',
+      title: 'Sistem Informasi Manajemen Monitoring Tindak Lanjut Rekomendasi BPK (SIDATA)',
+      category: 'Web Development',
+      period: 'Juni 2026 - Agustus 2026',
+      role: 'Full-Stack Developer',
+      summary:
+        'SIDATA merupakan sistem informasi berbasis web untuk monitoring tindak lanjut rekomendasi BPK.',
+      background: 'Pengelolaan data sebelumnya masih menggunakan file Excel yang tersebar.',
+      objective: 'Mengembangkan sistem informasi terintegrasi dengan RBAC.',
+      features: [
+        'Import dan pengelolaan data rekomendasi BPK',
+        'Dynamic Dataset',
+        'Role-Based Access Control (RBAC)',
+      ],
+      techStack: ['Next.js', 'MySQL', 'Python'],
+      contribution: 'Berkontribusi dalam analisis kebutuhan dan pengembangan SIDATA.',
+      visualLabel: 'Data Integration & Monitoring System',
+      imageUrl: '/uploads/sidata.png',
+      images: ['/uploads/sidata.png'],
+      repoUrl: '',
+      demoUrl: '',
+    },
+    {
+      id: 15,
+      slug: 'gymbro',
+      title: 'GymBro',
+      category: 'Mobile',
       period: '2025',
-      summary: 'REST API manajemen stok.',
-      techStack: ['Express', 'MySQL'],
+      role: 'Flutter Developer',
+      summary:
+        'A Flutter-based mobile application combining administration, supplement marketplace, and recommendations.',
+      features: ['Full CRUD workflows', 'Product discovery'],
+      techStack: ['Dart', 'Flutter', 'Jira'],
+      visualLabel: 'Flutter Mobile App & Supplement Marketplace',
+      imageUrl: '',
+      images: [],
+      repoUrl: '',
+      demoUrl: '',
+    },
+    {
+      id: 16,
+      slug: 'bakti-monitoring',
+      title: 'BAKTI Monitoring',
+      category: 'Design',
+      period: '2024',
+      role: 'System Analyst & UI/UX Designer',
+      summary: 'System analysis and UI/UX design for a community service monitoring application.',
+      features: ['Mapped end-to-end user flows', 'Created interactive UI prototypes'],
+      techStack: ['Figma', 'Visual Paradigm', 'UML'],
+      visualLabel: 'System Analysis & UI/UX Design',
+      imageUrl: '',
+      images: [],
+      repoUrl: '',
+      demoUrl: '',
+    },
+    {
+      id: 17,
+      slug: 'pinjampro',
+      title: 'PinjamPro',
+      category: 'Web',
+      period: '2024',
+      role: 'Web Application Developer',
+      summary: 'Equipment borrowing web system built with Laravel, PHP, and MySQL.',
+      features: ['Borrowing request flow', 'Admin approval'],
+      techStack: ['Laravel', 'PHP', 'MySQL'],
+      visualLabel: 'Web-Based Equipment Borrowing System',
+      imageUrl: '',
+      images: [],
+      repoUrl: '',
+      demoUrl: '',
     },
   ],
 };
@@ -264,35 +380,85 @@ describe('Halaman portofolio anggota (Alif, Alvin, Azriel)', () => {
   });
 
   describe('AzrielPageView', () => {
-    it('menampilkan profil, pengalaman, proyek, dan skill yang terkelompok', async () => {
+    it('menampilkan profil, statement, skill, pengalaman, dan kontak dari backend tanpa nomor HP', async () => {
       membersApi.getMemberBySlug.mockResolvedValue(azrielMember);
 
       const wrapper = mount(AzrielPageView, mountOptions);
       await flushPromises();
 
+      expect(membersApi.getMemberBySlug).toHaveBeenCalledWith('azriel');
       expect(wrapper.attributes('data-theme')).toBe('azriel');
       const text = wrapper.text();
       expect(text).toContain('Azriel Sabiq');
+      expect(text).toContain('Data Analyst & System Developer');
+      expect(text).toContain('Open to opportunities');
+      expect(text).toContain('View Projects');
+      expect(text).toContain('Download CV');
+      expect(text).toContain(
+        'I turn business requirements into structured digital solutions through data analysis, system design, and collaborative development.'
+      );
+      expect(text).toContain('Data');
+      expect(text).toContain('System Analysis');
+      expect(text).toContain('Development');
+      expect(text).toContain('Python');
+      expect(text).toContain('Visual Paradigm');
+      expect(text).toContain('Canva');
       expect(text).toContain('Node.js');
-      expect(text).toContain('Backend Intern');
-      expect(text).toContain('PT Backend');
-      expect(text).toContain('API Inventaris');
-      expect(text).toContain('Express');
-      expect(wrapper.find('.social-link[href="mailto:suimetal67@gmail.com"]').exists()).toBe(true);
-      expect(wrapper.find('.social-link[href="https://github.com/enduser666"]').exists()).toBe(true);
-      expect(wrapper.find('.social-link[href="https://linkedin.com/in/azriel"]').exists()).toBe(true);
+      expect(text).toContain('Analytical Thinking');
+      expect(text).toContain('Problem Solving');
+      expect(text).toContain('Analyze');
+      expect(text).toContain('Develop');
+      expect(text).toContain('Test & Deploy');
+      expect(text).toContain('Telkom University Jakarta');
+      expect(text).toContain('3.61/4.00');
+      expect(text).toContain(
+        'I am an Information Systems student at Telkom University Jakarta (GPA 3.61/4.00), based in Jakarta, Indonesia.'
+      );
+      expect(text).toContain("Let's Build Something Great");
+      expect(wrapper.find('a[href="mailto:sbqazriel@gmail.com"]').exists()).toBe(true);
+      expect(
+        wrapper.find('a[href="https://www.linkedin.com/in/azriel-sabiq-75481b385"]').exists()
+      ).toBe(true);
+      expect(text).not.toContain('085281798549');
     });
 
-    it('membuka detail pengalaman Azriel dari kartu pengalaman', async () => {
+    it('merender perubahan data profil, proyek, pengalaman, dan skill dari respons backend', async () => {
       membersApi.getMemberBySlug.mockResolvedValue({
         ...azrielMember,
+        name: 'Azriel Custom',
+        headline: 'Data Engineer & System Builder',
+        availability: 'Available for freelance',
+        university: 'Universitas Uji',
+        gpa: '3.90/4.00',
+        contacts: {
+          email: 'custom@example.com',
+          linkedinUrl: 'https://www.linkedin.com/in/custom-azriel',
+        },
+        socialLinks: [],
+        skills: [{ id: 91, name: 'Go', category: 'Language', level: 'Advanced' }],
         experiences: [
           {
-            ...azrielMember.experiences[0],
-            location: 'Jakarta',
-            type: 'Magang',
-            responsibilities: ['Membangun endpoint REST'],
-            tags: ['Express'],
+            id: 92,
+            role: 'Backend Engineer Intern',
+            organization: 'PT Uji',
+            period: '2027',
+            type: 'Internship',
+            description: 'Membangun API Go.',
+            responsibilities: ['Menulis REST API'],
+            tags: ['Go'],
+          },
+        ],
+        projects: [
+          {
+            id: 93,
+            title: 'Proyek Dinamis',
+            category: 'Web Development',
+            period: '2027',
+            role: 'Developer',
+            summary: 'Dibaca dari database.',
+            features: ['Fitur dinamis'],
+            techStack: ['Go'],
+            visualLabel: 'Dynamic Web App',
           },
         ],
       });
@@ -300,49 +466,107 @@ describe('Halaman portofolio anggota (Alif, Alvin, Azriel)', () => {
       const wrapper = mount(AzrielPageView, mountOptions);
       await flushPromises();
 
-      await wrapper.find('.experience-card').trigger('click');
-      const modal = wrapper.find('[data-testid="experience-detail"]');
-      expect(modal.exists()).toBe(true);
-      const cardText = wrapper.find('.ui-modal__card').text();
-      expect(cardText).toContain('Backend Intern');
-      expect(cardText).toContain('PT Backend');
-      expect(cardText).toContain('Jakarta');
-      expect(cardText).toContain('Membangun endpoint REST');
-      expect(cardText).toContain('Express');
-
-      await wrapper.find('.ui-modal__close').trigger('click');
-      expect(wrapper.find('[data-testid="experience-detail"]').exists()).toBe(false);
+      const text = wrapper.text();
+      expect(text).toContain('Azriel Custom');
+      expect(text).toContain('Data Engineer & System Builder');
+      expect(text).toContain('Available for freelance');
+      expect(text).toContain('3.90/4.00');
+      expect(wrapper.find('.az-tech-grid').text()).toContain('Go');
+      expect(wrapper.find('.az-project-grid').text()).toContain('Proyek Dinamis');
+      expect(wrapper.find('.az-exp-list').text()).toContain('Backend Engineer Intern');
+      expect(wrapper.find('a[href="mailto:custom@example.com"]').exists()).toBe(true);
+      expect(text).not.toContain('GymBro');
+      expect(wrapper.find('.az-tech-grid').text()).not.toContain('Python');
+      expect(wrapper.findAll('.az-tech-card')).toHaveLength(1);
     });
 
-    it('menampilkan empty state dan error state dengan tombol retry', async () => {
-      membersApi.getMemberBySlug.mockResolvedValueOnce({
-        ...azrielMember,
-        experiences: [],
-        projects: [],
-        skills: [],
-      });
-
-      const emptyWrapper = mount(AzrielPageView, mountOptions);
-      await flushPromises();
-      expect(emptyWrapper.text()).toContain('Belum ada pengalaman');
-      expect(emptyWrapper.text()).toContain('Belum ada proyek');
-      expect(emptyWrapper.text()).toContain('Belum ada data keahlian di database.');
-
-      membersApi.getMemberBySlug
-        .mockRejectedValueOnce(new Error('Gagal terhubung'))
-        .mockResolvedValueOnce(azrielMember);
+    it('memfilter proyek dari database berdasarkan kategori All / Web / Mobile / Design dan membuka modal proyek', async () => {
+      membersApi.getMemberBySlug.mockResolvedValue(azrielMember);
 
       const wrapper = mount(AzrielPageView, mountOptions);
       await flushPromises();
-      expect(wrapper.find('[role="alert"]').text()).toContain('Gagal terhubung');
 
+      expect(wrapper.findAll('.az-project-card')).toHaveLength(4);
+      expect(wrapper.findAll('.az-filter-btn').map((b) => b.text())).toEqual([
+        'All',
+        'Web',
+        'Mobile',
+        'Design',
+      ]);
+
+      const mobileTab = wrapper.findAll('.az-filter-btn').find((b) => b.text() === 'Mobile');
+      await mobileTab.trigger('click');
+      expect(wrapper.findAll('.az-project-card')).toHaveLength(1);
+      expect(wrapper.find('.az-project-card').text()).toContain('GymBro');
+      expect(wrapper.find('.az-preview .az-mock--mobile').exists()).toBe(true);
+
+      const designTab = wrapper.findAll('.az-filter-btn').find((b) => b.text() === 'Design');
+      await designTab.trigger('click');
+      expect(wrapper.findAll('.az-project-card')).toHaveLength(1);
+      expect(wrapper.find('.az-project-card').text()).toContain('BAKTI Monitoring');
+      expect(wrapper.find('.az-preview .az-mock--design').exists()).toBe(true);
+
+      const webTab = wrapper.findAll('.az-filter-btn').find((b) => b.text() === 'Web');
+      await webTab.trigger('click');
+      expect(wrapper.findAll('.az-project-card')).toHaveLength(2);
+      expect(wrapper.text()).toContain('SIDATA');
+      expect(wrapper.text()).toContain('PinjamPro');
+      expect(wrapper.find('.az-preview__img').attributes('src')).toBe('/uploads/sidata.png');
+
+      await wrapper.find('.az-project-card').trigger('click');
+      const modal = wrapper.find('[data-testid="azriel-project-modal"]');
+      expect(modal.exists()).toBe(true);
+      expect(modal.text()).toContain('SIDATA');
+      expect(modal.text()).toContain('Data Integration & Monitoring System');
+      expect(modal.text()).toContain('Pengelolaan data sebelumnya masih menggunakan file Excel');
+      expect(modal.text()).toContain('Mengembangkan sistem informasi terintegrasi dengan RBAC.');
+      expect(modal.text()).toContain('Dynamic Dataset');
+      expect(modal.text()).toContain('Berkontribusi dalam analisis kebutuhan dan pengembangan SIDATA.');
+      expect(modal.text()).toContain('Next.js');
+
+      await modal.find('.az-modal-close').trigger('click');
+      expect(wrapper.find('[data-testid="azriel-project-modal"]').exists()).toBe(false);
+    });
+
+    it('membuka detail pengalaman Azriel dari database dan menutupnya', async () => {
+      membersApi.getMemberBySlug.mockResolvedValue(azrielMember);
+
+      const wrapper = mount(AzrielPageView, mountOptions);
+      await flushPromises();
+
+      expect(wrapper.findAll('.az-exp-card')).toHaveLength(3);
+      await wrapper.find('.az-exp-card').trigger('click');
+      const modal = wrapper.find('[data-testid="azriel-experience-modal"]');
+      expect(modal.exists()).toBe(true);
+      expect(modal.text()).toContain('Data Analyst Intern');
+      expect(modal.text()).toContain('Inspektorat Jenderal Kemenkeu RI');
+      expect(modal.text()).toContain('Jun - Sep 2026');
+      expect(modal.text()).toContain('Migrated Excel data into MySQL with Python');
+
+      await modal.find('.az-exp-close').trigger('click');
+      expect(wrapper.find('[data-testid="azriel-experience-modal"]').exists()).toBe(false);
+    });
+
+    it('menampilkan error state dari backend lalu memuat ulang data Azriel', async () => {
+      membersApi.getMemberBySlug.mockRejectedValueOnce(new Error('Server sedang sibuk'));
+
+      const wrapper = mount(AzrielPageView, mountOptions);
+      await flushPromises();
+
+      expect(wrapper.find('[role="alert"]').exists()).toBe(true);
+      expect(wrapper.text()).toContain('Server sedang sibuk');
+      expect(wrapper.find('.az-project-grid').exists()).toBe(false);
+
+      membersApi.getMemberBySlug.mockResolvedValueOnce(azrielMember);
       const retryBtn = wrapper.findAll('button').find((b) => b.text().includes('Coba Lagi'));
       await retryBtn.trigger('click');
       await flushPromises();
+
+      expect(membersApi.getMemberBySlug).toHaveBeenCalledTimes(2);
       expect(wrapper.text()).toContain('Azriel Sabiq');
+      expect(wrapper.findAll('.az-project-card')).toHaveLength(4);
     });
   });
-
   describe('AlvinPageView', () => {
     beforeEach(() => {
       membersApi.getMemberBySlug.mockResolvedValue(alvinProfile);

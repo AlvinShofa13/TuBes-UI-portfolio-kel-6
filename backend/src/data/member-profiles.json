@@ -61,20 +61,29 @@
     "name": "Azriel Sabiq",
     "fullName": "Azriel Sabiq",
     "slug": "azriel",
-    "photo": "/assets/members/azriel.jpg",
+    "photo": "/azriel/photo.png",
     "nim": "102042300059",
     "initials": "AS",
-    "headline": "Backend Developer",
-    "location": "Indonesia",
-    "description": "Fokus pada pengembangan backend, REST API, dan pengelolaan basis data.",
+    "headline": "Data Analyst & System Developer",
+    "location": "Jakarta, Indonesia",
+    "availability": "Open to opportunities",
+    "university": "Telkom University Jakarta",
+    "major": "Information Systems",
+    "gpa": "3.61/4.00",
+    "description": "Information Systems student at Telkom University Jakarta with hands-on experience as a Data Analyst Intern at the Ministry of Finance of the Republic of Indonesia. Skilled in translating business requirements into structured digital solutions through data analysis, database management, system modeling, and collaborative development.",
+    "aboutParagraphs": [
+      "I am an Information Systems student at Telkom University Jakarta (GPA 3.61/4.00), based in Jakarta, Indonesia. My work sits at the intersection of data analysis, system design, and full-cycle software development.",
+      "From migrating Excel workflows into structured MySQL databases with Python to modeling UML flows, designing Figma prototypes, and shipping web and mobile apps, I enjoy turning complex operational needs into clear, reliable tools."
+    ],
     "contacts": {
-      "email": "suimetal67@gmail.com",
+      "email": "sbqazriel@gmail.com",
       "githubUrl": "https://github.com/enduser666",
-      "linkedinUrl": ""
+      "linkedinUrl": "https://www.linkedin.com/in/azriel-sabiq-75481b385"
     },
     "socialLinks": [
-      { "label": "Email", "url": "mailto:suimetal67@gmail.com" },
-      { "label": "GitHub", "url": "https://github.com/enduser666" }
+      { "label": "Email", "url": "mailto:sbqazriel@gmail.com" },
+      { "label": "GitHub", "url": "https://github.com/enduser666" },
+      { "label": "LinkedIn", "url": "https://www.linkedin.com/in/azriel-sabiq-75481b385" }
     ]
   },
   {

@@ -8,6 +8,7 @@ const pool = require('../src/config/db');
 const ditoProjects = require('./dito-projects.json');
 const ismiatiData = require('../src/modules/ismiati/ismiati.data.json');
 const alifProjects = require('./alif-projects.json');
+const azrielProjects = require('./azriel-projects.json');
 const profileSeed = require('./profile-seed.json');
 
 function slugify(text) {
@@ -184,6 +185,10 @@ async function seed() {
     await upsertProject('alif', p);
   }
 
+  for (const p of azrielProjects) {
+    await upsertProject('azriel', p);
+  }
+
   // Experiences
   const ismiExperiences = ismiatiData.profile?.experiences || [];
   for (const [index, experience] of ismiExperiences.entries()) {
@@ -222,12 +227,16 @@ async function seed() {
   }
 }
 
-seed()
-  .then(() =>
-    console.log('Seed selesai (admin + project + experience + skill semua anggota)')
-  )
-  .catch((err) => {
-    console.error('Seed gagal:', err);
-    process.exitCode = 1;
-  })
-  .finally(() => pool.end());
+if (require.main === module) {
+  seed()
+    .then(() =>
+      console.log('Seed selesai (admin + project + experience + skill semua anggota)')
+    )
+    .catch((err) => {
+      console.error('Seed gagal:', err);
+      process.exitCode = 1;
+    })
+    .finally(() => pool.end());
+}
+
+module.exports = { seed, upsertProject, upsertExperience, upsertSkill };

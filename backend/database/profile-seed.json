@@ -69,12 +69,84 @@
     ]
   },
   "azriel": {
-    "experiences": [],
+    "experiences": [
+      {
+        "role": "Data Analyst Intern",
+        "organization": "Inspektorat Jenderal Kemenkeu RI",
+        "location": "Jakarta Pusat, Indonesia",
+        "period": "Jun – Sep 2026",
+        "type": "Internship",
+        "description": "Contributed to SIDATA (internal data management & monitoring platform) to modernize structured data processing and internal reporting workflows.",
+        "responsibilities": [
+          "Developed Excel-to-MySQL data migration workflows and performed data processing with Python",
+          "Built data dashboards, visualizations, and Role-Based Access Control (RBAC) features",
+          "Conducted code audits, structural improvements, system testing, and troubleshooting",
+          "Collaborated with mentors and team members on requirements analysis and continuous improvement"
+        ],
+        "tags": ["Python", "SQL", "MySQL", "RBAC", "Dashboard", "Testing"],
+        "evidenceImages": [],
+        "current": false
+      },
+      {
+        "role": "Deputy Head of Creative Media",
+        "organization": "HIMSI Telkom University Jakarta",
+        "location": "Jakarta, Indonesia",
+        "period": "Present",
+        "type": "Organization",
+        "description": "Lead digital media production, visual identity consistency, and documentation across programs of the Information Systems Student Association.",
+        "responsibilities": [
+          "Coordinate production of digital media and publications for organizational programs",
+          "Maintain visual identity across official social media content and organizational logos",
+          "Develop visual designs for organizational merchandise and jackets",
+          "Plan publication timelines in coordination with the Public Relations Division",
+          "Lead photo and video documentation for organizational events and activities"
+        ],
+        "tags": ["Creative Media", "Visual Identity", "Merchandise", "Canva", "Documentation"],
+        "evidenceImages": [],
+        "current": true
+      },
+      {
+        "role": "Laboratory Assistant",
+        "organization": "Telkom University Jakarta",
+        "location": "Jakarta, Indonesia",
+        "period": "Academic Term",
+        "type": "Teaching",
+        "description": "Supported practicum sessions and guided students in core Information Systems computing and modeling courses.",
+        "responsibilities": [
+          "Operating Systems — assisted practicum delivery and troubleshooting",
+          "Analysis & Design of Information Systems — guided system modeling and UML exercises"
+        ],
+        "tags": ["Operating Systems", "System Analysis", "UML"],
+        "evidenceImages": [],
+        "current": false
+      }
+    ],
     "skills": [
+      { "name": "Python", "category": "Language", "level": "Intermediate" },
+      { "name": "SQL", "category": "Language", "level": "Intermediate" },
+      { "name": "MySQL", "category": "Database", "level": "Intermediate" },
+      { "name": "PHP", "category": "Language", "level": "Intermediate" },
+      { "name": "Laravel", "category": "Framework", "level": "Intermediate" },
+      { "name": "Dart", "category": "Language", "level": "Intermediate" },
+      { "name": "Flutter", "category": "Framework", "level": "Intermediate" },
       { "name": "Node.js", "category": "Technical", "level": "Intermediate" },
-      { "name": "Express", "category": "Technical", "level": "Intermediate" },
-      { "name": "PostgreSQL", "category": "Technical", "level": "Intermediate" },
-      { "name": "REST API", "category": "Technical", "level": "Intermediate" }
+      { "name": "Express", "category": "Framework", "level": "Intermediate" },
+      { "name": "PostgreSQL", "category": "Database", "level": "Intermediate" },
+      { "name": "REST API", "category": "Technical", "level": "Intermediate" },
+      { "name": "GitHub", "category": "Tool", "level": "Intermediate" },
+      { "name": "Docker", "category": "Tool", "level": "Intermediate" },
+      { "name": "Jira", "category": "Tool", "level": "Intermediate" },
+      { "name": "Figma", "category": "Design", "level": "Intermediate" },
+      { "name": "Visual Paradigm", "category": "Modeling", "level": "Intermediate" },
+      { "name": "Microsoft Office", "category": "Productivity", "level": "Intermediate" },
+      { "name": "Canva", "category": "Design", "level": "Intermediate" },
+      { "name": "Analytical Thinking", "category": "Soft", "level": "Strong" },
+      { "name": "Design Thinking", "category": "Soft", "level": "Strong" },
+      { "name": "Problem Solving", "category": "Soft", "level": "Strong" },
+      { "name": "Communication", "category": "Soft", "level": "Strong" },
+      { "name": "Teamwork & Collaboration", "category": "Soft", "level": "Strong" },
+      { "name": "Adaptability", "category": "Soft", "level": "Strong" },
+      { "name": "Attention to Detail", "category": "Soft", "level": "Strong" }
     ]
   }
 }
