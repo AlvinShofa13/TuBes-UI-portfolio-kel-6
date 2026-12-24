@@ -264,7 +264,7 @@ describe('Halaman portofolio anggota (Alif, Alvin, Azriel)', () => {
   });
 
   describe('AzrielPageView', () => {
-    it('menampilkan profil, pengalaman, proyek, dan skill yang terkelompok', async () => {
+    it('menampilkan hero, statement, tech stack, workflow, dan semua section utama tanpa nomor HP', async () => {
       membersApi.getMemberBySlug.mockResolvedValue(azrielMember);
 
       const wrapper = mount(AzrielPageView, mountOptions);
@@ -273,73 +273,83 @@ describe('Halaman portofolio anggota (Alif, Alvin, Azriel)', () => {
       expect(wrapper.attributes('data-theme')).toBe('azriel');
       const text = wrapper.text();
       expect(text).toContain('Azriel Sabiq');
-      expect(text).toContain('Node.js');
-      expect(text).toContain('Backend Intern');
-      expect(text).toContain('PT Backend');
-      expect(text).toContain('API Inventaris');
-      expect(text).toContain('Express');
-      expect(wrapper.find('.social-link[href="mailto:suimetal67@gmail.com"]').exists()).toBe(true);
-      expect(wrapper.find('.social-link[href="https://github.com/enduser666"]').exists()).toBe(true);
-      expect(wrapper.find('.social-link[href="https://linkedin.com/in/azriel"]').exists()).toBe(true);
+      expect(text).toContain('Data Analyst & System Developer');
+      expect(text).toContain('Open to opportunities');
+      expect(text).toContain('View Projects');
+      expect(text).toContain('Download CV');
+      expect(text).toContain(
+        'I turn business requirements into structured digital solutions through data analysis, system design, and collaborative development.'
+      );
+      expect(text).toContain('Data');
+      expect(text).toContain('System Analysis');
+      expect(text).toContain('Development');
+      expect(text).toContain('Python');
+      expect(text).toContain('Visual Paradigm');
+      expect(text).toContain('Canva');
+      expect(text).toContain('Analyze');
+      expect(text).toContain('Develop');
+      expect(text).toContain('Test & Deploy');
+      expect(text).toContain('Telkom University Jakarta');
+      expect(text).toContain('3.61/4.00');
+      expect(text).toContain("Let's Build Something Great");
+      expect(wrapper.find('a[href="mailto:sbqazriel@gmail.com"]').exists()).toBe(true);
+      expect(
+        wrapper.find('a[href="https://www.linkedin.com/in/azriel-sabiq-75481b385"]').exists()
+      ).toBe(true);
+      expect(text).not.toContain('085281798549');
     });
 
-    it('membuka detail pengalaman Azriel dari kartu pengalaman', async () => {
-      membersApi.getMemberBySlug.mockResolvedValue({
-        ...azrielMember,
-        experiences: [
-          {
-            ...azrielMember.experiences[0],
-            location: 'Jakarta',
-            type: 'Magang',
-            responsibilities: ['Membangun endpoint REST'],
-            tags: ['Express'],
-          },
-        ],
-      });
+    it('memfilter proyek berdasarkan kategori All / Web / Mobile / Design dan membuka modal proyek', async () => {
+      membersApi.getMemberBySlug.mockResolvedValue(azrielMember);
 
       const wrapper = mount(AzrielPageView, mountOptions);
       await flushPromises();
 
-      await wrapper.find('.experience-card').trigger('click');
-      const modal = wrapper.find('[data-testid="experience-detail"]');
+      expect(wrapper.findAll('.az-project-card')).toHaveLength(4);
+
+      const mobileTab = wrapper.findAll('.az-filter-btn').find((b) => b.text() === 'Mobile');
+      await mobileTab.trigger('click');
+      expect(wrapper.findAll('.az-project-card')).toHaveLength(1);
+      expect(wrapper.find('.az-project-card').text()).toContain('GymBro');
+
+      const designTab = wrapper.findAll('.az-filter-btn').find((b) => b.text() === 'Design');
+      await designTab.trigger('click');
+      expect(wrapper.findAll('.az-project-card')).toHaveLength(1);
+      expect(wrapper.find('.az-project-card').text()).toContain('BAKTI Monitoring');
+
+      const webTab = wrapper.findAll('.az-filter-btn').find((b) => b.text() === 'Web');
+      await webTab.trigger('click');
+      expect(wrapper.findAll('.az-project-card')).toHaveLength(2);
+      expect(wrapper.text()).toContain('SIDATA');
+      expect(wrapper.text()).toContain('PinjamPro');
+      expect(wrapper.text()).toContain('Illustrative · Dummy Data');
+
+      await wrapper.find('.az-project-card').trigger('click');
+      const modal = wrapper.find('[data-testid="azriel-project-modal"]');
       expect(modal.exists()).toBe(true);
-      const cardText = wrapper.find('.ui-modal__card').text();
-      expect(cardText).toContain('Backend Intern');
-      expect(cardText).toContain('PT Backend');
-      expect(cardText).toContain('Jakarta');
-      expect(cardText).toContain('Membangun endpoint REST');
-      expect(cardText).toContain('Express');
+      expect(modal.text()).toContain('SIDATA');
+      expect(modal.text()).toContain('dummy data');
 
-      await wrapper.find('.ui-modal__close').trigger('click');
-      expect(wrapper.find('[data-testid="experience-detail"]').exists()).toBe(false);
+      await modal.find('.az-modal-close').trigger('click');
+      expect(wrapper.find('[data-testid="azriel-project-modal"]').exists()).toBe(false);
     });
 
-    it('menampilkan empty state dan error state dengan tombol retry', async () => {
-      membersApi.getMemberBySlug.mockResolvedValueOnce({
-        ...azrielMember,
-        experiences: [],
-        projects: [],
-        skills: [],
-      });
-
-      const emptyWrapper = mount(AzrielPageView, mountOptions);
-      await flushPromises();
-      expect(emptyWrapper.text()).toContain('Belum ada pengalaman');
-      expect(emptyWrapper.text()).toContain('Belum ada proyek');
-      expect(emptyWrapper.text()).toContain('Belum ada data keahlian di database.');
-
-      membersApi.getMemberBySlug
-        .mockRejectedValueOnce(new Error('Gagal terhubung'))
-        .mockResolvedValueOnce(azrielMember);
+    it('membuka detail pengalaman Azriel dan menutupnya', async () => {
+      membersApi.getMemberBySlug.mockResolvedValue(azrielMember);
 
       const wrapper = mount(AzrielPageView, mountOptions);
       await flushPromises();
-      expect(wrapper.find('[role="alert"]').text()).toContain('Gagal terhubung');
 
-      const retryBtn = wrapper.findAll('button').find((b) => b.text().includes('Coba Lagi'));
-      await retryBtn.trigger('click');
-      await flushPromises();
-      expect(wrapper.text()).toContain('Azriel Sabiq');
+      expect(wrapper.findAll('.az-exp-card')).toHaveLength(3);
+      await wrapper.find('.az-exp-card').trigger('click');
+      const modal = wrapper.find('[data-testid="azriel-experience-modal"]');
+      expect(modal.exists()).toBe(true);
+      expect(modal.text()).toContain('Data Analyst Intern');
+      expect(modal.text()).toContain('Inspektorat Jenderal Kemenkeu RI');
+      expect(modal.text()).toContain('Jun – Sep 2026');
+
+      await modal.find('.az-exp-close').trigger('click');
+      expect(wrapper.find('[data-testid="azriel-experience-modal"]').exists()).toBe(false);
     });
   });
 

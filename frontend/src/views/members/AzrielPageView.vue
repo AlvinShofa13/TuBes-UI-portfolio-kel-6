@@ -1,418 +1,750 @@
 <script setup>
-import { computed, ref } from 'vue';
+import { computed, onBeforeUnmount, onMounted, ref } from 'vue';
 import { useMember } from '@/composables/useMember';
 import { resolveAssetUrl } from '@/api/client';
-import ExperienceDetailModal from '@/components/ExperienceDetailModal.vue';
-import { buildMemberContactLinks } from '@/utils/memberContacts';
+import {
+  azrielExperiences,
+  azrielPrinciples,
+  azrielProfile,
+  azrielProjectFilters,
+  azrielProjects,
+  azrielTechStack,
+  azrielWorkflow,
+} from '@/features/azriel/azrielData';
+import AzrielTechIcon from '@/features/azriel/components/AzrielTechIcon.vue';
+import AzrielProjectPreview from '@/features/azriel/components/AzrielProjectPreview.vue';
+import AzrielProjectModal from '@/features/azriel/components/AzrielProjectModal.vue';
+import AzrielExperienceModal from '@/features/azriel/components/AzrielExperienceModal.vue';
+import AzrielPortrait from '@/features/azriel/components/AzrielPortrait.vue';
+import AzrielMagicCircle from '@/features/azriel/components/AzrielMagicCircle.vue';
+import '@/features/azriel/azriel.css';
 
-const { member, loading, error, reload } = useMember('azriel');
+const { member } = useMember('azriel');
+const backendPhoto = computed(() => (member.value?.photo ? resolveAssetUrl(member.value.photo) : ''));
 
-const contactLinks = computed(() => buildMemberContactLinks(member.value));
-const skills = computed(() => member.value?.skills || []);
-const experiences = computed(() => member.value?.experiences || []);
-const projects = computed(() => member.value?.projects || []);
-
+const mobileMenuOpen = ref(false);
+const activeFilter = ref('All');
+const selectedProject = ref(null);
 const selectedExperience = ref(null);
+const cvAvailable = ref(true);
+const cvNotice = ref('');
+const rootRef = ref(null);
+const currentYear = new Date().getFullYear();
 
-function openExperienceDetail(exp) {
+// "Change Me" transformation state machine
+const isAlter = ref(false);          // Entire page theme
+const showAlterPhoto = ref(false);   // Portrait swap state (swaps at 1.6s behind veil)
+const isTransforming = ref(false);   // Locks button while animating
+const circleActive = ref(false);     // 0.0s magic circle spin
+const energyRising = ref(false);     // 0.4s green light rising over portrait
+const wipeMode = ref('');            // '' | 'forward' | 'reverse'
+const flashActive = ref(false);      // 2.0s single green screen flash
+
+const timers = [];
+
+function clearTimers() {
+  while (timers.length) {
+    clearTimeout(timers.pop());
+  }
+}
+
+function schedule(fn, delay) {
+  const id = window.setTimeout(fn, delay);
+  timers.push(id);
+}
+
+function prefersReducedMotion() {
+  if (typeof window === 'undefined' || !window.matchMedia) return false;
+  return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+}
+
+function handleChangeMe() {
+  if (isTransforming.value) return;
+  clearTimers();
+
+  const reduced = prefersReducedMotion();
+  if (reduced) {
+    const next = !isAlter.value;
+    isAlter.value = next;
+    showAlterPhoto.value = next;
+    return;
+  }
+
+  isTransforming.value = true;
+
+  if (!isAlter.value) {
+    // Forward transformation (~2.6s)
+    // 0.0s — Magic circle appears flat below portrait, spinning & glowing
+    circleActive.value = true;
+
+    // 0.4s — Green energy rises over the portrait
+    schedule(() => {
+      energyRising.value = true;
+    }, 400);
+
+    // 1.2s — Angled polygon wipe reveals the dark emerald alter theme across all sections
+    schedule(() => {
+      wipeMode.value = 'forward';
+      schedule(() => {
+        isAlter.value = true;
+      }, 280);
+    }, 1200);
+
+    // 1.6s — Swap photo.png -> photo-alt.png behind the rising light
+    schedule(() => {
+      showAlterPhoto.value = true;
+    }, 1600);
+
+    // 2.0s — Single green flash fills the viewport
+    schedule(() => {
+      flashActive.value = true;
+    }, 2000);
+
+    // 2.6s — Settle with glowing emerald ring around portrait
+    schedule(() => {
+      circleActive.value = false;
+      energyRising.value = false;
+      wipeMode.value = '';
+      flashActive.value = false;
+      isTransforming.value = false;
+    }, 2600);
+  } else {
+    // Reverse transformation (~0.8s): angled wipe back to normal main-page theme & photo
+    wipeMode.value = 'reverse';
+    schedule(() => {
+      isAlter.value = false;
+      showAlterPhoto.value = false;
+    }, 300);
+
+    schedule(() => {
+      wipeMode.value = '';
+      isTransforming.value = false;
+    }, 800);
+  }
+}
+
+const changeButtonLabel = computed(() => {
+  if (isTransforming.value) return isAlter.value ? 'Reverting…' : 'Transforming…';
+  return isAlter.value ? 'Change Back' : 'Change Me';
+});
+
+const statementWords = computed(() =>
+  azrielPrinciples.statement.split(' ').map((word, index) => {
+    const clean = word.replace(/[.,]/g, '').toLowerCase();
+    return {
+      text: word,
+      index,
+      isAccent: azrielPrinciples.accentWords.includes(clean),
+    };
+  })
+);
+
+const filteredProjects = computed(() => {
+  if (activeFilter.value === 'All') return azrielProjects;
+  return azrielProjects.filter((p) => p.category === activeFilter.value);
+});
+
+const navItems = [
+  { label: 'About', href: '#about' },
+  { label: 'Projects', href: '#projects' },
+  { label: 'Experience', href: '#experience' },
+  { label: 'Contact', href: '#contact' },
+];
+
+function toggleMobileMenu() {
+  mobileMenuOpen.value = !mobileMenuOpen.value;
+}
+function closeMobileMenu() {
+  mobileMenuOpen.value = false;
+}
+function openProject(project) {
+  selectedProject.value = project;
+}
+function closeProject() {
+  selectedProject.value = null;
+}
+function openExperience(exp) {
   selectedExperience.value = exp;
 }
-
-function closeExperienceDetail() {
+function closeExperience() {
   selectedExperience.value = null;
 }
+
+function handleCvClick(event) {
+  if (!cvAvailable.value) {
+    event.preventDefault();
+    cvNotice.value = 'CV file is not uploaded yet (TODO: place at public/azriel/cv.pdf).';
+  }
+}
+
+function preloadPortraits() {
+  if (typeof Image === 'undefined') return;
+  [azrielProfile.heroPhoto, azrielProfile.heroPhotoAltSrc].forEach((src) => {
+    if (!src) return;
+    const img = new Image();
+    img.src = src;
+  });
+}
+
+async function checkCvAvailability() {
+  if (typeof fetch === 'undefined') return;
+  try {
+    const res = await fetch(azrielProfile.cvUrl, { method: 'HEAD' });
+    const contentType = res.headers.get('content-type') || '';
+    cvAvailable.value = res.ok && contentType.toLowerCase().includes('pdf');
+  } catch {
+    cvAvailable.value = false;
+  }
+}
+
+function ensureFontsLoaded() {
+  if (typeof document === 'undefined') return;
+  const id = 'azriel-google-fonts';
+  if (document.getElementById(id)) return;
+  const link = document.createElement('link');
+  link.id = id;
+  link.rel = 'stylesheet';
+  link.href =
+    'https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap';
+  document.head.appendChild(link);
+}
+
+let observer = null;
+
+function setupScrollReveal() {
+  if (typeof window === 'undefined' || !rootRef.value) return;
+  const targets = rootRef.value.querySelectorAll('.az-reveal, .az-principles-wrap');
+  const reducedMotion = prefersReducedMotion();
+
+  if (reducedMotion || typeof IntersectionObserver === 'undefined') {
+    targets.forEach((el) => el.classList.add('is-visible'));
+    return;
+  }
+
+  observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          observer?.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.14, rootMargin: '0px 0px -40px 0px' }
+  );
+
+  targets.forEach((el) => observer.observe(el));
+}
+
+onMounted(() => {
+  ensureFontsLoaded();
+  preloadPortraits();
+  setupScrollReveal();
+  checkCvAvailability();
+});
+
+onBeforeUnmount(() => {
+  clearTimers();
+  observer?.disconnect();
+});
 </script>
 
 <template>
-  <div class="azriel-page" data-theme="azriel">
-    <header class="topbar">
-      <RouterLink to="/" class="brand">
-        <span class="accent">KELOMPOK</span> <span>6</span>
-      </RouterLink>
-      <BaseButton to="/" variant="outline" size="sm">← Kembali ke Tim</BaseButton>
-    </header>
+  <div
+    ref="rootRef"
+    class="azriel-page"
+    :class="{ 'is-alter': isAlter, 'is-transforming': isTransforming }"
+    data-theme="azriel"
+  >
+    <!-- Main-page style grid & ambient glows -->
+    <div class="az-grid-overlay" aria-hidden="true"></div>
+    <div class="az-blobs" aria-hidden="true">
+      <span class="az-blob az-blob--one"></span>
+      <span class="az-blob az-blob--two"></span>
+      <span class="az-blob az-blob--three"></span>
+    </div>
 
-    <main v-if="loading" class="state-page">
-      <LoadingSkeleton variant="profile" label="Memuat profil Azriel..." />
-    </main>
+    <!-- Change Me transformation overlays -->
+    <div
+      class="az-wipe-overlay"
+      :class="{
+        'is-forward': wipeMode === 'forward',
+        'is-reverse': wipeMode === 'reverse',
+      }"
+      aria-hidden="true"
+    ></div>
+    <div
+      class="az-flash-overlay"
+      :class="{ 'is-flash': flashActive }"
+      aria-hidden="true"
+    ></div>
 
-    <main v-else-if="error" class="state-page">
-      <ErrorState
-        title="Gagal memuat profil Azriel"
-        :message="error.message || 'Gagal memuat data dari server.'"
-        :retrying="loading"
-        @retry="reload"
-      />
-    </main>
+    <div class="az-content-layer">
+      <!-- 1. Navbar -->
+      <div class="az-nav-wrap">
+        <header class="az-nav">
+          <a href="#top" class="az-brand">
+            <span class="az-brand-dot" aria-hidden="true"></span>
+            <span>{{ azrielProfile.name }}</span>
+          </a>
 
-    <main v-else-if="member" class="container">
-      <aside class="profile-card">
-        <div class="avatar-box">
-          <span class="initials">{{ member.initials }}</span>
-          <img
-            v-if="member.photo"
-            :src="resolveAssetUrl(member.photo)"
-            :alt="member.name"
-            class="avatar-img"
-            @error="(e) => (e.target.style.display = 'none')"
-          />
-        </div>
-        <h1>{{ member.name }}</h1>
-        <p class="nim">NIM {{ member.nim }}</p>
-        <p class="role">{{ member.headline || 'Backend Developer' }}</p>
-        <p class="bio">{{ member.description }}</p>
-
-        <div class="skills">
-          <span v-for="s in skills" :key="s.id || s.name" class="skill-chip">{{ s.name }}</span>
-        </div>
-        <p v-if="!skills.length" class="skills-empty">Belum ada data keahlian di database.</p>
-
-        <div class="socials">
-          <template v-for="link in contactLinks" :key="link.key">
+          <nav class="az-nav-links" aria-label="Primary navigation">
             <a
-              v-if="link.url"
-              :href="link.url"
-              :target="link.key === 'email' ? undefined : '_blank'"
-              :rel="link.key === 'email' ? undefined : 'noreferrer'"
-              class="social-link"
+              v-for="item in navItems"
+              :key="item.href"
+              :href="item.href"
+              class="az-nav-link"
             >
-              {{ link.label }}
+              {{ item.label }}
             </a>
-            <span
-              v-else
-              class="social-link social-link--empty"
-              :title="`${link.label} belum ditautkan`"
-            >
-              {{ link.label }}
-            </span>
-          </template>
-        </div>
-      </aside>
+          </nav>
 
-      <section class="content">
-        <div class="block">
-          <SectionHeader eyebrow="Pengalaman" title="Pengalaman & Organisasi" />
-          <EmptyState
-            v-if="!experiences.length"
-            title="Belum ada pengalaman"
-            description="Data pengalaman Azriel belum ditambahkan."
-            :show-action="false"
-          />
-          <div
-            v-for="exp in experiences"
-            :key="exp.id"
-            class="item-card experience-card"
-            role="button"
-            tabindex="0"
-            @click="openExperienceDetail(exp)"
-            @keydown.enter.prevent="openExperienceDetail(exp)"
-            @keydown.space.prevent="openExperienceDetail(exp)"
-          >
-            <div class="item-head">
-              <div>
-                <p class="item-title">{{ exp.role }}</p>
-                <p class="item-sub">{{ exp.organization }}</p>
-              </div>
-              <span class="item-period">{{ exp.period }}</span>
-            </div>
-            <p v-if="exp.description" class="item-desc">{{ exp.description }}</p>
-            <span class="detail-cta">Lihat Detail →</span>
+          <div class="az-nav-actions">
+            <RouterLink to="/" class="az-back-link">← Kembali ke Tim</RouterLink>
           </div>
-        </div>
 
-        <div class="block">
-          <SectionHeader eyebrow="Portofolio" title="Proyek Azriel" />
-          <EmptyState
-            v-if="!projects.length"
-            title="Belum ada proyek"
-            description="Data proyek Azriel belum ditambahkan."
-            :show-action="false"
-          />
-          <div v-else class="project-grid">
-            <article v-for="p in projects" :key="p.id" class="item-card">
-              <div class="item-head">
-                <div>
-                  <p class="item-title">{{ p.title }}</p>
-                  <p class="item-sub">{{ p.role || p.category }}</p>
-                </div>
-                <span class="item-period">{{ p.period }}</span>
-              </div>
-              <div v-if="p.owners?.length > 1" class="owner-badges">
-                <span v-for="o in p.owners" :key="o" class="owner-badge">{{ o.toUpperCase() }}</span>
-              </div>
-              <div v-if="(p.images || (p.imageUrl ? [p.imageUrl] : [])).length" class="project-photos">
-                <img
-                  v-for="(img, idx) in (p.images || [p.imageUrl])"
-                  :key="`${img}-${idx}`"
-                  :src="resolveAssetUrl(img)"
-                  :alt="`${p.title} foto ${idx + 1}`"
-                  class="project-photo"
+          <button
+            type="button"
+            class="az-menu-btn"
+            :aria-expanded="mobileMenuOpen"
+            aria-label="Toggle navigation menu"
+            @click="toggleMobileMenu"
+          >
+            <svg v-if="!mobileMenuOpen" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+            <svg v-else width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </button>
+        </header>
+
+        <nav
+          v-if="mobileMenuOpen"
+          class="az-mobile-drawer"
+          aria-label="Mobile navigation"
+        >
+          <a
+            v-for="item in navItems"
+            :key="item.href"
+            :href="item.href"
+            @click="closeMobileMenu"
+          >
+            {{ item.label }}
+          </a>
+          <RouterLink to="/" class="az-drawer-back" @click="closeMobileMenu">
+            ← Kembali ke Tim
+          </RouterLink>
+        </nav>
+      </div>
+
+      <main id="top">
+        <!-- 2. Hero -->
+        <section class="az-hero">
+          <div class="az-container">
+            <div class="az-hero-enter az-hero-d1">
+              <span class="az-status-pill">
+                <span class="az-status-dot" aria-hidden="true"></span>
+                <span>{{ azrielProfile.availability }}</span>
+              </span>
+            </div>
+
+            <h1 class="az-hero-title az-hero-enter az-hero-d2">
+              Hi, I'm <span class="az-serif">{{ azrielProfile.firstName }}</span>
+            </h1>
+
+            <p class="az-hero-subtitle az-hero-enter az-hero-d3">
+              Data Analyst &amp; <span class="az-serif">System Developer</span>
+            </p>
+
+            <div class="az-hero-actions az-hero-enter az-hero-d4">
+              <button
+                type="button"
+                class="az-btn az-btn--change"
+                data-testid="change-me-btn"
+                :disabled="isTransforming"
+                :aria-pressed="isAlter"
+                @click="handleChangeMe"
+              >
+                <span class="az-change-dot" aria-hidden="true"></span>
+                <span>{{ changeButtonLabel }}</span>
+              </button>
+              <a href="#projects" class="az-btn az-btn--primary">View Projects</a>
+              <a
+                :href="azrielProfile.cvUrl"
+                :download="azrielProfile.cvFilename"
+                class="az-btn az-btn--outline"
+                @click="handleCvClick"
+              >
+                Download CV
+              </a>
+            </div>
+            <p v-if="cvNotice" class="az-cv-note" role="status">{{ cvNotice }}</p>
+
+            <div class="az-hero-stage az-hero-enter az-hero-d5">
+              <div class="az-hero-halo" aria-hidden="true"></div>
+              <AzrielMagicCircle
+                :active="circleActive"
+                :settled="isAlter && !circleActive"
+              />
+              <div class="az-hero-portrait-frame">
+                <AzrielPortrait
+                  :src="azrielProfile.heroPhoto"
+                  :alt-src="azrielProfile.heroPhotoAltSrc"
+                  :fallback-src="backendPhoto"
+                  :alt="azrielProfile.heroPhotoAlt"
+                  :alter-alt="azrielProfile.heroPhotoAlterAlt"
+                  :show-alter="showAlterPhoto"
+                  :energy-rising="energyRising"
+                  variant="hero"
                 />
               </div>
-              <p v-if="p.summary" class="item-desc">{{ p.summary }}</p>
-              <div v-if="p.techStack?.length" class="tech-list">
-                <span v-for="tech in p.techStack" :key="tech" class="skill-chip">{{ tech }}</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3. My Principles -->
+        <section class="az-section" aria-labelledby="az-principles-heading">
+          <div class="az-container">
+            <div class="az-principles-wrap">
+              <span id="az-principles-heading" class="az-eyebrow">
+                {{ azrielPrinciples.eyebrow }}
+              </span>
+
+              <p class="az-statement">
+                <template
+                  v-for="word in statementWords"
+                  :key="`${word.text}-${word.index}`"
+                >
+                  <span
+                    class="az-word"
+                    :class="{ 'is-accent': word.isAccent }"
+                    :style="{ '--wi': word.index }"
+                  >{{ word.text }}</span>{{ word.index < statementWords.length - 1 ? ' ' : '' }}
+                </template>
+              </p>
+
+              <div class="az-float-tags">
+                <span
+                  v-for="(tag, idx) in azrielPrinciples.floatingTags"
+                  :key="tag.label"
+                  class="az-float-tag"
+                  :class="[
+                    idx === 0 ? 'az-float-tag--one' : idx === 1 ? 'az-float-tag--two' : 'az-float-tag--three',
+                    `az-float-tag--${tag.position}`,
+                  ]"
+                >
+                  {{ tag.label }}
+                </span>
               </div>
-            </article>
+            </div>
+          </div>
+        </section>
+
+        <!-- 4. Tech Stack & Tools -->
+        <section class="az-section az-reveal" aria-labelledby="az-tech-heading">
+          <div class="az-container">
+            <div class="az-section-head">
+              <span class="az-eyebrow">Toolkit</span>
+              <h2 id="az-tech-heading" class="az-h2">
+                Tech Stack &amp; <span class="az-serif">Tools</span>
+              </h2>
+              <p class="az-lead">
+                Languages, frameworks, databases, and collaborative tools I use to analyze systems and ship solutions.
+              </p>
+            </div>
+
+            <div class="az-tech-grid">
+              <div
+                v-for="tool in azrielTechStack"
+                :key="tool.name"
+                class="az-tech-card"
+              >
+                <AzrielTechIcon :name="tool.icon" />
+                <div class="az-tech-meta">
+                  <span class="az-tech-name">{{ tool.name }}</span>
+                  <span class="az-tech-cat">{{ tool.category }}</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 5. How I Work -->
+        <section class="az-section az-reveal" aria-labelledby="az-work-heading">
+          <div class="az-container">
+            <div class="az-section-head">
+              <span class="az-eyebrow">Process</span>
+              <h2 id="az-work-heading" class="az-h2">
+                How I <span class="az-serif">Work</span>
+              </h2>
+              <p class="az-lead">
+                A structured workflow from understanding requirements to validating and delivering maintainable systems.
+              </p>
+            </div>
+
+            <div class="az-workflow">
+              <svg
+                class="az-workflow-curve"
+                viewBox="0 0 900 110"
+                fill="none"
+                preserveAspectRatio="none"
+                aria-hidden="true"
+              >
+                <defs>
+                  <linearGradient id="azCurveGrad" x1="0" y1="0" x2="900" y2="0" gradientUnits="userSpaceOnUse">
+                    <stop :stop-color="isAlter ? '#3df56b' : '#3b82f6'" />
+                    <stop offset="0.5" :stop-color="isAlter ? '#9bffae' : '#22d3ee'" />
+                    <stop offset="1" :stop-color="isAlter ? '#16a34a' : '#8b5cf6'" />
+                  </linearGradient>
+                </defs>
+                <path
+                  class="az-workflow-path"
+                  d="M20 46 C 180 10, 300 96, 450 56 C 600 16, 720 88, 880 42"
+                  stroke="url(#azCurveGrad)"
+                  stroke-width="3"
+                  stroke-linecap="round"
+                />
+              </svg>
+
+              <article
+                v-for="item in azrielWorkflow"
+                :key="item.step"
+                class="az-step-card"
+              >
+                <div class="az-step-num">{{ item.step }}</div>
+                <h3 class="az-step-title">{{ item.title }}</h3>
+                <p class="az-step-desc">{{ item.description }}</p>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <!-- 6. My Recent Projects -->
+        <section id="projects" class="az-section az-reveal" aria-labelledby="az-projects-heading">
+          <div class="az-container">
+            <div class="az-section-head">
+              <span class="az-eyebrow">Selected Work</span>
+              <h2 id="az-projects-heading" class="az-h2">
+                My Recent <span class="az-serif">Projects</span>
+              </h2>
+              <p class="az-lead">
+                Professional, academic, and collaborative projects across data platforms, mobile apps, system analysis, and web development.
+              </p>
+            </div>
+
+            <div class="az-filters" role="tablist" aria-label="Filter projects by category">
+              <button
+                v-for="filter in azrielProjectFilters"
+                :key="filter"
+                type="button"
+                role="tab"
+                :aria-selected="activeFilter === filter"
+                class="az-filter-btn"
+                :class="{ 'is-active': activeFilter === filter }"
+                @click="activeFilter = filter"
+              >
+                {{ filter }}
+              </button>
+            </div>
+
+            <TransitionGroup name="az-proj" tag="div" class="az-project-grid">
+              <article
+                v-for="project in filteredProjects"
+                :key="project.id"
+                class="az-project-card"
+                role="button"
+                tabindex="0"
+                @click="openProject(project)"
+                @keydown.enter.prevent="openProject(project)"
+                @keydown.space.prevent="openProject(project)"
+              >
+                <AzrielProjectPreview :project="project" :alter="isAlter" />
+
+                <div class="az-project-body">
+                  <div class="az-project-meta">
+                    <span class="az-cat-pill">{{ project.category }}</span>
+                    <span class="az-year">{{ project.year }}</span>
+                  </div>
+
+                  <h3 class="az-project-title">{{ project.title }}</h3>
+                  <p class="az-project-sub">{{ project.subtitle }}</p>
+                  <p class="az-project-desc">{{ project.summary }}</p>
+
+                  <div class="az-project-tags">
+                    <span
+                      v-for="tech in project.techStack.slice(0, 4)"
+                      :key="tech"
+                      class="az-mini-tag"
+                    >
+                      {{ tech }}
+                    </span>
+                  </div>
+
+                  <span class="az-project-cta">View Details →</span>
+                </div>
+              </article>
+            </TransitionGroup>
+          </div>
+        </section>
+
+        <!-- 7. Experience -->
+        <section id="experience" class="az-section az-reveal" aria-labelledby="az-exp-heading">
+          <div class="az-container">
+            <div class="az-section-head">
+              <span class="az-eyebrow">Journey</span>
+              <h2 id="az-exp-heading" class="az-h2">
+                My <span class="az-serif">Experience</span>
+              </h2>
+              <p class="az-lead">
+                Hands-on roles spanning government data analytics, student organization leadership, and university teaching assistance.
+              </p>
+            </div>
+
+            <div class="az-exp-list">
+              <article
+                v-for="exp in azrielExperiences"
+                :key="exp.id"
+                class="az-exp-card"
+                role="button"
+                tabindex="0"
+                @click="openExperience(exp)"
+                @keydown.enter.prevent="openExperience(exp)"
+                @keydown.space.prevent="openExperience(exp)"
+              >
+                <div class="az-exp-head">
+                  <div>
+                    <h3 class="az-exp-role">{{ exp.role }}</h3>
+                    <p class="az-exp-org">{{ exp.organization }}</p>
+                  </div>
+                  <div class="az-exp-right">
+                    <span class="az-exp-period">{{ exp.period }}</span>
+                    <span class="az-exp-type">{{ exp.type }}</span>
+                  </div>
+                </div>
+
+                <p class="az-exp-desc">{{ exp.description }}</p>
+
+                <ul class="az-exp-bullets">
+                  <li v-for="(item, idx) in exp.responsibilities.slice(0, 3)" :key="idx">
+                    {{ item }}
+                  </li>
+                </ul>
+
+                <div class="az-exp-footer">
+                  <div class="az-project-tags" style="margin-top: 0">
+                    <span v-for="tag in exp.tags.slice(0, 4)" :key="tag" class="az-mini-tag">
+                      {{ tag }}
+                    </span>
+                  </div>
+                  <span class="az-exp-cta">Read Full Role →</span>
+                </div>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <!-- 8. Getting to Know Me -->
+        <section id="about" class="az-section az-reveal" aria-labelledby="az-about-heading">
+          <div class="az-container">
+            <div class="az-about-grid">
+              <div class="az-about-photo-card">
+                <AzrielPortrait
+                  :src="azrielProfile.aboutPhoto"
+                  :alt-src="azrielProfile.aboutPhotoAltSrc"
+                  :fallback-src="backendPhoto"
+                  :alt="azrielProfile.aboutPhotoAlt"
+                  :alter-alt="azrielProfile.heroPhotoAlterAlt"
+                  :show-alter="showAlterPhoto"
+                  variant="about"
+                />
+              </div>
+
+              <div class="az-about-copy">
+                <span class="az-eyebrow">About</span>
+                <h2 id="az-about-heading" class="az-h2">
+                  Getting to Know <span class="az-serif">Me</span>
+                </h2>
+
+                <p v-for="(para, idx) in azrielProfile.aboutParagraphs" :key="idx">
+                  {{ para }}
+                </p>
+
+                <div class="az-fact-grid">
+                  <div
+                    v-for="fact in azrielProfile.highlights"
+                    :key="fact.label"
+                    class="az-fact-card"
+                  >
+                    <span class="az-fact-label">{{ fact.label }}</span>
+                    <span class="az-fact-val">{{ fact.value }}</span>
+                  </div>
+                </div>
+
+                <div class="az-soft-skills" aria-label="Soft skills">
+                  <span
+                    v-for="skill in azrielProfile.softSkills"
+                    :key="skill"
+                    class="az-soft-pill"
+                  >
+                    {{ skill }}
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 9. CTA -->
+        <section id="contact" class="az-section az-reveal" aria-labelledby="az-cta-heading">
+          <div class="az-container">
+            <div class="az-cta-card">
+              <span class="az-eyebrow">Get in Touch</span>
+              <h2 id="az-cta-heading" class="az-cta-title">
+                Let's Build Something <span class="az-serif">Great</span>
+              </h2>
+              <p class="az-cta-sub">
+                Open to internship, collaboration, data analysis, and system development opportunities based in Jakarta or remote.
+              </p>
+
+              <div class="az-cta-actions">
+                <a
+                  :href="`mailto:${azrielProfile.email}`"
+                  class="az-btn az-btn--primary"
+                >
+                  {{ azrielProfile.email }}
+                </a>
+                <a
+                  :href="azrielProfile.linkedinUrl"
+                  target="_blank"
+                  rel="noreferrer"
+                  class="az-btn az-btn--outline"
+                >
+                  LinkedIn Profile ↗
+                </a>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <!-- Footer -->
+      <footer class="az-footer">
+        <div class="az-container">
+          <div class="az-footer-inner">
+            <span>© {{ currentYear }} {{ azrielProfile.name }}. All rights reserved.</span>
+            <div class="az-footer-links">
+              <a :href="`mailto:${azrielProfile.email}`">Email</a>
+              <a :href="azrielProfile.linkedinUrl" target="_blank" rel="noreferrer">LinkedIn</a>
+              <RouterLink to="/">← Kembali ke Tim</RouterLink>
+            </div>
           </div>
         </div>
-      </section>
-    </main>
+      </footer>
+    </div>
 
-    <ExperienceDetailModal
-      :open="Boolean(selectedExperience)"
-      :experience="selectedExperience"
-      theme="azriel"
-      @close="closeExperienceDetail"
-    />
+    <!-- Scoped Detail Modals -->
+    <AzrielProjectModal :project="selectedProject" :alter="isAlter" @close="closeProject" />
+    <AzrielExperienceModal :experience="selectedExperience" :alter="isAlter" @close="closeExperience" />
   </div>
 </template>
-
-<style scoped>
-.azriel-page {
-  min-height: 100vh;
-  background: #050b12;
-  color: #e6eaf2;
-}
-.topbar {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 12px;
-  padding: 20px 32px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-}
-.brand {
-  font-weight: 700;
-  font-size: 1.1rem;
-  text-decoration: none;
-  color: #fff;
-}
-.brand .accent {
-  color: #34d399;
-}
-.state-page {
-  max-width: 960px;
-  margin: 0 auto;
-  padding: 48px 24px;
-}
-@media (max-width: 640px) {
-  .state-page {
-    padding: 32px 16px;
-  }
-}
-.container {
-  max-width: 1120px;
-  margin: 0 auto;
-  padding: 36px 24px;
-  display: grid;
-  grid-template-columns: 280px 1fr;
-  gap: 32px;
-}
-.profile-card {
-  background: rgba(255, 255, 255, 0.03);
-  border: 1px solid rgba(16, 185, 129, 0.25);
-  border-radius: 16px;
-  padding: 24px;
-  height: fit-content;
-}
-.avatar-box {
-  width: 120px;
-  height: 144px;
-  margin: 0 auto 16px;
-  border-radius: 14px;
-  overflow: hidden;
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: linear-gradient(160deg, #0d1f1c, #050b12);
-  border: 1px solid rgba(16, 185, 129, 0.5);
-}
-.initials {
-  font-size: 2rem;
-  font-weight: 700;
-}
-.avatar-img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-.profile-card h1 {
-  margin: 0;
-  font-size: 1.3rem;
-  text-align: center;
-}
-.nim {
-  margin: 4px 0 0;
-  text-align: center;
-  font-size: 0.85rem;
-  color: #34d399;
-  font-family: monospace;
-}
-.role {
-  margin: 6px 0 12px;
-  text-align: center;
-  font-size: 0.85rem;
-  color: #22d3ee;
-}
-.bio {
-  font-size: 0.88rem;
-  line-height: 1.5;
-  color: #9aa3b2;
-}
-.skills,
-.tech-list {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  margin-top: 14px;
-}
-.skills-empty {
-  margin: 10px 0 0;
-  font-size: 0.8rem;
-  color: #9aa3b2;
-}
-.skill-chip {
-  font-size: 0.75rem;
-  padding: 4px 10px;
-  border-radius: 6px;
-  background: rgba(16, 185, 129, 0.14);
-  border: 1px solid rgba(16, 185, 129, 0.3);
-}
-.socials {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 16px;
-}
-.social-link {
-  font-size: 0.8rem;
-  color: #9aa3b2;
-  padding: 5px 10px;
-  border: 1px solid rgba(255, 255, 255, 0.15);
-  border-radius: 6px;
-  text-decoration: none;
-}
-.social-link--empty {
-  opacity: 0.55;
-  border-style: dashed;
-  cursor: default;
-}
-.content {
-  display: flex;
-  flex-direction: column;
-  gap: 32px;
-  min-width: 0;
-}
-.item-card {
-  background: rgba(255, 255, 255, 0.03);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 14px;
-  padding: 18px 20px;
-  margin-top: 12px;
-}
-.experience-card {
-  cursor: pointer;
-  transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
-}
-.experience-card:hover,
-.experience-card:focus-visible {
-  border-color: rgba(52, 211, 153, 0.55);
-  transform: translateY(-2px);
-  box-shadow: 0 12px 28px rgba(2, 6, 23, 0.4);
-  outline: none;
-}
-.experience-card:focus-visible {
-  box-shadow: 0 0 0 2px rgba(52, 211, 153, 0.55), 0 12px 28px rgba(2, 6, 23, 0.4);
-}
-.detail-cta {
-  display: inline-block;
-  margin-top: 10px;
-  font-size: 0.82rem;
-  font-weight: 600;
-  color: #34d399;
-}
-.item-head {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  gap: 12px;
-  flex-wrap: wrap;
-}
-.item-title {
-  margin: 0;
-  font-size: 0.98rem;
-  font-weight: 600;
-}
-.item-sub {
-  margin: 3px 0 0;
-  font-size: 0.82rem;
-  color: #34d399;
-}
-.item-period {
-  font-size: 0.75rem;
-  font-family: monospace;
-  color: #9aa3b2;
-}
-.owner-badges {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px;
-  margin-top: 8px;
-}
-.owner-badge {
-  font-size: 0.66rem;
-  padding: 2px 7px;
-  border-radius: 999px;
-  background: rgba(16, 185, 129, 0.16);
-  color: #6ee7b7;
-}
-.project-photos {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(78px, 1fr));
-  gap: 6px;
-  margin-top: 10px;
-}
-.project-photo {
-  width: 100%;
-  height: 64px;
-  object-fit: cover;
-  border-radius: 8px;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-}
-.item-desc {
-  margin: 10px 0 0;
-  font-size: 0.86rem;
-  line-height: 1.55;
-  color: #9aa3b2;
-}
-.project-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
-  gap: 14px;
-}
-@media (max-width: 780px) {
-  .container {
-    grid-template-columns: 1fr;
-    gap: 24px;
-  }
-}
-@media (max-width: 640px) {
-  .topbar {
-    padding: 16px;
-  }
-  .container {
-    padding: 24px 16px;
-  }
-  .profile-card {
-    padding: 20px;
-  }
-  .project-grid {
-    grid-template-columns: 1fr;
-  }
-}
-</style>
