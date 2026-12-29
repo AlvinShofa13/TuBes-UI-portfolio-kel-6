@@ -60,7 +60,22 @@
     ]
   },
   "alvin": {
-    "experiences": [],
+    "photo": "/assets/members/ahmad-alvin.jpg",
+    "experiences": [
+      {
+        "role": "Intern Full Stack Developer",
+        "organization": "PT. Radius Data Solusi",
+        "location": "Jakarta Selatan",
+        "period": "Maret 2026 - September 2026",
+        "type": "Magang",
+        "description": "",
+        "responsibilities": [],
+        "tags": ["Web Developer"],
+        "evidenceImages": [],
+        "current": false,
+        "sortOrder": 0
+      }
+    ],
     "skills": [
       { "name": "Vue", "category": "Technical", "level": "Intermediate" },
       { "name": "Node.js", "category": "Technical", "level": "Intermediate" },

@@ -8,6 +8,7 @@ const pool = require('../src/config/db');
 const ditoProjects = require('./dito-projects.json');
 const ismiatiData = require('../src/modules/ismiati/ismiati.data.json');
 const alifProjects = require('./alif-projects.json');
+const alvinProjects = require('./alvin-projects.json');
 const azrielProjects = require('./azriel-projects.json');
 const profileSeed = require('./profile-seed.json');
 
@@ -156,6 +157,15 @@ async function upsertSkill(owner, skill, index) {
   );
 }
 
+async function upsertMemberPhoto(owner, photo) {
+  await pool.query(
+    `INSERT INTO member_profiles (owner, photo)
+     VALUES (?, ?)
+     ON DUPLICATE KEY UPDATE photo = VALUES(photo)`,
+    [owner, photo]
+  );
+}
+
 async function seed() {
   const username = process.env.ADMIN_USERNAME || 'admin';
   const password = process.env.ADMIN_PASSWORD;
@@ -185,6 +195,10 @@ async function seed() {
     await upsertProject('alif', p);
   }
 
+  for (const p of alvinProjects) {
+    await upsertProject('alvin', p);
+  }
+
   for (const p of azrielProjects) {
     await upsertProject('azriel', p);
   }
@@ -197,6 +211,9 @@ async function seed() {
 
   for (const owner of Object.keys(profileSeed)) {
     const bundle = profileSeed[owner] || {};
+    if (bundle.photo) {
+      await upsertMemberPhoto(owner, bundle.photo);
+    }
     for (const [index, experience] of (bundle.experiences || []).entries()) {
       await upsertExperience(owner, experience, index);
     }
@@ -239,4 +256,4 @@ if (require.main === module) {
     .finally(() => pool.end());
 }
 
-module.exports = { seed, upsertProject, upsertExperience, upsertSkill };
+module.exports = { seed, upsertProject, upsertExperience, upsertSkill, upsertMemberPhoto };

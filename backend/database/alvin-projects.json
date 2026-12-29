@@ -1,0 +1,38 @@
+[
+  {
+    "title": "D2 App",
+    "slug": "d2-app",
+    "category": "Mobile Development",
+    "period": "November 2026",
+    "role": "Mobile Developer",
+    "summary": "Aplikasi mobile yang membantu untuk fokus pada kegiatan yang sudah dijadwalkan.",
+    "background": "",
+    "objective": "",
+    "features": [],
+    "techStack": ["Kotlin", "Android Studio"],
+    "contribution": "",
+    "visualLabel": "",
+    "imageUrl": "",
+    "images": [],
+    "repoUrl": "",
+    "demoUrl": ""
+  },
+  {
+    "title": "Portfolio Kelompok 6",
+    "slug": "portfolio-kelompok-6",
+    "category": "Web Development",
+    "period": "November 2026 - Desember 2026",
+    "role": "",
+    "summary": "Project tugas besar mata kuliah Pengembangan UI Lanjut",
+    "background": "",
+    "objective": "",
+    "features": [],
+    "techStack": ["Vue.js", "Express.js"],
+    "contribution": "",
+    "visualLabel": "",
+    "imageUrl": "",
+    "images": [],
+    "repoUrl": "",
+    "demoUrl": ""
+  }
+]
