@@ -34,7 +34,7 @@
         "role": "Intern IT Project Administrator",
         "organization": "Perum Peruri (INA DIGITAL)",
         "location": "Jakarta",
-        "period": "2026 – Sekarang",
+        "period": "Maret 2026 – September 2026",
         "type": "Magang",
         "summary": "Mendukung operasional administrasi proyek IT, koordinasi rekrutmen talenta teknologi, serta dokumentasi rapat lintas tim.",
         "responsibilities": [
@@ -45,7 +45,7 @@
         "tags": ["IT Project Administration", "Talent Recruitment", "MOM", "Timesheet Validation"],
         "evidenceImages": [
           {
-            "src": "/assets/ismiati/experience/magang-peruri-1.jpg",
+            "src": "/assets/ismiati/experience/magang-peruri-1.jpeg",
             "caption": "Dokumentasi Magang Perum Peruri (INA DIGITAL) #1"
           },
           {
@@ -71,7 +71,21 @@
           "Menyusun laporan pertanggungjawaban keuangan (LPJ) serta pencatatan transaksi masuk dan keluar secara rinci.",
           "Mengelola administrasi pengadaan barang/jasa dan kewajiban perpajakan lembaga."
         ],
-        "tags": ["ARKAS", "LPJ Keuangan", "Administrasi Pengadaan", "Perpajakan"]
+        "tags": ["ARKAS", "LPJ Keuangan", "Administrasi Pengadaan", "Perpajakan"],
+        "evidenceImages": [
+          {
+            "src": "/assets/ismiati/experience/financial-officer-1.png",
+            "caption": "Dokumentasi Financial Officer — PKBM Almeera #1"
+          },
+          {
+            "src": "/assets/ismiati/experience/financial-officer-2.png",
+            "caption": "Dokumentasi Financial Officer — PKBM Almeera #2"
+          },
+          {
+            "src": "/assets/ismiati/experience/financial-officer-3.png",
+            "caption": "Dokumentasi Financial Officer — PKBM Almeera #3"
+          }
+        ]
       },
       {
         "id": "pkbm-almeera-ops",
@@ -86,7 +100,21 @@
           "Melakukan pembaruan, verifikasi, dan sinkronisasi data peserta didik serta PTK pada sistem Dapodik, Verval PD, dan Verval PTK.",
           "Merapikan arsip dokumen lembaga dan persuratan resmi sekolah."
         ],
-        "tags": ["Dapodik", "Verval PD & PTK", "Data Verification", "Document Control"]
+        "tags": ["Dapodik", "Verval PD & PTK", "Data Verification", "Document Control"],
+        "evidenceImages": [
+          {
+            "src": "/assets/ismiati/experience/operations-data-1.png",
+            "caption": "Dokumentasi Operations & Data Administrator — PKBM Almeera #1"
+          },
+          {
+            "src": "/assets/ismiati/experience/operations-data-2.png",
+            "caption": "Dokumentasi Operations & Data Administrator — PKBM Almeera #2"
+          },
+          {
+            "src": "/assets/ismiati/experience/operations-data-3.png",
+            "caption": "Dokumentasi Operations & Data Administrator — PKBM Almeera #3"
+          }
+        ]
       }
     ],
     "skills": [

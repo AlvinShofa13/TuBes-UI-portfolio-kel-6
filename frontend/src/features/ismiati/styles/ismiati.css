@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
 
 .ismiati-theme {
   --ismi-bg: #060711;
@@ -24,14 +24,14 @@
     linear-gradient(180deg, #060711 0%, #090b1a 48%, #070814 100%);
   background-attachment: fixed;
   color: var(--ismi-text);
-  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  font-family: 'Poppins', system-ui, -apple-system, sans-serif;
   line-height: 1.7;
   scroll-behavior: smooth;
 }
 
 .ismiati-theme .ismi-heading {
-  font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
-  letter-spacing: -0.015em;
+  font-family: 'Poppins', system-ui, -apple-system, sans-serif;
+  letter-spacing: -0.02em;
   color: var(--ismi-text);
 }
 

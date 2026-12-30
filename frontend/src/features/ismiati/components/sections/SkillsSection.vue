@@ -83,17 +83,16 @@ const totalVisibleSkills = computed(() =>
           <div
             v-for="skill in group.items"
             :key="skill.name"
-            class="flex items-center justify-between gap-3 rounded-2xl border border-indigo-300/15 bg-white/[0.03] px-4 py-3 hover:border-purple-400/40 hover:bg-white/[0.05] transition-colors"
+            class="flex items-center gap-3 rounded-2xl border border-indigo-300/15 bg-white/[0.03] px-4 py-3.5 hover:border-purple-400/40 hover:bg-white/[0.05] transition-colors"
           >
+            <span
+              class="w-2 h-2 rounded-full shrink-0"
+              :class="group.category.includes('Technical') ? 'bg-blue-400' : 'bg-purple-400'"
+              aria-hidden="true"
+            />
             <span class="text-sm font-medium text-slate-100">
               {{ skill.name }}
             </span>
-            <BaseBadge
-              :variant="group.category.includes('Technical') ? 'primary' : 'accent'"
-              size="sm"
-            >
-              {{ skill.level }}
-            </BaseBadge>
           </div>
         </div>
       </div>
