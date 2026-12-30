@@ -30,7 +30,6 @@ const totalVisibleSkills = computed(() =>
 <template>
   <section id="keahlian" class="scroll-mt-24 lg:scroll-mt-8 ismi-card p-6 sm:p-9">
     <SectionHeader
-      eyebrow="03 · Kompetensi"
       title="Keahlian & Bidang Fokus"
       subtitle="Kombinasi keterampilan interpersonal, administrasi proyek IT, analisis sistem, dan perancangan antarmuka."
     >

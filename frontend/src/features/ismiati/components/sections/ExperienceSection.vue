@@ -60,7 +60,6 @@ function toggleAll() {
 <template>
   <section id="pengalaman" class="scroll-mt-24 lg:scroll-mt-8 ismi-card p-6 sm:p-9">
     <SectionHeader
-      eyebrow="02 · Riwayat Kerja"
       title="Pengalaman Profesional"
       subtitle="Klik setiap kartu pengalaman untuk membuka rincian tanggung jawab dan area kontribusi."
     >

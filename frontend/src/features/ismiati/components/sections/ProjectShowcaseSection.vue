@@ -114,7 +114,6 @@ onBeforeUnmount(() => {
 <template>
   <section id="proyek" class="scroll-mt-24 lg:scroll-mt-8 ismi-card p-6 sm:p-9 space-y-6">
     <SectionHeader
-      eyebrow="04 · Portofolio"
       title="Proyek Pilihan"
       subtitle="Eksplorasi 6 proyek analisis sistem, arsitektur enterprise, proses bisnis, manajemen proyek, dan desain UI/UX."
     />

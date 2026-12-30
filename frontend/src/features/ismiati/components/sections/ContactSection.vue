@@ -168,7 +168,6 @@ async function handleSubmit() {
 <template>
   <section id="kontak" class="scroll-mt-24 lg:scroll-mt-8 ismi-card p-6 sm:p-9">
     <SectionHeader
-      eyebrow="05 · Terhubung"
       title="Kontak & Kolaborasi"
       subtitle="Terbuka untuk diskusi proyek IT, analisis sistem, perancangan UI/UX, maupun peluang kerja sama."
     />

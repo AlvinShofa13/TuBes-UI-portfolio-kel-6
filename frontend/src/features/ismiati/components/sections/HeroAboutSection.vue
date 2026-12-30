@@ -22,7 +22,6 @@ const emit = defineEmits(['navigate']);
 
     <div class="relative space-y-6">
       <div class="flex flex-wrap items-center gap-2">
-        <BaseBadge variant="accent">01 · Profil</BaseBadge>
         <BaseBadge variant="primary">NIM {{ profile.nim }}</BaseBadge>
         <BaseBadge variant="neutral">{{ profile.location }}</BaseBadge>
       </div>
