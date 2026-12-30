@@ -4,7 +4,6 @@ import { fetchIsmiatiProjects } from '../../api/ismiatiApi';
 import { useBookmarks } from '../../composables/useBookmarks';
 import { useToast } from '../../composables/useToast';
 import SectionHeader from '../ui/SectionHeader.vue';
-import BaseButton from '../ui/BaseButton.vue';
 import LoadingSkeleton from '../states/LoadingSkeleton.vue';
 import ErrorState from '../states/ErrorState.vue';
 import EmptyState from '../states/EmptyState.vue';
@@ -118,18 +117,7 @@ onBeforeUnmount(() => {
       eyebrow="04 · Portofolio"
       title="Proyek Pilihan"
       subtitle="Eksplorasi 6 proyek analisis sistem, arsitektur enterprise, proses bisnis, manajemen proyek, dan desain UI/UX."
-    >
-      <template #actions>
-        <div class="flex flex-wrap items-center gap-2">
-          <BaseButton variant="ghost" size="sm" @click="loadProjects({ delay: 900 })">
-            Simulasi Loading
-          </BaseButton>
-          <BaseButton variant="ghost" size="sm" @click="loadProjects({ simulateError: true })">
-            Simulasi Error
-          </BaseButton>
-        </div>
-      </template>
-    </SectionHeader>
+    />
 
     <ProjectFilterBar
       v-model:search="searchQuery"

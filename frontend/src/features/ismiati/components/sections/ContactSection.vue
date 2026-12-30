@@ -16,7 +16,7 @@ const props = defineProps({
       whatsapp: 'https://wa.me/6285711846938',
       location: 'Kota Depok, Jawa Barat',
       github: 'https://github.com/ismiatiandini',
-      linkedin: '',
+      linkedin: 'https://www.linkedin.com/in/ismiatiandini/',
     }),
   },
 });
@@ -29,7 +29,7 @@ const contactInfo = computed(() => ({
   whatsapp: props.contact?.whatsapp || 'https://wa.me/6285711846938',
   location: props.contact?.location || 'Kota Depok, Jawa Barat',
   github: props.contact?.github || 'https://github.com/ismiatiandini',
-  linkedin: props.contact?.linkedin || '',
+  linkedin: props.contact?.linkedin || 'https://www.linkedin.com/in/ismiatiandini/',
 }));
 
 const form = reactive({
@@ -236,10 +236,10 @@ async function handleSubmit() {
               :href="contactInfo.linkedin"
               target="_blank"
               rel="noopener noreferrer"
-              variant="outline"
+              variant="secondary"
               size="sm"
             >
-              LinkedIn ↗
+              LinkedIn · ismiatiandini ↗
             </BaseButton>
             <BaseBadge v-else variant="neutral" size="md">
               LinkedIn · Siap ditautkan
