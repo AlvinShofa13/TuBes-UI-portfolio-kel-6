@@ -5,13 +5,33 @@ import { resolveAssetUrl } from '@/api/client';
 import ExperienceDetailModal from '@/components/ExperienceDetailModal.vue';
 import { buildMemberContactLinks } from '@/utils/memberContacts';
 
+const CV_URL = 'https://www.canva.com/design/DAGs3DM9LwE/JjGMRgW5R9eJJbEYl3iaDw/view';
+
 const { member, loading, error, reload } = useMember('alif');
 
 const profile = computed(() => member.value || null);
 const contactLinks = computed(() => buildMemberContactLinks(profile.value));
+const experiences = computed(() => member.value?.experiences || []);
 const skills = computed(() => member.value?.skills || []);
-const internships = computed(() => member.value?.experiences || []);
 const projects = computed(() => member.value?.projects || []);
+const aboutText = computed(
+  () => profile.value?.about || profile.value?.description || '',
+);
+
+const groupedSkills = computed(() => {
+  const groups = [];
+  const map = new Map();
+  for (const skill of skills.value) {
+    const category = skill?.category || 'Technical';
+    if (!map.has(category)) {
+      const group = { category, items: [] };
+      map.set(category, group);
+      groups.push(group);
+    }
+    map.get(category).items.push({ name: skill.name, level: skill.level || '' });
+  }
+  return groups;
+});
 
 const selectedExperience = ref(null);
 
@@ -49,93 +69,124 @@ function closeExperienceDetail() {
     </main>
 
     <main v-else-if="profile" class="container">
+      <!-- Hero -->
+      <section class="hero">
+        <div class="hero-inner">
+          <div class="hero-avatar">
+            <img
+              v-if="profile.photo"
+              :src="resolveAssetUrl(profile.photo)"
+              :alt="profile.name"
+              class="hero-avatar-img"
+              @error="(e) => (e.target.style.display = 'none')"
+            />
+            <span v-else class="hero-initials">{{ profile.initials }}</span>
+          </div>
+          <div class="hero-info">
+            <p class="hero-eyebrow">AI Developer · Kelompok 6</p>
+            <h1 class="hero-name">{{ profile.name }}</h1>
+            <p class="hero-role">{{ profile.headline }}</p>
+            <p v-if="profile.nim" class="hero-nim">NIM {{ profile.nim }}</p>
+            <p class="hero-bio">{{ profile.description }}</p>
+            <div class="hero-actions">
+              <a :href="CV_URL" target="_blank" rel="noreferrer" class="btn btn-primary">
+                📄 Lihat CV
+              </a>
+              <BaseButton
+                variant="outline"
+                size="sm"
+                :to="{ name: 'home' }"
+              >
+                Kembali ke Tim
+              </BaseButton>
+            </div>
+            <div class="hero-contacts">
+              <template v-for="link in contactLinks" :key="link.key">
+                <a
+                  v-if="link.url"
+                  :href="link.url"
+                  :target="link.key === 'email' ? undefined : '_blank'"
+                  :rel="link.key === 'email' ? undefined : 'noreferrer'"
+                  class="contact-chip social-link"
+                >
+                  {{ link.label }}
+                </a>
+              </template>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="layout">
       <aside class="profile-card">
-        <div class="avatar-box">
-          <span class="initials">{{ profile.initials }}</span>
-          <img
-            v-if="profile.photo"
-            :src="resolveAssetUrl(profile.photo)"
-            :alt="profile.name"
-            class="avatar-img"
-            @error="(e) => (e.target.style.display = 'none')"
-          />
-        </div>
-        <h1>{{ profile.name }}</h1>
-        <p class="nim">NIM {{ profile.nim }}</p>
-        <p class="role">{{ profile.headline || 'Fokus Pengembangan AI' }}</p>
-        <p class="bio">{{ profile.description }}</p>
+        <h2 class="card-title">Tentang Saya</h2>
+        <p class="card-bio">{{ aboutText }}</p>
 
-        <div class="skills">
-          <span v-for="s in skills" :key="s.id || s.name" class="skill-chip">{{ s.name }}</span>
-        </div>
-        <p v-if="!skills.length" class="skills-empty">Belum ada data keahlian di database.</p>
-
-        <div class="socials">
-          <template v-for="link in contactLinks" :key="link.key">
-            <a
-              v-if="link.url"
-              :href="link.url"
-              :target="link.key === 'email' ? undefined : '_blank'"
-              :rel="link.key === 'email' ? undefined : 'noreferrer'"
-              class="social-link"
-            >
-              {{ link.label }}
-            </a>
-            <span
-              v-else
-              class="social-link social-link--empty"
-              :title="`${link.label} belum ditautkan`"
-            >
-              {{ link.label }}
-            </span>
+        <h3 class="card-title skill-title">Keahlian</h3>
+        <div class="skill-groups">
+          <template v-for="group in groupedSkills" :key="group.category">
+            <div class="skill-group">
+              <h3 class="skill-group-title">{{ group.category }}</h3>
+              <div class="skill-chips">
+                <span
+                  v-for="(s, idx) in group.items"
+                  :key="`${group.category}-${idx}`"
+                  class="skill-chip"
+                >
+                  {{ s.name }}
+                  <span v-if="s.level" class="skill-level">{{ s.level }}</span>
+                </span>
+              </div>
+            </div>
           </template>
-        </div>
-      </aside>
-
-      <section class="content-section">
-        <div class="section-head">
-          <div>
-            <p class="eyebrow">PORTFOLIO</p>
-            <h2>Profil & Pengalaman</h2>
+          <div v-if="!groupedSkills.length" class="skill-empty">
+            Belum ada data keahlian di database.
           </div>
         </div>
 
+      </aside>
+
+      <section class="content-section">
+        <!-- Pengalaman -->
         <div class="block">
-          <h3 class="block-title">Pengalaman Magang</h3>
+          <div class="block-head">
+            <h3 class="block-title">Pengalaman Magang</h3>
+          </div>
           <EmptyState
-            v-if="!internships.length"
+            v-if="!experiences.length"
             title="Belum ada pengalaman magang"
             description="Data pengalaman Alif belum ditambahkan. Silakan tambahkan melalui halaman Admin."
             :show-action="false"
           />
-          <div
-            v-for="(it, idx) in internships"
-            :key="it.id || idx"
-            class="intern-card"
-            role="button"
-            tabindex="0"
-            @click="openExperienceDetail(it)"
-            @keydown.enter.prevent="openExperienceDetail(it)"
-            @keydown.space.prevent="openExperienceDetail(it)"
-          >
-            <div class="intern-head">
-              <div>
-                <p class="intern-place">{{ it.organization || it.place }}</p>
-                <p class="intern-role">{{ it.role }}</p>
+          <div v-else class="intern-list">
+            <article
+              v-for="(it, idx) in experiences"
+              :key="it.id || idx"
+              class="intern-card"
+              role="button"
+              tabindex="0"
+              @click="openExperienceDetail(it)"
+              @keydown.enter.prevent="openExperienceDetail(it)"
+              @keydown.space.prevent="openExperienceDetail(it)"
+            >
+              <div class="intern-head">
+                <div>
+                  <p class="intern-place">{{ it.organization || it.place }}</p>
+                  <p class="intern-role">{{ it.role }}</p>
+                </div>
+                <span class="intern-period">{{ it.period }}</span>
               </div>
-              <span class="intern-period">{{ it.period }}</span>
-            </div>
-            <p class="intern-desc">{{ it.description || it.summary }}</p>
-            <span class="detail-cta">Lihat Detail →</span>
+              <p class="intern-desc">{{ it.description || it.summary }}</p>
+              <span class="detail-cta">Lihat Detail →</span>
+            </article>
           </div>
         </div>
 
+        <!-- Proyek -->
         <div class="block">
-          <h3 class="block-title">Proyek</h3>
-          <p class="block-note">
-            Catatan: pada proyek di bawah, kontribusi saya berfokus pada bagian <strong>AI</strong>; pengembangan web dikerjakan oleh teman satu tim (kecuali disebut lain).
-          </p>
-
+          <div class="block-head">
+            <h3 class="block-title">Project</h3>
+          </div>
           <EmptyState
             v-if="!projects.length"
             title="Belum ada proyek"
@@ -170,14 +221,15 @@ function closeExperienceDetail() {
           </div>
         </div>
       </section>
-    </main>
+      </div>
 
-    <ExperienceDetailModal
-      :open="Boolean(selectedExperience)"
-      :experience="selectedExperience"
-      theme="alif"
-      @close="closeExperienceDetail"
-    />
+      <ExperienceDetailModal
+        :open="Boolean(selectedExperience)"
+        :experience="selectedExperience"
+        theme="alif"
+        @close="closeExperienceDetail"
+      />
+    </main>
   </div>
 </template>
 
@@ -196,11 +248,6 @@ function closeExperienceDetail() {
   .state-page {
     padding: 32px 16px;
   }
-}
-.skills-empty {
-  margin: 0;
-  font-size: 0.8rem;
-  color: #9aa3b2;
 }
 .topbar {
   display: flex;
@@ -225,89 +272,181 @@ function closeExperienceDetail() {
   flex-wrap: wrap;
   gap: 10px;
 }
-.btn-outline {
-  padding: 8px 14px;
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  border-radius: 8px;
-  color: #cbd5e1;
-  text-decoration: none;
-  font-size: 0.85rem;
-}
-.btn-primary {
-  padding: 8px 16px;
-  background: #3b82f6;
-  color: #fff;
-  border: none;
-  border-radius: 8px;
-  cursor: pointer;
-}
 .container {
   max-width: 1120px;
   margin: 0 auto;
-  padding: 36px 24px;
-  display: grid;
-  grid-template-columns: 280px 1fr;
-  gap: 32px;
+  padding: 36px 24px 48px;
 }
+.layout {
+  display: grid;
+  grid-template-columns: 300px minmax(0, 1fr);
+  gap: 32px;
+  align-items: start;
+  margin-top: 56px;
+}
+
+/* Hero */
+.hero {
+  padding: 0;
+}
+.hero-inner {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  gap: 32px;
+  align-items: start;
+}
+.hero-avatar {
+  width: 100%;
+  height: 260px;
+  border-radius: 18px;
+  overflow: hidden;
+  position: relative;
+  background: linear-gradient(160deg, #0d1430, #050816);
+  border: 1px solid rgba(59, 130, 246, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.hero-avatar-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.hero-initials {
+  font-size: 3rem;
+  font-weight: 800;
+  color: #22d3ee;
+}
+.hero-eyebrow {
+  margin: 0 0 8px;
+  font-size: 0.75rem;
+  letter-spacing: 0.2em;
+  color: #22d3ee;
+  text-transform: uppercase;
+  font-weight: 700;
+}
+.hero-name {
+  margin: 0 0 8px;
+  font-size: 2rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+.hero-role {
+  margin: 0 0 10px;
+  font-size: 1rem;
+  color: #3b82f6;
+  font-weight: 600;
+}
+.hero-nim {
+  margin: 0 0 10px;
+  font-size: 0.85rem;
+  color: #8b5cf6;
+  font-family: monospace;
+}
+.hero-bio {
+  margin: 0 0 18px;
+  font-size: 0.92rem;
+  line-height: 1.6;
+  color: #cbd5e1;
+}
+.hero-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 10px 18px;
+  border-radius: 10px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  border: none;
+  transition: transform 0.15s ease, opacity 0.15s ease;
+}
+.btn:active {
+  transform: scale(0.97);
+}
+.btn-primary {
+  background: #3b82f6;
+  color: #fff;
+}
+.btn-primary:hover {
+  background: #2563eb;
+  opacity: 0.95;
+}
+.hero-contacts {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.contact-chip {
+  font-size: 0.8rem;
+  padding: 6px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 8px;
+  text-decoration: none;
+  color: #9aa3b2;
+  transition: all 0.2s ease;
+}
+.contact-chip:hover {
+  border-color: rgba(59, 130, 246, 0.6);
+  color: #e6eaf2;
+}
+
+/* Profile card (sidebar) */
 .profile-card {
   background: rgba(255, 255, 255, 0.03);
   border: 1px solid rgba(59, 130, 246, 0.25);
   border-radius: 16px;
   padding: 24px;
   height: fit-content;
+  position: sticky;
+  top: 24px;
 }
-.avatar-box {
-  width: 120px;
-  height: 144px;
-  margin: 0 auto 16px;
-  border-radius: 14px;
-  overflow: hidden;
-  position: relative;
+.card-title {
+  margin: 0 0 12px;
+  font-size: 1.05rem;
+  color: #e6eaf2;
   display: flex;
   align-items: center;
-  justify-content: center;
-  background: linear-gradient(160deg, #0d1430, #050816);
-  border: 1px solid rgba(59, 130, 246, 0.5);
+  gap: 8px;
 }
-.initials {
-  font-size: 2rem;
-  font-weight: 700;
-}
-.avatar-img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-.profile-card h1 {
-  margin: 0;
-  font-size: 1.3rem;
-  text-align: center;
-}
-.nim {
-  margin: 4px 0 0;
-  text-align: center;
-  font-size: 0.85rem;
-  color: #8b5cf6;
-  font-family: monospace;
-}
-.role {
-  margin: 6px 0 12px;
-  text-align: center;
-  font-size: 0.85rem;
-  color: #22d3ee;
-}
-.bio {
+.card-bio {
+  margin: 0 0 20px;
   font-size: 0.88rem;
-  line-height: 1.5;
+  line-height: 1.6;
   color: #9aa3b2;
 }
-.skills {
+.skill-title {
+  margin-top: 4px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+.skill-groups {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+.skill-group-title {
+  margin: 0 0 8px;
+  font-size: 0.82rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: #3b82f6;
+  font-weight: 700;
+}
+.skill-chips {
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
-  margin-top: 14px;
 }
 .skill-chip {
   font-size: 0.75rem;
@@ -315,55 +454,105 @@ function closeExperienceDetail() {
   border-radius: 6px;
   background: rgba(59, 130, 246, 0.14);
   border: 1px solid rgba(59, 130, 246, 0.3);
+  color: #c4b5fd;
 }
-.socials {
-  display: flex;
-  gap: 8px;
-  margin-top: 16px;
-  flex-wrap: wrap;
+.skill-level {
+  margin-left: 6px;
+  font-size: 0.68rem;
+  opacity: 0.8;
 }
-.social-link {
+.skill-empty {
+  margin: 0;
   font-size: 0.8rem;
   color: #9aa3b2;
-  padding: 5px 10px;
-  border: 1px solid rgba(255, 255, 255, 0.15);
-  border-radius: 6px;
+  font-style: italic;
+}
+.card-contacts {
+  margin-top: 8px;
+}
+.contact-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.detail-list {
+  margin: 0 0 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.detail-item {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 0.82rem;
+}
+.detail-item dt {
+  color: #9aa3b2;
+  font-weight: 600;
+}
+.detail-item dd {
+  margin: 0;
+  color: #cbd5e1;
+  text-align: right;
+}
+.contact-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 0.82rem;
+  color: #cbd5e1;
   text-decoration: none;
+  padding: 8px 0;
+  border-bottom: 1px dashed rgba(255, 255, 255, 0.08);
+  transition: color 0.2s ease;
+  min-width: 0;
 }
-.social-link--empty {
-  opacity: 0.55;
-  border-style: dashed;
-  cursor: default;
+.contact-item:hover {
+  color: #e6eaf2;
 }
+.contact-label {
+  font-weight: 600;
+  color: #9aa3b2;
+  font-size: 0.75rem;
+}
+.contact-value {
+  color: #c4b5fd;
+  word-break: break-all;
+}
+
+/* Content section */
 .content-section {
   min-width: 0;
 }
-.section-head {
-  margin-bottom: 20px;
+.block + .block {
+  margin-top: 48px;
+  padding-top: 32px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
 }
-.eyebrow {
+.block-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+  flex-wrap: wrap;
+}
+.block-head .block-title {
   margin: 0;
-  font-size: 0.72rem;
-  letter-spacing: 0.25em;
-  color: #22d3ee;
-}
-.section-head h2 {
-  margin: 4px 0 0;
-  font-size: 1.6rem;
-}
-.block {
-  margin-bottom: 28px;
-}
-.block-title {
-  margin: 0 0 12px;
-  font-size: 1.1rem;
+  font-size: 1.05rem;
   color: #e6eaf2;
 }
 .block-note {
-  margin: 0 0 14px;
+  margin: 0 0 16px;
   font-size: 0.88rem;
   color: #9aa3b2;
   line-height: 1.5;
+}
+.intern-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
 }
 .intern-card {
   padding: 16px;
@@ -382,10 +571,6 @@ function closeExperienceDetail() {
 }
 .intern-card:focus-visible {
   box-shadow: 0 0 0 2px rgba(96, 165, 250, 0.55), 0 12px 26px rgba(2, 6, 23, 0.35);
-}
-.intern-desc + .detail-cta {
-  display: inline-block;
-  margin-top: 10px;
 }
 .intern-head {
   display: flex;
@@ -415,25 +600,19 @@ function closeExperienceDetail() {
   line-height: 1.55;
   color: #cbd5e1;
 }
-.hint {
-  margin: 10px 0 0;
-  font-size: 0.78rem;
-  color: #64748b;
+.detail-cta {
+  display: inline-block;
+  margin-top: 10px;
+  font-size: 0.82rem;
+  color: #3b82f6;
+  font-weight: 600;
+  text-decoration: none;
 }
-.hint code {
-  color: #94a3b8;
+.detail-cta:hover {
+  text-decoration: underline;
 }
-.state-box {
-  padding: 24px;
-  text-align: center;
-  border-radius: 12px;
-  border: 1px dashed rgba(255, 255, 255, 0.15);
-  color: #9aa3b2;
-}
-.state-box.error {
-  border-color: #ef4444;
-  color: #fca5a5;
-}
+
+/* Projects */
 .project-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(270px, 100%), 1fr));
@@ -506,6 +685,7 @@ function closeExperienceDetail() {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(78px, 1fr));
   gap: 6px;
+  margin-top: 8px;
 }
 .project-photo {
   width: 100%;
@@ -514,19 +694,22 @@ function closeExperienceDetail() {
   border-radius: 8px;
   border: 1px solid rgba(255, 255, 255, 0.12);
 }
-.detail-cta {
-  font-size: 0.82rem;
-  color: #3b82f6;
-  font-weight: 600;
-  text-decoration: none;
-}
-.detail-cta:hover {
-  text-decoration: underline;
-}
+
 @media (max-width: 820px) {
-  .container {
+  .layout {
     grid-template-columns: 1fr;
     gap: 24px;
+  }
+  .hero-inner {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  .hero-avatar {
+    height: 200px;
+  }
+  .profile-card {
+    position: static;
+    top: auto;
   }
 }
 @media (max-width: 640px) {
@@ -539,8 +722,8 @@ function closeExperienceDetail() {
   .profile-card {
     padding: 20px;
   }
-  .section-head h2 {
-    font-size: 1.35rem;
+  .hero-name {
+    font-size: 1.6rem;
   }
   .project-grid {
     grid-template-columns: 1fr;

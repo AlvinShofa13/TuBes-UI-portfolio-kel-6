@@ -20,8 +20,8 @@
     "techStack": ["Next.js", "React", "TypeScript", "Node.js", "MySQL", "Docker", "Python", "Git", "GitHub"],
     "contribution": "Berkontribusi dalam analisis kebutuhan, perancangan, dan pengembangan SIDATA sebagai sistem informasi monitoring tindak lanjut rekomendasi BPK. Terlibat dalam pengembangan backend dan frontend, integrasi database MySQL, pemrosesan data Excel menggunakan Python, implementasi REST API, serta penerapan Role-Based Access Control (RBAC). Turut melakukan pengujian, audit kode, troubleshooting, dan pengembangan dashboard untuk mendukung pengelolaan serta monitoring data.",
     "visualLabel": "Data Integration & Monitoring System",
-    "imageUrl": "/uploads/upload-1798124161965-b1fecf140da0.png",
-    "images": ["/uploads/upload-1798124161965-b1fecf140da0.png"],
+    "imageUrl": "",
+    "images": [],
     "repoUrl": "",
     "demoUrl": "",
     "owners": ["alif"]

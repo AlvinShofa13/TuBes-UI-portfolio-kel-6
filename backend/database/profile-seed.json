@@ -50,7 +50,20 @@
     ]
   },
   "alif": {
-    "experiences": [],
+    "experiences": [
+      {
+        "role": "AI Engineer (Magang)",
+        "organization": "Kementerian Keuangan",
+        "location": "",
+        "period": "Juni 2026 - Agustus 2026",
+        "type": "Magang",
+        "description": "",
+        "responsibilities": [],
+        "tags": ["AI Engineer"],
+        "evidenceImages": [],
+        "current": false
+      }
+    ],
     "skills": [
       { "name": "AI/ML", "category": "Technical", "level": "Intermediate" },
       { "name": "Python", "category": "Technical", "level": "Intermediate" },
