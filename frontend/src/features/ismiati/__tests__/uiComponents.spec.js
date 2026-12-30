@@ -144,8 +144,7 @@ describe('Reusable UI & State Components (Ismiati)', () => {
     await bookmarkBtn.trigger('click');
     expect(wrapper.emitted('toggle-bookmark')?.[0]).toEqual([sampleProject]);
 
-    const detailBtn = wrapper.findAll('button').find((b) => b.text().includes('Lihat Detail'));
-    await detailBtn.trigger('click');
+    await wrapper.find('article').trigger('click');
     expect(wrapper.emitted('select')?.[0]).toEqual([sampleProject]);
   });
 });

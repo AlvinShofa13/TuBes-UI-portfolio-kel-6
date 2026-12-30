@@ -1,7 +1,6 @@
 <script setup>
 import { computed, ref, watch } from 'vue';
 import BaseBadge from '../ui/BaseBadge.vue';
-import BaseButton from '../ui/BaseButton.vue';
 
 const props = defineProps({
   project: {
@@ -34,13 +33,15 @@ function categoryVariant(category) {
 
 <template>
   <article
-    class="group flex flex-col justify-between rounded-2xl border border-indigo-300/15 bg-white/[0.03] p-5 sm:p-6 transition-all duration-200 hover:border-purple-400/45 hover:bg-white/[0.05] hover:-translate-y-0.5 hover:shadow-[0_14px_34px_rgba(37,99,235,0.16)]"
+    tabindex="0"
+    class="group flex flex-col justify-between rounded-2xl border border-indigo-300/15 bg-white/[0.03] p-5 sm:p-6 transition-all duration-200 cursor-pointer hover:border-purple-400/45 hover:bg-white/[0.05] hover:-translate-y-0.5 hover:shadow-[0_14px_34px_rgba(37,99,235,0.16)]"
+    @click="emit('select', project)"
+    @keydown.enter.self="emit('select', project)"
   >
     <div class="space-y-4">
       <div
         v-if="thumbnailSrc && !imageFailed"
-        class="relative aspect-video w-full overflow-hidden rounded-xl border border-indigo-300/20 bg-[#070a18] cursor-pointer"
-        @click="emit('select', project)"
+        class="relative aspect-video w-full overflow-hidden rounded-xl border border-indigo-300/20 bg-[#070a18]"
       >
         <img
           :src="thumbnailSrc"
@@ -112,10 +113,6 @@ function categoryVariant(category) {
       <span class="text-xs text-slate-400">
         {{ project.deliverables?.length || 0 }} deliverable utama
       </span>
-      <BaseButton variant="secondary" size="sm" @click="emit('select', project)">
-        <span>Lihat Detail</span>
-        <span aria-hidden="true">→</span>
-      </BaseButton>
     </div>
   </article>
 </template>
