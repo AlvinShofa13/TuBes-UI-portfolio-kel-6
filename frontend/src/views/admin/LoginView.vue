@@ -95,6 +95,7 @@ async function handleSubmit() {
       <button type="submit" :disabled="loading">
         {{ loading ? 'Memproses...' : 'Masuk' }}
       </button>
+      <RouterLink to="/" class="back-home">← Kembali ke Halaman Utama</RouterLink>
     </form>
   </section>
 </template>
@@ -194,5 +195,24 @@ button[type='submit']:disabled {
   border-radius: 6px;
   color: #fca5a5;
   font-size: 0.85rem;
+}
+.back-home {
+  display: block;
+  text-align: center;
+  padding: 9px 12px;
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: #93c5fd;
+  text-decoration: none;
+  border: 1px solid #475569;
+  border-radius: 6px;
+  transition: background-color 0.2s, border-color 0.2s, color 0.2s;
+}
+.back-home:hover,
+.back-home:focus-visible {
+  background: rgba(59, 130, 246, 0.15);
+  border-color: #3b82f6;
+  color: #e0f2fe;
+  outline: none;
 }
 </style>
