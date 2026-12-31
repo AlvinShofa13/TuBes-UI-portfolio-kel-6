@@ -70,10 +70,10 @@ watch(
         </nav>
 
         <router-link
-          to="/anggota/nandito/admin"
+          to="/admin/projects"
           class="text-xs font-semibold text-blue-700 bg-blue-50 hover:bg-blue-100 border border-blue-200 px-3 py-2 rounded-lg transition-colors shrink-0"
         >
-          Kelola Proyek
+          Kelola Admin
         </router-link>
       </div>
     </header>

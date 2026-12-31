@@ -37,7 +37,7 @@ onMounted(() => {
       </div>
 
       <router-link
-        to="/anggota/nandito/admin"
+        to="/admin/projects"
         class="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 hover:text-blue-600 shrink-0"
       >
         <span>Kelola via Admin</span>
