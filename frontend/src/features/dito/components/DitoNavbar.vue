@@ -21,18 +21,18 @@ function scrollToSection(href) {
 </script>
 
 <template>
-  <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-slate-200">
+  <header class="sticky top-0 z-40 bg-[#050816]/85 backdrop-blur-md border-b border-white/10">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
       <div class="flex items-center gap-3">
         <router-link
           to="/"
-          class="inline-flex items-center gap-2 text-sm font-medium text-slate-600 hover:text-blue-600 px-3 py-1.5 rounded-lg border border-slate-200 hover:border-blue-200 hover:bg-blue-50/60 transition-colors"
+          class="inline-flex items-center gap-2 text-sm font-medium text-slate-300 hover:text-white px-3 py-1.5 rounded-lg border border-white/15 hover:border-blue-400/50 hover:bg-blue-500/15 transition-colors"
         >
           <span aria-hidden="true">&larr;</span>
           <span>Beranda Tim</span>
         </router-link>
-        <span class="hidden sm:inline-block h-4 w-px bg-slate-200" />
-        <span class="hidden sm:inline-block text-sm font-semibold text-slate-900 tracking-tight">
+        <span class="hidden sm:inline-block h-4 w-px bg-white/15" />
+        <span class="hidden sm:inline-block text-sm font-semibold text-white tracking-tight">
           Nandito M. Yedikar
         </span>
       </div>
@@ -42,7 +42,7 @@ function scrollToSection(href) {
           v-for="item in navItems"
           :key="item.href"
           :href="item.href"
-          class="px-3 py-1.5 text-sm font-medium text-slate-600 hover:text-blue-600 hover:bg-slate-100/80 rounded-md transition-colors"
+          class="px-3 py-1.5 text-sm font-medium text-slate-300 hover:text-white hover:bg-white/10 rounded-md transition-colors"
           @click.prevent="scrollToSection(item.href)"
         >
           {{ item.label }}
@@ -51,15 +51,15 @@ function scrollToSection(href) {
 
       <div class="flex items-center gap-2">
         <router-link
-          to="/anggota/nandito/admin"
-          class="hidden sm:inline-flex items-center gap-1.5 text-xs font-semibold text-blue-700 bg-blue-50 hover:bg-blue-100 border border-blue-200 px-3 py-2 rounded-lg transition-colors"
+          to="/admin/projects"
+          class="hidden sm:inline-flex items-center gap-1.5 text-xs font-semibold text-sky-300 bg-blue-500/15 hover:bg-blue-500/25 border border-blue-400/35 px-3 py-2 rounded-lg transition-colors"
         >
-          Kelola Proyek
+          Kelola Admin
         </router-link>
 
         <button
           type="button"
-          class="md:hidden inline-flex items-center justify-center p-2 rounded-lg text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition-colors"
+          class="md:hidden inline-flex items-center justify-center p-2 rounded-lg text-slate-300 hover:text-white hover:bg-white/10 transition-colors"
           :aria-expanded="mobileMenuOpen"
           aria-label="Buka menu navigasi"
           @click="mobileMenuOpen = !mobileMenuOpen"
@@ -74,22 +74,22 @@ function scrollToSection(href) {
       </div>
     </div>
 
-    <div v-if="mobileMenuOpen" class="md:hidden border-t border-slate-200 bg-white px-4 py-3 space-y-1">
+    <div v-if="mobileMenuOpen" class="md:hidden border-t border-white/10 bg-[#0a0f24] px-4 py-3 space-y-1">
       <a
         v-for="item in navItems"
         :key="item.href"
         :href="item.href"
-        class="block px-3 py-2 rounded-md text-sm font-medium text-slate-700 hover:text-blue-600 hover:bg-slate-50"
+        class="block px-3 py-2 rounded-md text-sm font-medium text-slate-200 hover:text-white hover:bg-white/10"
         @click.prevent="scrollToSection(item.href)"
       >
         {{ item.label }}
       </a>
       <router-link
-        to="/anggota/nandito/admin"
-        class="block mt-2 text-center text-xs font-semibold text-blue-700 bg-blue-50 border border-blue-200 px-3 py-2 rounded-lg"
+        to="/admin/projects"
+        class="block mt-2 text-center text-xs font-semibold text-sky-300 bg-blue-500/15 border border-blue-400/35 px-3 py-2 rounded-lg"
         @click="mobileMenuOpen = false"
       >
-        Kelola Proyek (Admin)
+        Kelola Admin
       </router-link>
     </div>
   </header>

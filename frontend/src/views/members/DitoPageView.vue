@@ -52,10 +52,22 @@ const softSkills = computed(() =>
 </script>
 
 <template>
-  <div class="min-h-screen bg-slate-50 text-slate-900 flex flex-col" data-theme="dito">
+  <div class="min-h-screen bg-[#050816] text-slate-100 flex flex-col relative overflow-x-clip" data-theme="dito">
+    <div class="pointer-events-none fixed inset-0 grid-bg opacity-50" aria-hidden="true" />
+    <div
+      class="pointer-events-none fixed -top-40 -left-40 w-96 h-96 rounded-full blur-3xl opacity-25"
+      style="background: radial-gradient(circle, #3b82f6, transparent)"
+      aria-hidden="true"
+    />
+    <div
+      class="pointer-events-none fixed top-24 right-0 w-96 h-96 rounded-full blur-3xl opacity-20"
+      style="background: radial-gradient(circle, #8b5cf6, transparent)"
+      aria-hidden="true"
+    />
+
     <DitoNavbar />
 
-    <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 space-y-16">
+    <main class="relative z-10 flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 space-y-16">
       <LoadingSkeleton
         v-if="loading"
         variant="profile"
@@ -89,10 +101,10 @@ const softSkills = computed(() =>
       </template>
     </main>
 
-    <footer class="border-t border-slate-200 bg-white py-6">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
+    <footer class="relative z-10 border-t border-white/10 bg-[#0a0f24]/80 backdrop-blur-md py-6">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-400">
         <p>&copy; {{ new Date().getFullYear() }} {{ profile?.fullName || 'Nandito Maulana Yedikar' }} &mdash; Kelompok 6 UI Lanjut</p>
-        <router-link to="/" class="text-blue-600 hover:text-blue-700 font-medium">
+        <router-link to="/" class="text-sky-400 hover:text-sky-300 font-medium transition-colors">
           Kembali ke Beranda Kelompok
         </router-link>
       </div>

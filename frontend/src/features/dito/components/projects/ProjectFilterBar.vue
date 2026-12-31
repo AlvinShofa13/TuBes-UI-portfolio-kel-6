@@ -46,7 +46,7 @@ function handleReset() {
 </script>
 
 <template>
-  <div class="bg-white border border-slate-200 rounded-2xl p-4 sm:p-5 shadow-xs space-y-4">
+  <div class="bg-[#0d1430]/80 backdrop-blur-sm border border-white/10 rounded-2xl p-4 sm:p-5 shadow-lg space-y-4">
     <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
       <div class="relative flex-1">
         <svg
@@ -64,14 +64,14 @@ function handleReset() {
           type="search"
           :placeholder="searchPlaceholder"
           aria-label="Cari proyek"
-          class="w-full pl-10 pr-9 py-2.5 text-sm text-slate-900 bg-slate-50 border border-slate-200 rounded-xl placeholder:text-slate-400 focus:bg-white focus:border-blue-600 focus:ring-2 focus:ring-blue-100 focus:outline-none transition-colors"
+          class="w-full pl-10 pr-9 py-2.5 text-sm text-slate-100 bg-[#060b1c] border border-white/15 rounded-xl placeholder:text-slate-500 focus:bg-[#081028] focus:border-blue-500 focus:ring-2 focus:ring-blue-500/25 focus:outline-none transition-colors"
           @input="emit('update:search', $event.target.value)"
         />
 
         <button
           v-if="search"
           type="button"
-          class="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 text-slate-400 hover:text-slate-700 rounded cursor-pointer"
+          class="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 text-slate-400 hover:text-white rounded cursor-pointer"
           aria-label="Bersihkan kata kunci"
           @click="clearSearch"
         >
@@ -81,15 +81,15 @@ function handleReset() {
         </button>
       </div>
 
-      <div class="flex items-center justify-between md:justify-end gap-3 text-xs text-slate-500 shrink-0">
+      <div class="flex items-center justify-between md:justify-end gap-3 text-xs text-slate-400 shrink-0">
         <span>
-          Menampilkan <strong class="text-slate-800 font-semibold">{{ filteredCount }}</strong> dari
-          <strong class="text-slate-800 font-semibold">{{ totalCount }}</strong> proyek
+          Menampilkan <strong class="text-white font-semibold">{{ filteredCount }}</strong> dari
+          <strong class="text-white font-semibold">{{ totalCount }}</strong> proyek
         </span>
         <button
           v-if="hasActiveFilter"
           type="button"
-          class="text-blue-600 hover:text-blue-700 font-semibold cursor-pointer"
+          class="text-sky-400 hover:text-sky-300 font-semibold cursor-pointer"
           @click="handleReset"
         >
           Reset
@@ -106,8 +106,8 @@ function handleReset() {
         :class="[
           'px-3.5 py-1.5 rounded-full text-xs font-medium border transition-colors cursor-pointer',
           category === cat
-            ? 'bg-blue-600 text-white border-blue-600 shadow-xs'
-            : 'bg-white text-slate-600 border-slate-200 hover:border-slate-300 hover:bg-slate-50',
+            ? 'bg-blue-600 text-white border-blue-500 shadow-xs'
+            : 'bg-white/[0.04] text-slate-300 border-white/10 hover:border-white/25 hover:bg-white/10',
         ]"
         @click="emit('update:category', cat)"
       >

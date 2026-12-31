@@ -15,9 +15,7 @@ const routes = [
   { path: '/anggota/azriel', name: 'member-azriel', component: () => import('@/views/members/AzrielPageView.vue') },
   {
     path: '/anggota/nandito/admin',
-    name: 'dito-admin',
-    component: () => import('@/features/dito/views/DitoAdminDashboardView.vue'),
-    meta: { requiresAuth: true },
+    redirect: { name: 'admin-projects' },
   },
   { path: '/anggota/nandito/projects/:id', name: 'dito-project-detail', component: () => import('@/features/dito/views/DitoProjectDetailView.vue') },
   { path: '/anggota/:slug', name: 'member-detail', component: () => import('@/views/PortedMemberProfileView.vue') },

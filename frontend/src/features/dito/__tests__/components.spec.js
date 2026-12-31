@@ -96,7 +96,7 @@ describe('Komponen UI & Interaksi Portofolio Nandito', () => {
     expect(wrapper.emitted('reset')).toHaveLength(1);
   });
 
-  it('SkillsContactSection memvalidasi input form kontak secara real-time', async () => {
+  it('SkillsContactSection menampilkan keahlian dan saluran kontak tanpa form kirim pesan', () => {
     const wrapper = mount(SkillsContactSection, {
       props: {
         technicalSkills: [{ name: 'Laravel', level: 'Intermediate' }],
@@ -113,29 +113,14 @@ describe('Komponen UI & Interaksi Portofolio Nandito', () => {
     });
 
     expect(wrapper.find('a[href="mailto:nanditomaulanayedikar@gmail.com"]').exists()).toBe(true);
+    expect(wrapper.find('a[href="https://wa.me/6283119051731"]').exists()).toBe(true);
     expect(wrapper.find('a[href="https://github.com/Nandito2545"]').exists()).toBe(true);
     expect(
       wrapper
         .find('a[href="https://www.linkedin.com/in/nandito-maulana-yedikar-362236385/"]')
         .exists()
     ).toBe(true);
-
-    await wrapper.find('form').trigger('submit.prevent');
-    expect(wrapper.text()).toContain('Nama wajib diisi minimal 2 karakter.');
-    expect(wrapper.text()).toContain('Alamat email wajib diisi.');
-
-    const emailInput = wrapper.find('#contact-email');
-    await emailInput.setValue('format-salah');
-    await emailInput.trigger('blur');
-    expect(wrapper.text()).toContain('Format alamat email belum valid.');
-
-    await wrapper.find('#contact-name').setValue('Budi Santoso');
-    await emailInput.setValue('budi@telkom.ac.id');
-    await wrapper.find('#contact-subject').setValue('Diskusi Proyek');
-    await wrapper.find('#contact-message').setValue('Halo Nandito, mari berdiskusi mengenai proyek web.');
-
-    expect(wrapper.text()).not.toContain('Format alamat email belum valid.');
-    expect(wrapper.text()).not.toContain('Isi pesan minimal 10 karakter agar jelas.');
+    expect(wrapper.find('form').exists()).toBe(false);
   });
 
   it('ProjectFormModal memvalidasi kolom wajib dan menormalisasi array payload saat valid', async () => {
