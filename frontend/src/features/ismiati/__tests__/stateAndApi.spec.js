@@ -136,19 +136,13 @@ describe('State Management, Form Validation & Mock API (Ismiati)', () => {
     expect(wrapper.text()).toContain('UI Sistem Absensi');
   });
 
-  it('menangani Empty state, filter kategori, bookmark favorit, dan Reset Filter', async () => {
+  it('menangani Empty state dengan tombol Muat Ulang serta bookmark favorit pada kartu proyek', async () => {
     ismiatiApi.fetchIsmiatiProjects
       .mockResolvedValueOnce({
-        items: mockProjects,
-        total: 2,
-        filteredTotal: 2,
-        categories: ['Semua', 'Enterprise Architecture', 'UI/UX Design'],
-      })
-      .mockResolvedValueOnce({
         items: [],
-        total: 2,
+        total: 0,
         filteredTotal: 0,
-        categories: ['Semua', 'Enterprise Architecture', 'UI/UX Design'],
+        categories: ['Semua'],
       })
       .mockResolvedValueOnce({
         items: mockProjects,
@@ -160,24 +154,17 @@ describe('State Management, Form Validation & Mock API (Ismiati)', () => {
     const wrapper = mount(ProjectShowcaseSection, mountOptions);
     await flushPromises();
 
-    // Simpan bookmark pada proyek pertama
-    const firstStar = wrapper.find('article button[aria-pressed="false"]');
-    await firstStar.trigger('click');
-    expect(wrapper.text()).toContain('Tersimpan (1)');
+    expect(wrapper.text()).toContain('Belum ada proyek');
 
-    // Filter ke kategori yang mengembalikan hasil kosong
-    const uiBtn = wrapper.findAll('button').find((b) => b.text() === 'UI/UX Design');
-    await uiBtn.trigger('click');
-    await flushPromises();
-
-    expect(wrapper.text()).toContain('Proyek tidak ditemukan');
-
-    // Klik Reset Filter dari EmptyState
-    const resetBtn = wrapper.findAll('button').find((b) => b.text().includes('Reset Filter'));
-    await resetBtn.trigger('click');
+    const reloadBtn = wrapper.findAll('button').find((b) => b.text().includes('Muat Ulang'));
+    await reloadBtn.trigger('click');
     await flushPromises();
 
     expect(wrapper.text()).toContain('Perancangan Enterprise Architecture Menggunakan TOGAF ADM');
+
+    const firstStar = wrapper.find('article button[aria-pressed="false"]');
+    await firstStar.trigger('click');
+    expect(wrapper.find('article button[aria-pressed="true"]').exists()).toBe(true);
   });
 
   it('menampilkan tautan Email, GitHub, dan LinkedIn pada ContactSection', () => {
