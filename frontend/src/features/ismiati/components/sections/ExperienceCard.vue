@@ -1,6 +1,5 @@
 <script setup>
 import { onBeforeUnmount, ref, watch } from 'vue';
-import BaseBadge from '../ui/BaseBadge.vue';
 
 defineProps({
   experience: {
@@ -53,7 +52,11 @@ onBeforeUnmount(() => {
     >
       <div class="min-w-0 space-y-2">
         <div class="flex flex-wrap items-center gap-2">
-          <BaseBadge :variant="experience.type === 'Magang' ? 'accent' : 'primary'" size="sm">
+          <BaseBadge
+            v-if="experience.type"
+            :variant="experience.type === 'Magang' ? 'accent' : 'primary'"
+            size="sm"
+          >
             {{ experience.type }}
           </BaseBadge>
           <span class="text-xs font-mono text-blue-300/90">
@@ -71,7 +74,7 @@ onBeforeUnmount(() => {
         </div>
 
         <p class="text-sm text-slate-300/80 leading-relaxed">
-          {{ experience.summary }}
+          {{ experience.description || experience.summary }}
         </p>
       </div>
 
@@ -89,7 +92,7 @@ onBeforeUnmount(() => {
       :id="`exp-panel-${experience.id}`"
       class="px-5 sm:px-6 pb-5 sm:pb-6 pt-1 border-t border-indigo-300/12 space-y-4"
     >
-      <div>
+      <div v-if="experience.responsibilities?.length">
         <p class="text-xs font-semibold uppercase tracking-[0.14em] text-purple-300 mb-2.5">
           Tanggung Jawab Utama
         </p>

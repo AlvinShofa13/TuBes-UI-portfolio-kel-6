@@ -1,5 +1,7 @@
 const router = require('express').Router();
 const data = require('./ismiati.data.json');
+const projectService = require('../../services/project.service');
+const memberService = require('../../services/member.service');
 
 const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
@@ -14,10 +16,47 @@ async function applyDemoOptions(req, res) {
   return false;
 }
 
+/**
+ * Proyek Ismiati dibaca dari database (tabel projects, owner = ismi)
+ * lalu dipetakan ke bentuk data yang dipakai komponen UI Ismiati.
+ */
+function mapProject(project) {
+  return {
+    id: project.id,
+    owner: project.owner,
+    slug: project.slug,
+    title: project.title,
+    period: project.period,
+    category: project.category,
+    summary: project.summary,
+    background: project.background,
+    objectives: project.objective
+      ? project.objective.split('\n').map((item) => item.trim()).filter(Boolean)
+      : [],
+    owners: project.owners || [project.owner],
+    deliverables: project.features || [],
+    methodsAndTools: project.techStack || [],
+    images: project.images || (project.imageUrl ? [project.imageUrl] : []),
+    visualPreview: {
+      label: project.visualLabel || project.title,
+      caption: project.summary,
+      accent: '#0F4C5C',
+      image: project.imageUrl || '',
+    },
+    contribution: project.contribution,
+    role: project.role,
+    repoUrl: project.repoUrl,
+    demoUrl: project.demoUrl,
+  };
+}
+
 router.get('/profile', async (req, res, next) => {
   try {
     if (await applyDemoOptions(req, res)) return;
-    res.json({ data: data.profile });
+    // Experiences & skills diambil dari database lewat /api/experiences & /api/skills.
+    const { experiences, skills, ...profile } = data.profile;
+    const photoOverride = await memberService.getPhotoOverride('ismi');
+    res.json({ data: { ...profile, photo: photoOverride || profile.photo } });
   } catch (err) {
     next(err);
   }
@@ -30,8 +69,10 @@ router.get('/projects', async (req, res, next) => {
     const q = String(req.query.q || '').trim().toLowerCase();
     const category = String(req.query.category || '').trim();
 
-    let items = data.projects;
+    const allProjects = await projectService.findAll({ owner: 'ismi' });
+    const mapped = allProjects.map(mapProject);
 
+    let items = mapped;
     if (category && category !== 'Semua') {
       items = items.filter((p) => p.category.toLowerCase() === category.toLowerCase());
     }
@@ -42,16 +83,16 @@ router.get('/projects', async (req, res, next) => {
           p.title.toLowerCase().includes(q) ||
           p.summary.toLowerCase().includes(q) ||
           p.category.toLowerCase().includes(q) ||
-          p.methodsAndTools.some((m) => m.toLowerCase().includes(q))
+          (p.methodsAndTools || []).some((m) => m.toLowerCase().includes(q))
       );
     }
 
-    const categories = ['Semua', ...new Set(data.projects.map((p) => p.category))];
+    const categories = ['Semua', ...new Set(mapped.map((p) => p.category).filter(Boolean))];
 
     res.json({
       data: {
         items,
-        total: data.projects.length,
+        total: mapped.length,
         filteredTotal: items.length,
         categories,
       },
@@ -65,14 +106,15 @@ router.get('/projects/:slug', async (req, res, next) => {
   try {
     if (await applyDemoOptions(req, res)) return;
 
-    const idx = data.projects.findIndex((p) => p.slug === req.params.slug);
+    const allProjects = (await projectService.findAll({ owner: 'ismi' })).map(mapProject);
+    const idx = allProjects.findIndex((p) => p.slug === req.params.slug);
     if (idx === -1) {
       return res.status(404).json({ message: 'Proyek tidak ditemukan' });
     }
 
-    const project = data.projects[idx];
-    const prev = idx > 0 ? data.projects[idx - 1] : null;
-    const nextProject = idx < data.projects.length - 1 ? data.projects[idx + 1] : null;
+    const project = allProjects[idx];
+    const prev = idx > 0 ? allProjects[idx - 1] : null;
+    const nextProject = idx < allProjects.length - 1 ? allProjects[idx + 1] : null;
 
     res.json({
       data: {

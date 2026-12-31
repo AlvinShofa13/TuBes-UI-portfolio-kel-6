@@ -1,11 +1,12 @@
 import { describe, expect, it } from 'vitest';
 import { mount } from '@vue/test-utils';
-import BaseButton from '../components/ui/BaseButton.vue';
-import BaseBadge from '../components/ui/BaseBadge.vue';
-import SectionHeader from '../components/ui/SectionHeader.vue';
-import LoadingSkeleton from '../components/states/LoadingSkeleton.vue';
-import ErrorState from '../components/states/ErrorState.vue';
-import EmptyState from '../components/states/EmptyState.vue';
+import BaseButton from '@/components/ui/BaseButton.vue';
+import BaseBadge from '@/components/ui/BaseBadge.vue';
+import SectionHeader from '@/components/ui/SectionHeader.vue';
+import LoadingSkeleton from '@/components/ui/LoadingSkeleton.vue';
+import ErrorState from '@/components/ui/ErrorState.vue';
+import EmptyState from '@/components/ui/EmptyState.vue';
+import ui from '@/plugins/ui';
 import ExperienceCard from '../components/sections/ExperienceCard.vue';
 import ProjectCard from '../components/projects/ProjectCard.vue';
 
@@ -34,6 +35,7 @@ const sampleExperience = {
 
 const mountOptions = {
   global: {
+    plugins: [ui],
     stubs: { RouterLink: true },
   },
 };
@@ -61,7 +63,8 @@ describe('Reusable UI & State Components (Ismiati)', () => {
     });
 
     expect(wrapper.text()).toBe('UI/UX Design');
-    expect(wrapper.classes().join(' ')).toContain('from-[#2563eb]');
+    expect(wrapper.classes()).toContain('ui-badge--accent');
+    expect(wrapper.classes()).toContain('ui-badge--active');
   });
 
   it('merender SectionHeader dengan eyebrow, title, subtitle, dan slot actions', () => {
@@ -87,7 +90,7 @@ describe('Reusable UI & State Components (Ismiati)', () => {
 
     expect(wrapper.attributes('role')).toBe('status');
     expect(wrapper.attributes('aria-busy')).toBe('true');
-    expect(wrapper.findAll('.ismi-card')).toHaveLength(2);
+    expect(wrapper.findAll('.ui-skeleton-card')).toHaveLength(2);
   });
 
   it('merender ErrorState dan memicu event retry saat tombol diklik', async () => {
@@ -116,6 +119,7 @@ describe('Reusable UI & State Components (Ismiati)', () => {
 
   it('merender ExperienceCard dalam mode collapsed dan expanded', async () => {
     const wrapper = mount(ExperienceCard, {
+      ...mountOptions,
       props: { experience: sampleExperience, expanded: false },
     });
 

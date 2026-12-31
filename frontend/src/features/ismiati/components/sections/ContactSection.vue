@@ -2,10 +2,8 @@
 import { computed, reactive, ref } from 'vue';
 import { submitIsmiatiContact } from '../../api/ismiatiApi';
 import { useToast } from '../../composables/useToast';
-import SectionHeader from '../ui/SectionHeader.vue';
+import { buildLinkedinSearchUrl } from '@/utils/memberContacts';
 import FormInput from '../ui/FormInput.vue';
-import BaseButton from '../ui/BaseButton.vue';
-import BaseBadge from '../ui/BaseBadge.vue';
 
 const props = defineProps({
   contact: {
@@ -29,7 +27,10 @@ const contactInfo = computed(() => ({
   whatsapp: props.contact?.whatsapp || 'https://wa.me/6285711846938',
   location: props.contact?.location || 'Kota Depok, Jawa Barat',
   github: props.contact?.github || 'https://github.com/ismiatiandini',
-  linkedin: props.contact?.linkedin || 'https://www.linkedin.com/in/ismiatiandini/',
+  linkedin:
+    props.contact?.linkedin ||
+    props.contact?.linkedinUrl ||
+    buildLinkedinSearchUrl('Ismiati Andini'),
 }));
 
 const form = reactive({
@@ -231,7 +232,6 @@ async function handleSubmit() {
             </BaseButton>
 
             <BaseButton
-              v-if="contactInfo.linkedin"
               :href="contactInfo.linkedin"
               target="_blank"
               rel="noopener noreferrer"
@@ -240,9 +240,6 @@ async function handleSubmit() {
             >
               LinkedIn · ismiatiandini ↗
             </BaseButton>
-            <BaseBadge v-else variant="neutral" size="md">
-              LinkedIn · Siap ditautkan
-            </BaseBadge>
 
             <BaseButton
               :href="contactInfo.whatsapp"

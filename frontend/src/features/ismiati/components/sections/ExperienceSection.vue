@@ -1,7 +1,5 @@
 <script setup>
 import { computed, ref, watch } from 'vue';
-import SectionHeader from '../ui/SectionHeader.vue';
-import BaseButton from '../ui/BaseButton.vue';
 import ExperienceCard from './ExperienceCard.vue';
 
 const props = defineProps({

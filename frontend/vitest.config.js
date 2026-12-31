@@ -10,6 +10,6 @@ export default defineConfig({
   test: {
     environment: 'jsdom',
     globals: true,
-    include: ['src/features/ismiati/__tests__/**/*.spec.js'],
+    include: ['src/**/__tests__/**/*.spec.js'],
   },
 });

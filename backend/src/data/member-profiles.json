@@ -1,0 +1,136 @@
+[
+  {
+    "id": "nandito",
+    "owner": "dito",
+    "name": "Nandito Maulana Yedikar",
+    "fullName": "Nandito Maulana Yedikar",
+    "slug": "nandito",
+    "photo": "/assets/members/nandito.jpg",
+    "nim": "102042300053",
+    "initials": "NM",
+    "headline": "Technical Writer | Web & Game Developer",
+    "location": "Kuningan, Jakarta",
+    "education": {
+      "degree": "S1 Sistem Informasi",
+      "institution": "Universitas Telkom Jakarta",
+      "period": "2023 – Sekarang"
+    },
+    "about": "Mahasiswa S1 Sistem Informasi Universitas Telkom Jakarta yang saat ini berkarier sebagai Technical Writer di PT. Neuronworks Indonesia serta berpengalaman dalam pengembangan web interaktif (Frontend & Backend) dan game Android 3D. Terbiasa bekerja mandiri maupun dalam tim dengan pendekatan kreatif, terstruktur, dan solutif.",
+    "contacts": {
+      "email": "nanditomaulanayedikar@gmail.com",
+      "phone": "+62 831-1905-1731",
+      "whatsappUrl": "https://wa.me/6283119051731",
+      "githubUrl": "https://github.com/Nandito2545",
+      "linkedinUrl": "https://www.linkedin.com/in/nandito-maulana-yedikar-362236385/"
+    },
+    "description": "Technical Writer | Web & Game Developer. Mahasiswa S1 Sistem Informasi Universitas Telkom Jakarta.",
+    "socialLinks": [
+      { "label": "Email", "url": "mailto:nanditomaulanayedikar@gmail.com" },
+      { "label": "GitHub", "url": "https://github.com/Nandito2545" },
+      {
+        "label": "LinkedIn",
+        "url": "https://www.linkedin.com/in/nandito-maulana-yedikar-362236385/"
+      }
+    ]
+  },
+  {
+    "id": "ismiati",
+    "owner": "ismi",
+    "name": "Ismiati Andini",
+    "fullName": "Ismiati Andini",
+    "slug": "ismiati",
+    "photo": "/assets/members/ismiati.jpg",
+    "nim": "1020423000056",
+    "initials": "IA",
+    "headline": "IT Project Administrator | System Analyst & UI/UX Designer",
+    "location": "Kota Depok, Jawa Barat",
+    "description": "IT Project Administrator | System Analyst & UI/UX Designer.",
+    "contacts": {
+      "email": "ismiatiandini6@gmail.com",
+      "githubUrl": "https://github.com/ismiatiandini",
+      "linkedinUrl": "https://www.linkedin.com/in/ismiatiandini/"
+    },
+    "socialLinks": [
+      { "label": "Email", "url": "mailto:ismiatiandini6@gmail.com" },
+      { "label": "GitHub", "url": "https://github.com/ismiatiandini" },
+      { "label": "LinkedIn", "url": "https://www.linkedin.com/in/ismiatiandini/" }
+    ]
+  },
+  {
+    "id": "azriel",
+    "owner": "azriel",
+    "name": "Azriel Sabiq",
+    "fullName": "Azriel Sabiq",
+    "slug": "azriel",
+    "photo": "/azriel/photo.png",
+    "nim": "102042300059",
+    "initials": "AS",
+    "headline": "Data Analyst & System Developer",
+    "location": "Jakarta, Indonesia",
+    "availability": "Open to opportunities",
+    "university": "Telkom University Jakarta",
+    "major": "Information Systems",
+    "gpa": "3.61/4.00",
+    "description": "Information Systems student at Telkom University Jakarta with hands-on experience as a Data Analyst Intern at the Ministry of Finance of the Republic of Indonesia. Skilled in translating business requirements into structured digital solutions through data analysis, database management, system modeling, and collaborative development.",
+    "aboutParagraphs": [
+      "I am an Information Systems student at Telkom University Jakarta (GPA 3.61/4.00), based in Jakarta, Indonesia. My work sits at the intersection of data analysis, system design, and full-cycle software development.",
+      "From migrating Excel workflows into structured MySQL databases with Python to modeling UML flows, designing Figma prototypes, and shipping web and mobile apps, I enjoy turning complex operational needs into clear, reliable tools."
+    ],
+    "contacts": {
+      "email": "sbqazriel@gmail.com",
+      "githubUrl": "https://github.com/enduser666",
+      "linkedinUrl": "https://www.linkedin.com/in/azriel-sabiq-75481b385"
+    },
+    "socialLinks": [
+      { "label": "Email", "url": "mailto:sbqazriel@gmail.com" },
+      { "label": "GitHub", "url": "https://github.com/enduser666" },
+      { "label": "LinkedIn", "url": "https://www.linkedin.com/in/azriel-sabiq-75481b385" }
+    ]
+  },
+  {
+    "id": "ahmad-alvin",
+    "owner": "alvin",
+    "name": "Ahmad Alvin",
+    "fullName": "Ahmad Alvin Shofa Fahim Thoroba Habib",
+    "slug": "ahmad-alvin",
+    "photo": "/assets/members/ahmad-alvin.jpg",
+    "nim": "102042330058",
+    "initials": "AA",
+    "headline": "Fullstack & Mobile Developer",
+    "location": "Indonesia",
+    "description": "Fullstack & Mobile Developer yang fokus pada pengembangan aplikasi web dan mobile menggunakan React/Vue, Flutter, dan Node.js/FastAPI.",
+    "contacts": {
+      "githubUrl": "https://github.com/AlvinShofa13",
+      "linkedinUrl": "https://www.linkedin.com/in/ahmadalvinshofa/",
+      "email": "alvinahmad863@gmail.com"
+    },
+    "socialLinks": [
+      { "label": "Email", "url": "mailto:alvinahmad863@gmail.com" },
+      { "label": "GitHub", "url": "https://github.com/AlvinShofa13" },
+      { "label": "LinkedIn", "url": "https://www.linkedin.com/in/ahmadalvinshofa/" }
+    ]
+  },
+  {
+    "id": "alif",
+    "owner": "alif",
+    "name": "Alif Mursalim",
+    "fullName": "Alif Mursalim",
+    "slug": "alif",
+    "photo": "/assets/members/alif.jpg",
+    "nim": "102042300057",
+    "initials": "AM",
+    "headline": "Data Engineer | AI Engineer | Frontend Developer",
+    "location": "Indonesia",
+    "about": "Mahasiswa Sistem Informasi yang memiliki minat di bidang Data Engineer, AI Engineer, dan teknologi digital. Memiliki kemampuan dasar dalam pengolahan data dan pembuatan laporan. Terbiasa menggunakan teknologi dan software pendukung untuk menyelesaikan tugas secara efektif. Memiliki kemampuan problem solving, teliti dalam mengelola data, serta semangat belajar tinggi untuk berkembang di bidang analisis data dan teknologi informasi.",
+    "description": "Fokus pada pengembangan bagian AI dalam proyek tim.",
+    "contacts": {
+      "email": "alif.mursalim@gmail.com",
+      "githubUrl": "https://github.com/Lipp12",
+      "linkedinUrl": ""
+    },
+    "socialLinks": [
+      { "label": "Email", "url": "mailto:alif.mursalim@gmail.com" },
+      { "label": "GitHub", "url": "https://github.com/Lipp12" }
+    ]
+  }
+]
