@@ -199,43 +199,12 @@ describe('State Management, Form Validation & Mock API (Ismiati)', () => {
     expect(decodeURIComponent(linkedin.attributes('href'))).toContain('Ismiati Andini');
   });
 
-  it('memvalidasi form kontak secara real-time dan mengirim data valid ke API', async () => {
-    ismiatiApi.submitIsmiatiContact.mockResolvedValueOnce({
-      id: 'msg_1',
-      name: 'Budi',
-      email: 'budi@example.com',
-      receivedAt: '2026-12-22T09:00:00.000Z',
-    });
-
+  it('menampilkan kartu kontak langsung WhatsApp, LinkedIn, Email, dan GitHub pada ContactSection', () => {
     const wrapper = mount(ContactSection, mountOptions);
 
-    // Submit saat kosong -> tidak memanggil API, tampilkan pesan error validasi
-    await wrapper.find('form').trigger('submit');
-    expect(ismiatiApi.submitIsmiatiContact).not.toHaveBeenCalled();
-    expect(wrapper.text()).toContain('Nama lengkap wajib diisi.');
-    expect(wrapper.text()).toContain('Alamat email wajib diisi.');
-    expect(wrapper.text()).toContain('Pesan wajib diisi.');
-
-    // Isi email tidak valid
-    await wrapper.find('#contact-email').setValue('email-salah');
-    expect(wrapper.text()).toContain('Masukkan format email yang valid');
-
-    // Isi seluruh field dengan data valid
-    await wrapper.find('#contact-name').setValue('Budi Santoso');
-    await wrapper.find('#contact-email').setValue('budi@example.com');
-    await wrapper.find('#contact-subject').setValue('Diskusi UI/UX');
-    await wrapper.find('#contact-message').setValue('Halo Ismiati, saya tertarik membahas proyek UI.');
-
-    await wrapper.find('form').trigger('submit');
-    await flushPromises();
-
-    expect(ismiatiApi.submitIsmiatiContact).toHaveBeenCalledWith({
-      name: 'Budi Santoso',
-      email: 'budi@example.com',
-      subject: 'Diskusi UI/UX',
-      message: 'Halo Ismiati, saya tertarik membahas proyek UI.',
-    });
-    expect(wrapper.text()).toContain('Pesan terakhir terkirim dengan sukses.');
-    expect(wrapper.find('#contact-name').element.value).toBe('');
+    expect(wrapper.find('a[href="https://wa.me/6285711846938"]').exists()).toBe(true);
+    expect(wrapper.find('a[href="https://www.linkedin.com/in/ismiatiandini/"]').exists()).toBe(true);
+    expect(wrapper.find('a[href="mailto:ismiatiandini6@gmail.com"]').exists()).toBe(true);
+    expect(wrapper.find('a[href="https://github.com/ismiatiandini"]').exists()).toBe(true);
   });
 });
