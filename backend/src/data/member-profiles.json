@@ -8,14 +8,14 @@
     "photo": "/assets/members/nandito.jpg",
     "nim": "102042300053",
     "initials": "NM",
-    "headline": "Technical Writer | Web & Game Developer",
+    "headline": "Software Tester & Technical Writer | Web & Game Developer",
     "location": "Kuningan, Jakarta",
     "education": {
       "degree": "S1 Sistem Informasi",
       "institution": "Universitas Telkom Jakarta",
       "period": "2023 – Sekarang"
     },
-    "about": "Mahasiswa S1 Sistem Informasi Universitas Telkom Jakarta yang saat ini berkarier sebagai Technical Writer di PT. Neuronworks Indonesia serta berpengalaman dalam pengembangan web interaktif (Frontend & Backend) dan game Android 3D. Terbiasa bekerja mandiri maupun dalam tim dengan pendekatan kreatif, terstruktur, dan solutif.",
+    "about": "Mahasiswa S1 Sistem Informasi Universitas Telkom Jakarta yang saat ini berkarier sebagai Software Tester & Technical Writer di PT. Neuronworks Indonesia serta berpengalaman dalam pengembangan web interaktif (Frontend & Backend) dan game Android 3D. Terbiasa bekerja mandiri maupun dalam tim dengan pendekatan kreatif, terstruktur, dan solutif.",
     "contacts": {
       "email": "nanditomaulanayedikar@gmail.com",
       "phone": "+62 831-1905-1731",
@@ -23,7 +23,7 @@
       "githubUrl": "https://github.com/Nandito2545",
       "linkedinUrl": "https://www.linkedin.com/in/nandito-maulana-yedikar-362236385/"
     },
-    "description": "Technical Writer | Web & Game Developer. Mahasiswa S1 Sistem Informasi Universitas Telkom Jakarta.",
+    "description": "Software Tester & Technical Writer | Web & Game Developer. Mahasiswa S1 Sistem Informasi Universitas Telkom Jakarta.",
     "socialLinks": [
       { "label": "Email", "url": "mailto:nanditomaulanayedikar@gmail.com" },
       { "label": "GitHub", "url": "https://github.com/Nandito2545" },

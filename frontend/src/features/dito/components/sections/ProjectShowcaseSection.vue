@@ -25,20 +25,20 @@ onMounted(() => {
   <section class="scroll-mt-24 space-y-6">
     <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
       <div>
-        <p class="text-xs font-mono uppercase tracking-wider text-blue-600 font-semibold">
+        <p class="text-xs font-mono uppercase tracking-wider text-cyan-400 font-semibold">
           Portofolio Karya
         </p>
-        <h2 class="mt-1 text-2xl sm:text-3xl font-bold tracking-tight text-slate-900">
+        <h2 class="mt-1 text-2xl sm:text-3xl font-bold tracking-tight text-white">
           Showcase Proyek
         </h2>
-        <p class="mt-1 text-sm text-slate-500">
+        <p class="mt-1 text-sm text-slate-400">
           Kumpulan proyek pengembangan web, game 3D Android, dan dokumentasi teknis perangkat lunak.
         </p>
       </div>
 
       <router-link
         to="/admin/projects"
-        class="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 hover:text-blue-600 shrink-0"
+        class="inline-flex items-center gap-1.5 text-xs font-semibold text-sky-400 hover:text-sky-300 shrink-0 transition-colors"
       >
         <span>Kelola via Admin</span>
         <span aria-hidden="true">&rarr;</span>
